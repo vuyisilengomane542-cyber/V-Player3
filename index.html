@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>V-Player App v6.0.1</title>
+    <title>V-Player App v6.0.2</title>
 
     <!-- PWA & Mobile App Meta Tags -->
     <meta name="theme-color" content="#5b147a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="V-Player">
+    <meta name="apple-mobile-web-app-title" content="V-Player v6.0.2">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./icon-192.png">
 
@@ -368,14 +368,14 @@
             animation: gradientFlow 8s ease infinite;
         }
 
-        /* Mobile Car Mode Landscape + Right-Hand Playlist + Giant Buttons */
+        /* Mobile Car Mode: Portrait Layout, Giant Buttons & Big Playlist Below Buttons */
         body.car-mode-active .app-shell {
-            max-width: 1240px;
+            max-width: 560px;
         }
 
         body.car-mode-active .music-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+            display: flex;
+            flex-direction: column;
             align-items: stretch;
             gap: 16px;
         }
@@ -385,28 +385,54 @@
             background: #0d071b;
             border-width: 4px;
             padding: 20px;
-            gap: 16px;
+            gap: 18px;
         }
 
         body.car-mode-active #song-cover {
-            width: 156px;
-            height: 156px;
+            width: 164px;
+            height: 164px;
         }
 
         body.car-mode-active #song-title {
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             padding: 8px 16px;
         }
 
+        body.car-mode-active .player-controls {
+            gap: 12px;
+        }
+
         body.car-mode-active .player-controls button {
-            width: 62px;
-            height: 62px;
-            font-size: 1.45rem;
+            width: 64px;
+            height: 64px;
+            font-size: 1.5rem;
+        }
+
+        body.car-mode-active .feature-strip .pill-btn {
+            min-height: 48px;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+        }
+
+        body.car-mode-active .playlist-tools {
+            order: 20;
+            gap: 12px;
+            padding-top: 14px;
+        }
+
+        body.car-mode-active .playlist-container {
+            max-height: 46vh;
         }
 
         body.car-mode-active .playlist-item {
-            padding: 12px 14px;
-            font-size: 1.02rem;
+            padding: 14px 16px;
+            font-size: 1.12rem;
+            gap: 12px;
+        }
+
+        body.car-mode-active .playlist-item img {
+            width: 44px;
+            height: 44px;
         }
 
         body.car-mode-active .lyrics-panel {
@@ -803,10 +829,6 @@
             width: 100%;
             max-height: 190px;
             overflow-y: auto;
-        }
-
-        body.car-mode-active .playlist-container {
-            max-height: 62vh;
         }
 
         .playlist-list {
@@ -1280,7 +1302,7 @@
                 padding: 20px;
             }
 
-            .music-layout {
+            body:not(.car-mode-active) .music-layout {
                 flex-direction: row;
                 align-items: flex-start;
                 justify-content: center;
@@ -1294,7 +1316,7 @@
             <button type="button" class="brand-btn" data-view="music">
                 <i class="fa-solid fa-compact-disc"></i>
                 <span>V-PLAYER</span>
-                <span class="version-tag">v6.0.1</span>
+                <span class="version-tag">v6.0.2</span>
             </button>
 
             <div class="nav-right">
@@ -1453,14 +1475,14 @@
                         </div>
                     </div>
 
-                    <!-- Mobile-Only Car Mode Drawer -->
+                    <!-- Mobile-Only Portrait Car Mode Drawer -->
                     <div class="feature-drawer" id="car-drawer" hidden>
                         <h4>
-                            <span><i class="fa-solid fa-car"></i> Mobile Car Mode</span>
+                            <span><i class="fa-solid fa-car"></i> Mobile Car Mode (Portrait)</span>
                             <span id="car-auto-status" style="font-size:0.74rem; color:#fef08a;">Mobile auto-detect ready</span>
                         </h4>
                         <div class="inline-inputs">
-                            <button type="button" id="car-landscape-toggle" class="pill-btn">Landscape Car Layout</button>
+                            <button type="button" id="car-portrait-toggle" class="pill-btn">Portrait Car Layout</button>
                         </div>
                     </div>
 
@@ -2201,11 +2223,11 @@
             function setCarMode(enabled) {
                 if (!mobileOnly && enabled) return;
                 document.body.classList.toggle("car-mode-active", Boolean(enabled));
-                const landBtn = document.getElementById("car-landscape-toggle");
+                const portBtn = document.getElementById("car-portrait-toggle");
                 carModeBtn?.classList.toggle("active", Boolean(enabled));
-                landBtn?.classList.toggle("active", Boolean(enabled));
+                portBtn?.classList.toggle("active", Boolean(enabled));
                 if (enabled && screen.orientation && typeof screen.orientation.lock === "function") {
-                    screen.orientation.lock("landscape").catch(() => {});
+                    screen.orientation.lock("portrait").catch(() => {});
                 }
             }
 
@@ -2233,7 +2255,7 @@
                     if (carDetected) {
                         setCarMode(true);
                         const carStatus = document.getElementById("car-auto-status");
-                        if (carStatus) carStatus.textContent = "Car audio detected — Car Mode active";
+                        if (carStatus) carStatus.textContent = "Car audio detected — Portrait Car Mode active";
                     }
                 } catch {}
             }
@@ -2302,7 +2324,7 @@
                 toggleFeatureDrawer("car");
             });
 
-            document.getElementById("car-landscape-toggle")?.addEventListener("click", () => {
+            document.getElementById("car-portrait-toggle")?.addEventListener("click", () => {
                 if (!mobileOnly) return;
                 setCarMode(!document.body.classList.contains("car-mode-active"));
             });
@@ -3065,7 +3087,6 @@
                 const oldGain = oldDeck === deckA ? deckAGain : deckBGain;
                 const newGain = newDeck === deckA ? deckAGain : deckBGain;
 
-                // Stop old deck from firing 'ended' during fade-out
                 oldDeck.pause();
                 oldDeck.removeAttribute("src");
                 oldDeck.load();
