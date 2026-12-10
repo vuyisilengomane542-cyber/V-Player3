@@ -184,6 +184,119 @@
             flex-shrink: 0;
         }
 
+        /* Overlay Permission Prompt Modal */
+        .overlay-permission-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 8, 47, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+
+        .overlay-permission-modal[hidden] {
+            display: none;
+        }
+
+        .overlay-permission-card {
+            width: 100%;
+            max-width: 390px;
+            background: #2b1055;
+            border: 3px solid var(--cream);
+            border-radius: 1.5rem;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .overlay-permission-card h3 {
+            color: var(--cream);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .overlay-permission-card p {
+            font-size: 0.9rem;
+            line-height: 1.45;
+            color: #fff;
+        }
+
+        .overlay-permission-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .overlay-btn-allow {
+            background: var(--cream);
+            color: #2b1055;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .overlay-btn-deny {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid var(--cream);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Fallback Mini Floating Box when browser PiP is unavailable */
+        .mini-video-box {
+            position: fixed;
+            bottom: calc(68px + env(safe-area-inset-bottom));
+            left: 12px;
+            width: min(210px, 56vw);
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border: 2px solid var(--cream);
+            border-radius: 0.85rem;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+            z-index: 45;
+        }
+
+        .mini-video-box[hidden] {
+            display: none;
+        }
+
+        .mini-video-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .mini-video-close {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            border: 1px solid var(--cream);
+            background: rgba(43, 16, 85, 0.88);
+            color: #fff;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         #sidebar-active {
             display: none;
         }
@@ -213,99 +326,6 @@
             display: block;
         }
 
-        /* Home View */
-        .home-card {
-            background: rgba(221, 160, 221, 0.92);
-            border: 5px solid var(--color-1);
-            border-radius: 1.5rem;
-            padding: 20px 16px;
-            text-align: center;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
-
-        .home-logo {
-            width: min(170px, 55vw);
-            height: auto;
-            border-radius: 1rem;
-            border: 3px solid var(--cream);
-            margin: 0 auto 12px;
-            display: block;
-            object-fit: contain;
-        }
-
-        .home-card h2 {
-            color: #fff;
-            font-size: 1.15rem;
-            margin-bottom: 10px;
-        }
-
-        .home-card h2 span {
-            color: var(--color-1);
-        }
-
-        .hero-banner {
-            border: 4px solid var(--color-1);
-            border-radius: 1.25rem;
-            padding: 14px;
-            margin: 12px auto 16px;
-            background: linear-gradient(-45deg, plum, purple, pink, purple);
-            background-size: 300% 300%;
-            animation: gradientFlow 8s ease infinite;
-        }
-
-        .hero-banner h1 {
-            font-size: clamp(1.8rem, 8vw, 3.2rem);
-            color: #ff2a55;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-        }
-
-        .hero-banner h1 span {
-            color: #2b1055;
-        }
-
-        .home-copy {
-            color: #fff;
-            font-size: 0.98rem;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .vertical-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin: 6px 0 14px;
-        }
-
-        .vertical-list li {
-            background: rgba(91, 20, 122, 0.45);
-            padding: 8px 12px;
-            border-radius: 0.75rem;
-            font-weight: 600;
-        }
-
-        .quick-launch-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 8px;
-        }
-
-        .quick-btn {
-            background: var(--color-1);
-            color: var(--cream);
-            border: 2px solid var(--cream);
-            border-radius: 999px;
-            padding: 10px 18px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
         /* Music Player Layout */
         .music-layout {
             display: flex;
@@ -331,13 +351,13 @@
             animation: gradientFlow 8s ease infinite;
         }
 
-        .yt-input-group {
+        .web-input-group {
             display: flex;
             width: 100%;
             gap: 8px;
         }
 
-        #youtube-url-input {
+        #web-url-input {
             flex: 1;
             min-width: 0;
             padding: 10px 14px;
@@ -349,34 +369,34 @@
             outline: none;
         }
 
-        #youtube-url-input::placeholder {
+        #web-url-input::placeholder {
             color: rgba(255, 255, 255, 0.75);
         }
 
-        #youtube-embed-btn {
+        #web-embed-btn {
             background: rgba(255, 255, 255, 0.18);
             border: 1px solid var(--cream);
             border-radius: 999px;
-            color: #ff4d4d;
+            color: var(--cream);
             padding: 0 15px;
             min-height: 40px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             cursor: pointer;
         }
 
-        #youtube-embed-btn:hover {
+        #web-embed-btn:hover {
             background: var(--cream);
-            color: #b91c1c;
+            color: #2b1055;
         }
 
-        .yt-status-msg {
+        .web-status-msg {
             font-size: 0.82rem;
             color: #fef08a;
             text-align: center;
             width: 100%;
         }
 
-        .youtube-embed-wrapper {
+        .web-embed-wrapper {
             width: 100%;
             aspect-ratio: 16 / 9;
             border-radius: 1rem;
@@ -385,7 +405,7 @@
             background: #000;
         }
 
-        .youtube-embed-wrapper iframe {
+        .web-embed-wrapper iframe {
             width: 100%;
             height: 100%;
             display: block;
@@ -811,7 +831,7 @@
 <body>
     <div class="app-shell" id="top">
         <nav class="top-nav" aria-label="Primary Navigation">
-            <button type="button" class="brand-btn" data-view="home">
+            <button type="button" class="brand-btn" data-view="music">
                 <i class="fa-solid fa-compact-disc"></i>
                 <span>V-PLAYER</span>
             </button>
@@ -823,8 +843,7 @@
                 </button>
 
                 <div class="mode-tabs">
-                    <button type="button" class="mode-tab active" data-view="home">Home</button>
-                    <button type="button" class="mode-tab" data-view="music">Music</button>
+                    <button type="button" class="mode-tab active" data-view="music">Music</button>
                     <button type="button" class="mode-tab" data-view="video">Video</button>
                 </div>
 
@@ -838,10 +857,7 @@
                     <label for="sidebar-active" class="close-sidebar-button" title="Close menu">
                         <i class="fa-solid fa-circle-xmark"></i>
                     </label>
-                    <button type="button" class="drawer-btn active" data-view="home">
-                        <i class="fa-solid fa-house"></i> Home
-                    </button>
-                    <button type="button" class="drawer-btn" data-view="music">
+                    <button type="button" class="drawer-btn active" data-view="music">
                         <i class="fa-solid fa-music"></i> Music Player
                     </button>
                     <button type="button" class="drawer-btn" data-view="video">
@@ -860,60 +876,28 @@
             <button type="button" id="dismiss-ios-banner">Got it</button>
         </div>
 
-        <!-- HOME SECTION -->
-        <section id="view-home" class="view-panel active">
-            <div class="home-card">
-                <img src="pics/Logo.png" alt="V-Player Logo" class="home-logo" onerror="this.style.display='none'">
-                <h2>Hi, and welcome to: <span>V-PLAYER</span>.</h2>
-
-                <div class="hero-banner">
-                    <h1>V<span>-</span>P<span>LAYER</span></h1>
-                </div>
-
-                <div class="home-copy">
-                    <p>This installable mobile app brings together local music, YouTube song/playlist embeds, and video playback in one place.</p>
-                    <p>Install it to your home screen for a full-screen app experience and background lock-screen audio controls.</p>
-                    <p><u>Don't forget to</u>:</p>
-                    <ul class="vertical-list">
-                        <li>Install V-Player to your home screen</li>
-                        <li>Watch your favorite videos or clips</li>
-                        <li>Listen to your favorite music and playlists</li>
-                    </ul>
-                </div>
-
-                <div class="quick-launch-row">
-                    <button type="button" class="quick-btn" data-view="music">
-                        <i class="fa-solid fa-music"></i> Open Music Player
-                    </button>
-                    <button type="button" class="quick-btn" data-view="video">
-                        <i class="fa-solid fa-film"></i> Open Video Player
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- MUSIC PLAYER SECTION -->
-        <section id="view-music" class="view-panel">
+        <!-- MUSIC PLAYER SECTION (Default View) -->
+        <section id="view-music" class="view-panel active">
             <div class="music-layout">
                 <div class="music-player">
-                    <div class="yt-input-group">
+                    <div class="web-input-group">
                         <input
                             type="text"
-                            id="youtube-url-input"
-                            placeholder="Paste YouTube song or playlist link..."
-                            aria-label="YouTube song or playlist URL"
+                            id="web-url-input"
+                            placeholder="Paste a link from the web..."
+                            aria-label="Link from the web"
                         >
-                        <button type="button" id="youtube-embed-btn" title="Embed YouTube link">
-                            <i class="fa-brands fa-youtube"></i>
+                        <button type="button" id="web-embed-btn" title="Load link from the web">
+                            <i class="fa-solid fa-globe"></i>
                         </button>
                     </div>
-                    <p id="yt-status-msg" class="yt-status-msg" hidden></p>
+                    <p id="web-status-msg" class="web-status-msg" hidden></p>
 
-                    <div class="youtube-embed-wrapper" id="youtube-embed-wrapper" hidden>
+                    <div class="web-embed-wrapper" id="web-embed-wrapper" hidden>
                         <iframe
-                            id="youtube-iframe"
+                            id="web-iframe"
                             src=""
-                            title="YouTube Music Player"
+                            title="Web Media Player"
                             frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowfullscreen
@@ -991,6 +975,7 @@
                     <button type="button" id="video-prev-btn" class="fa-solid fa-backward" title="Previous"></button>
                     <button type="button" id="video-play-btn" class="fa-solid fa-play" title="Play / Pause"></button>
                     <button type="button" id="video-next-btn" class="fa-solid fa-forward" title="Next"></button>
+                    <button type="button" id="overlay-pip-btn" class="fa-solid fa-up-right-from-square" title="Floating mini video box"></button>
                     <button type="button" id="mute-btn" class="fa-solid fa-volume-high" title="Mute / Unmute"></button>
                     <button type="button" id="fullscreen-btn" class="fa-solid fa-expand" title="Fullscreen"></button>
                     <button type="button" id="video-upload-btn" class="fa-solid fa-folder-open" title="Add videos from device"></button>
@@ -1003,6 +988,31 @@
                 <input type="file" id="video-file-input" accept="video/*,.mp4,.webm,.mkv,.mov" multiple hidden>
             </div>
         </section>
+    </div>
+
+    <!-- Floating Video Box Overlay Permission Prompt -->
+    <div id="overlay-permission-modal" class="overlay-permission-modal" role="dialog" aria-modal="true" aria-labelledby="overlay-perm-title" hidden>
+        <div class="overlay-permission-card">
+            <h3 id="overlay-perm-title">
+                <i class="fa-solid fa-up-right-from-square"></i>
+                <span>Allow Floating Video Box?</span>
+            </h3>
+            <p>
+                Grant permission for <strong>V-Player</strong> to shrink your video into a small floating box when you leave the video screen or switch apps.
+            </p>
+            <div class="overlay-permission-actions">
+                <button type="button" id="deny-overlay-perm" class="overlay-btn-deny">Not Now</button>
+                <button type="button" id="grant-overlay-perm" class="overlay-btn-allow">Allow Overlay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fallback Mini Floating Video Box -->
+    <div id="mini-video-box" class="mini-video-box" hidden>
+        <video id="mini-video-preview" playsinline muted></video>
+        <button type="button" id="close-mini-video" class="mini-video-close" title="Close floating box">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
     </div>
 
     <a href="#top" class="back-to-top" aria-label="Back to top">
@@ -1058,30 +1068,186 @@
             }
         })();
 
-        // --- 2. Core App Logic ---
+        // --- 2. Persistent App Storage (IndexedDB) ---
+        const AppStorage = (() => {
+            const DB_NAME = "VPlayerPersistentDB";
+            const DB_VERSION = 1;
+            const STORE_NAME = "app_state";
+
+            function openDB() {
+                return new Promise((resolve, reject) => {
+                    if (!("indexedDB" in window)) {
+                        reject(new Error("IndexedDB unavailable"));
+                        return;
+                    }
+                    const req = indexedDB.open(DB_NAME, DB_VERSION);
+                    req.onupgradeneeded = () => {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(STORE_NAME)) {
+                            db.createObjectStore(STORE_NAME);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+
+            async function getItem(key) {
+                try {
+                    const db = await openDB();
+                    return await new Promise((resolve, reject) => {
+                        const tx = db.transaction(STORE_NAME, "readonly");
+                        const store = tx.objectStore(STORE_NAME);
+                        const req = store.get(key);
+                        req.onsuccess = () => resolve(req.result);
+                        req.onerror = () => reject(req.error);
+                    });
+                } catch {
+                    return null;
+                }
+            }
+
+            async function setItem(key, value) {
+                try {
+                    const db = await openDB();
+                    return await new Promise((resolve, reject) => {
+                        const tx = db.transaction(STORE_NAME, "readwrite");
+                        const store = tx.objectStore(STORE_NAME);
+                        const req = store.put(value, key);
+                        req.onsuccess = () => resolve(true);
+                        req.onerror = () => reject(req.error);
+                    });
+                } catch {
+                    return false;
+                }
+            }
+
+            return { getItem, setItem };
+        })();
+
+        // --- 3. Core App Logic ---
         document.addEventListener("DOMContentLoaded", () => {
             const sidebarCheckbox = document.getElementById("sidebar-active");
             const viewButtons = document.querySelectorAll("[data-view]");
             const panels = {
-                home: document.getElementById("view-home"),
                 music: document.getElementById("view-music"),
                 video: document.getElementById("view-video")
             };
 
+            const videoEl = document.getElementById("video-player");
+            const overlayModal = document.getElementById("overlay-permission-modal");
+            const grantOverlayBtn = document.getElementById("grant-overlay-perm");
+            const denyOverlayBtn = document.getElementById("deny-overlay-perm");
+            const miniVideoBox = document.getElementById("mini-video-box");
+            const miniVideoPreview = document.getElementById("mini-video-preview");
+            const closeMiniVideoBtn = document.getElementById("close-mini-video");
+
+            let overlayPermission = "prompt"; // "granted" | "denied" | "prompt"
+            let pendingOverlayAction = null;
+
+            async function triggerFloatingVideoBox() {
+                if (!videoEl || !videoEl.src) return;
+                try {
+                    if (document.pictureInPictureEnabled && typeof videoEl.requestPictureInPicture === "function") {
+                        if (document.pictureInPictureElement !== videoEl) {
+                            await videoEl.requestPictureInPicture();
+                        }
+                        return;
+                    }
+                } catch {}
+
+                // Fallback small floating box when browser Picture-in-Picture is not supported
+                if (miniVideoBox && miniVideoPreview) {
+                    miniVideoPreview.src = videoEl.currentSrc || videoEl.src;
+                    miniVideoPreview.currentTime = videoEl.currentTime || 0;
+                    miniVideoBox.hidden = false;
+                    if (!videoEl.paused) {
+                        miniVideoPreview.play().catch(() => {});
+                    }
+                }
+            }
+
+            async function requestOverlayPermissionThenRun(actionFn) {
+                if (overlayPermission === "granted") {
+                    if (typeof actionFn === "function") await actionFn();
+                    return;
+                }
+                if (overlayPermission === "denied") {
+                    return;
+                }
+                pendingOverlayAction = actionFn || null;
+                if (overlayModal) {
+                    overlayModal.hidden = false;
+                }
+            }
+
+            if (grantOverlayBtn) {
+                grantOverlayBtn.addEventListener("click", async () => {
+                    overlayPermission = "granted";
+                    await AppStorage.setItem("overlayPermission", "granted");
+                    if (overlayModal) overlayModal.hidden = true;
+                    const fn = pendingOverlayAction;
+                    pendingOverlayAction = null;
+                    if (typeof fn === "function") await fn();
+                });
+            }
+
+            if (denyOverlayBtn) {
+                denyOverlayBtn.addEventListener("click", async () => {
+                    overlayPermission = "denied";
+                    await AppStorage.setItem("overlayPermission", "denied");
+                    pendingOverlayAction = null;
+                    if (overlayModal) overlayModal.hidden = true;
+                });
+            }
+
+            if (closeMiniVideoBtn && miniVideoBox && miniVideoPreview) {
+                closeMiniVideoBtn.addEventListener("click", () => {
+                    miniVideoPreview.pause();
+                    miniVideoBox.hidden = true;
+                });
+            }
+
             function switchView(viewName) {
-                if (!panels[viewName]) return;
+                const previousView = document.querySelector(".view-panel.active")?.id;
+                const target = panels[viewName] ? viewName : "music";
+
+                if (
+                    previousView === "view-video" &&
+                    target !== "view-video" &&
+                    videoEl &&
+                    videoEl.src &&
+                    !videoEl.paused
+                ) {
+                    requestOverlayPermissionThenRun(triggerFloatingVideoBox);
+                }
+
                 Object.entries(panels).forEach(([key, panel]) => {
-                    panel.classList.toggle("active", key === viewName);
+                    panel.classList.toggle("active", key === target);
                 });
                 document.querySelectorAll(".mode-tab, .drawer-btn").forEach((btn) => {
-                    btn.classList.toggle("active", btn.dataset.view === viewName);
+                    btn.classList.toggle("active", btn.dataset.view === target);
                 });
                 if (sidebarCheckbox) sidebarCheckbox.checked = false;
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }
 
+            switchView("music");
+
             viewButtons.forEach((btn) => {
                 btn.addEventListener("click", () => switchView(btn.dataset.view));
+            });
+
+            document.addEventListener("visibilitychange", () => {
+                if (
+                    document.visibilityState === "hidden" &&
+                    videoEl &&
+                    videoEl.src &&
+                    !videoEl.paused &&
+                    overlayPermission === "granted"
+                ) {
+                    triggerFloatingVideoBox();
+                }
             });
 
             // Music Player State
@@ -1095,12 +1261,14 @@
                     </svg>`
                 );
 
-            const YOUTUBE_COVER =
+            const WEB_COVER =
                 "data:image/svg+xml;utf8," +
                 encodeURIComponent(
                     `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
-                        <rect width="200" height="200" rx="24" fill="#cc0000"/>
-                        <polygon points="82,66 82,134 138,100" fill="#ffffff"/>
+                        <rect width="200" height="200" rx="24" fill="#3b0764"/>
+                        <circle cx="100" cy="100" r="48" fill="none" stroke="#f5deb3" stroke-width="6"/>
+                        <ellipse cx="100" cy="100" rx="22" ry="48" fill="none" stroke="#f5deb3" stroke-width="5"/>
+                        <line x1="52" y1="100" x2="148" y2="100" stroke="#f5deb3" stroke-width="5"/>
                     </svg>`
                 );
 
@@ -1126,11 +1294,11 @@
             const musicProgressBar = document.getElementById("music-progress-bar");
             const musicPlaylistList = document.getElementById("music-playlist-list");
 
-            const youtubeUrlInput = document.getElementById("youtube-url-input");
-            const youtubeEmbedBtn = document.getElementById("youtube-embed-btn");
-            const ytStatusMsg = document.getElementById("yt-status-msg");
-            const youtubeEmbedWrapper = document.getElementById("youtube-embed-wrapper");
-            const youtubeIframe = document.getElementById("youtube-iframe");
+            const webUrlInput = document.getElementById("web-url-input");
+            const webEmbedBtn = document.getElementById("web-embed-btn");
+            const webStatusMsg = document.getElementById("web-status-msg");
+            const webEmbedWrapper = document.getElementById("web-embed-wrapper");
+            const webIframe = document.getElementById("web-iframe");
 
             const lyricsPanel = document.getElementById("lyrics-panel");
             const lyricsDisplay = document.getElementById("lyrics-display");
@@ -1141,15 +1309,46 @@
             const saveLyricsBtn = document.getElementById("save-lyrics-btn");
             const cancelLyricsBtn = document.getElementById("cancel-lyrics-btn");
 
+            async function persistMusicPlaylist() {
+                const serializable = musicPlaylist.map((t) => ({
+                    title: t.title,
+                    embedUrl: t.embedUrl || "",
+                    audioUrl: t.audioUrl || "",
+                    fileBlob: t.fileBlob || null,
+                    cover: t.coverBlob || (!t.cover || t.cover.startsWith("blob:") ? DEFAULT_COVER : t.cover),
+                    lyrics: t.lyrics || "",
+                    isWebLink: Boolean(t.isWebLink)
+                }));
+                await AppStorage.setItem("musicPlaylist", serializable);
+            }
+
+            function hydrateTrackRuntimeUrls(track) {
+                if (track.fileBlob instanceof Blob) {
+                    track.file = URL.createObjectURL(track.fileBlob);
+                } else if (track.audioUrl) {
+                    track.file = track.audioUrl;
+                } else {
+                    track.file = "";
+                }
+
+                if (track.cover instanceof Blob) {
+                    track.coverBlob = track.cover;
+                    track.cover = URL.createObjectURL(track.coverBlob);
+                } else if (!track.cover) {
+                    track.cover = track.isWebLink ? WEB_COVER : DEFAULT_COVER;
+                }
+                return track;
+            }
+
             function updateMediaSessionMetadata(track) {
                 if (!("mediaSession" in navigator) || !track) return;
-                const artworkSrc = track.cover && !track.cover.startsWith("data:")
+                const artworkSrc = track.cover && !track.cover.startsWith("data:") && !track.cover.startsWith("blob:")
                     ? track.cover
                     : DEFAULT_COVER;
                 try {
                     navigator.mediaSession.metadata = new MediaMetadata({
                         title: track.title || "Unknown Track",
-                        artist: track.isYouTube ? "YouTube Music" : "Local Library",
+                        artist: track.isWebLink ? "The Web" : "Local Library",
                         album: "V-Player",
                         artwork: [{ src: artworkSrc, sizes: "512x512", type: "image/png" }]
                     });
@@ -1177,7 +1376,7 @@
             if ("mediaSession" in navigator) {
                 navigator.mediaSession.setActionHandler("play", () => {
                     userPaused = false;
-                    if (musicPlaylist.length > 0 && !musicPlaylist[currentTrack]?.isYouTube) {
+                    if (musicPlaylist.length > 0 && !musicPlaylist[currentTrack]?.isWebLink) {
                         audio.play().catch(() => {});
                         setMusicPlayingState(true);
                     }
@@ -1202,7 +1401,7 @@
                 if (
                     document.visibilityState === "hidden" &&
                     track &&
-                    !track.isYouTube &&
+                    !track.isWebLink &&
                     !userPaused &&
                     audio.src &&
                     audio.paused
@@ -1211,7 +1410,7 @@
                 }
             });
 
-            function parseYouTubeUrl(rawUrl) {
+            function parseWebMediaUrl(rawUrl) {
                 if (!rawUrl || !rawUrl.trim()) return null;
                 let urlStr = rawUrl.trim();
                 if (!/^https?:\/\//i.test(urlStr)) urlStr = "https://" + urlStr;
@@ -1223,87 +1422,104 @@
                 }
 
                 const hostname = url.hostname.replace(/^www\./, "").toLowerCase();
-                if (!["youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"].includes(hostname)) {
+                if (["youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"].includes(hostname)) {
+                    const listId = url.searchParams.get("list");
+                    let videoId = null;
+
+                    if (hostname === "youtu.be") {
+                        videoId = url.pathname.slice(1).split("/")[0] || null;
+                    } else if (url.pathname === "/watch") {
+                        videoId = url.searchParams.get("v");
+                    } else if (url.pathname.startsWith("/shorts/")) {
+                        videoId = url.pathname.split("/")[2] || null;
+                    } else if (url.pathname.startsWith("/embed/")) {
+                        const seg = url.pathname.split("/")[2] || "";
+                        if (seg !== "videoseries") videoId = seg || null;
+                    }
+
+                    if (listId && (!videoId || url.pathname === "/playlist")) {
+                        return {
+                            isEmbed: true,
+                            embedUrl: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&autoplay=1&playsinline=1`,
+                            cover: WEB_COVER,
+                            title: `Web Playlist (${listId.slice(0, 12)}...)`
+                        };
+                    }
+
+                    if (videoId) {
+                        const params = new URLSearchParams({ autoplay: "1", playsinline: "1" });
+                        if (listId) params.set("list", listId);
+                        return {
+                            isEmbed: true,
+                            embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`,
+                            cover: `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`,
+                            title: `Web Track (${videoId})`
+                        };
+                    }
                     return null;
                 }
 
-                const listId = url.searchParams.get("list");
-                let videoId = null;
-
-                if (hostname === "youtu.be") {
-                    videoId = url.pathname.slice(1).split("/")[0] || null;
-                } else if (url.pathname === "/watch") {
-                    videoId = url.searchParams.get("v");
-                } else if (url.pathname.startsWith("/shorts/")) {
-                    videoId = url.pathname.split("/")[2] || null;
-                } else if (url.pathname.startsWith("/embed/")) {
-                    const seg = url.pathname.split("/")[2] || "";
-                    if (seg !== "videoseries") videoId = seg || null;
-                }
-
-                if (listId && (!videoId || url.pathname === "/playlist")) {
+                if (/\.(mp3|wav|ogg|m4a|aac|flac|webm)(\?.*)?$/i.test(url.pathname)) {
+                    const cleanName = decodeURIComponent(url.pathname.split("/").pop() || "Web Audio").replace(/\.[^/.]+$/, "");
                     return {
-                        kind: "playlist",
-                        embedUrl: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&autoplay=1&playsinline=1`,
-                        cover: YOUTUBE_COVER,
-                        title: `YouTube Playlist (${listId.slice(0, 12)}...)`
+                        isEmbed: false,
+                        audioUrl: url.href,
+                        cover: WEB_COVER,
+                        title: cleanName
                     };
                 }
 
-                if (videoId) {
-                    const params = new URLSearchParams({ autoplay: "1", playsinline: "1" });
-                    if (listId) params.set("list", listId);
-                    return {
-                        kind: listId ? "playlist-video" : "video",
-                        embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`,
-                        cover: `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`,
-                        title: listId ? `YouTube Mix / Song (${videoId})` : `YouTube Track (${videoId})`
-                    };
-                }
-                return null;
+                return {
+                    isEmbed: true,
+                    embedUrl: url.href,
+                    cover: WEB_COVER,
+                    title: hostname || "Web Link"
+                };
             }
 
-            function showYtStatus(message, isError = false) {
-                ytStatusMsg.textContent = message;
-                ytStatusMsg.style.color = isError ? "#fecaca" : "#fef08a";
-                ytStatusMsg.hidden = false;
-                clearTimeout(showYtStatus._timer);
-                showYtStatus._timer = setTimeout(() => {
-                    ytStatusMsg.hidden = true;
+            function showWebStatus(message, isError = false) {
+                webStatusMsg.textContent = message;
+                webStatusMsg.style.color = isError ? "#fecaca" : "#fef08a";
+                webStatusMsg.hidden = false;
+                clearTimeout(showWebStatus._timer);
+                showWebStatus._timer = setTimeout(() => {
+                    webStatusMsg.hidden = true;
                 }, 3500);
             }
 
-            function handleYouTubeAdd(rawInput) {
-                const parsed = parseYouTubeUrl(rawInput);
+            async function handleWebAdd(rawInput) {
+                const parsed = parseWebMediaUrl(rawInput);
                 if (!parsed) {
-                    showYtStatus("Invalid YouTube song or playlist link.", true);
+                    showWebStatus("Please enter a valid link from the web.", true);
                     return;
                 }
-                musicPlaylist.push({
+                const newTrack = hydrateTrackRuntimeUrls({
                     title: parsed.title,
-                    embedUrl: parsed.embedUrl,
+                    embedUrl: parsed.isEmbed ? parsed.embedUrl : "",
+                    audioUrl: parsed.isEmbed ? "" : parsed.audioUrl,
                     cover: parsed.cover,
                     lyrics: "",
-                    isYouTube: true,
-                    isLocalCover: false
+                    isWebLink: parsed.isEmbed
                 });
+                musicPlaylist.push(newTrack);
                 currentTrack = musicPlaylist.length - 1;
-                youtubeUrlInput.value = "";
-                showYtStatus(parsed.kind === "playlist" ? "Playlist embedded!" : "Song embedded!");
-                loadMusicTrack(currentTrack);
+                webUrlInput.value = "";
+                await persistMusicPlaylist();
+                showWebStatus("Saved link from the web to app storage!");
+                loadMusicTrack(currentTrack, null, !parsed.isEmbed);
             }
 
-            youtubeEmbedBtn.addEventListener("click", () => handleYouTubeAdd(youtubeUrlInput.value));
-            youtubeUrlInput.addEventListener("keydown", (e) => {
+            webEmbedBtn.addEventListener("click", () => handleWebAdd(webUrlInput.value));
+            webUrlInput.addEventListener("keydown", (e) => {
                 if (e.key === "Enter") {
                     e.preventDefault();
-                    handleYouTubeAdd(youtubeUrlInput.value);
+                    handleWebAdd(webUrlInput.value);
                 }
             });
-            youtubeUrlInput.addEventListener("paste", (e) => {
+            webUrlInput.addEventListener("paste", (e) => {
                 const pastedText = (e.clipboardData || window.clipboardData)?.getData("text");
-                if (pastedText && parseYouTubeUrl(pastedText)) {
-                    setTimeout(() => handleYouTubeAdd(pastedText), 0);
+                if (pastedText && parseWebMediaUrl(pastedText)) {
+                    setTimeout(() => handleWebAdd(pastedText), 0);
                 }
             });
 
@@ -1345,8 +1561,8 @@
             async function transcribeCurrentTrack() {
                 if (isTranscribing || musicPlaylist.length === 0) return;
                 const track = musicPlaylist[currentTrack];
-                if (!track || track.isYouTube) {
-                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Auto-transcription works on local audio files. Tap Edit for YouTube tracks.</p>`;
+                if (!track || track.isWebLink) {
+                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Auto-transcription works on audio files. Tap Edit for links from the web.</p>`;
                     return;
                 }
                 isTranscribing = true;
@@ -1379,6 +1595,7 @@
                         formattedLyrics = output.text.trim();
                     }
                     track.lyrics = formattedLyrics || "No clear speech detected.";
+                    await persistMusicPlaylist();
                     renderLyrics(track.lyrics);
                 } catch {
                     lyricsDisplay.innerHTML = `<p class="lyrics-empty">Transcription failed. Tap Edit to paste lyrics manually.</p>`;
@@ -1409,7 +1626,7 @@
                 parsedLines = parseLyrics(rawText);
                 lyricsDisplay.innerHTML = "";
                 if (musicPlaylist.length === 0) {
-                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Load a song or paste a YouTube link to view or edit lyrics.</p>`;
+                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Load a song or paste a link from the web to view or edit lyrics.</p>`;
                     return;
                 }
                 if (parsedLines.length === 0) {
@@ -1460,7 +1677,7 @@
             function renderMusicPlaylist() {
                 musicPlaylistList.innerHTML = "";
                 if (musicPlaylist.length === 0) {
-                    musicPlaylistList.innerHTML = `<li class="playlist-item"><span>No songs loaded. Paste a YouTube link or tap the folder icon.</span></li>`;
+                    musicPlaylistList.innerHTML = `<li class="playlist-item"><span>No songs loaded. Paste a link from the web or tap the folder icon.</span></li>`;
                     return;
                 }
                 musicPlaylist.forEach((track, index) => {
@@ -1475,7 +1692,7 @@
                     li.appendChild(name);
                     li.addEventListener("click", () => {
                         if (index === currentTrack) {
-                            if (!track.isYouTube) toggleMusicPlay();
+                            if (!track.isWebLink) toggleMusicPlay();
                             return;
                         }
                         const direction = index > currentTrack ? "next" : "prev";
@@ -1498,8 +1715,8 @@
                 audio.pause();
                 audio.removeAttribute("src");
                 audio.load();
-                youtubeIframe.src = "";
-                youtubeEmbedWrapper.hidden = true;
+                webIframe.src = "";
+                webEmbedWrapper.hidden = true;
                 trackInfo.hidden = false;
                 musicProgressBar.hidden = false;
                 titleDisplay.textContent = "No Song Selected";
@@ -1523,17 +1740,17 @@
 
                 const updateContent = () => {
                     updateMediaSessionMetadata(track);
-                    if (track.isYouTube) {
+                    if (track.isWebLink) {
                         audio.pause();
                         audio.removeAttribute("src");
                         setMusicPlayingState(false);
                         trackInfo.hidden = true;
                         musicProgressBar.hidden = true;
-                        youtubeEmbedWrapper.hidden = false;
-                        youtubeIframe.src = track.embedUrl;
+                        webEmbedWrapper.hidden = false;
+                        webIframe.src = track.embedUrl;
                     } else {
-                        youtubeIframe.src = "";
-                        youtubeEmbedWrapper.hidden = true;
+                        webIframe.src = "";
+                        webEmbedWrapper.hidden = true;
                         trackInfo.hidden = false;
                         musicProgressBar.hidden = false;
                         audio.src = track.file;
@@ -1546,7 +1763,7 @@
                     renderMusicPlaylist();
                 };
 
-                if (!direction || track.isYouTube || document.visibilityState !== "visible") {
+                if (!direction || track.isWebLink || document.visibilityState !== "visible") {
                     updateContent();
                     return;
                 }
@@ -1569,7 +1786,7 @@
             function toggleMusicPlay() {
                 if (musicPlaylist.length === 0) return;
                 const track = musicPlaylist[currentTrack];
-                if (!track || track.isYouTube || !audio.src) return;
+                if (!track || track.isWebLink || !audio.src) return;
                 if (audio.paused) {
                     playLocalAudio();
                 } else {
@@ -1602,13 +1819,14 @@
                 lyricsEditor.hidden = false;
                 lyricsTextarea.focus();
             });
-            saveLyricsBtn.addEventListener("click", () => {
+            saveLyricsBtn.addEventListener("click", async () => {
                 if (musicPlaylist.length === 0) return;
                 const track = musicPlaylist[currentTrack];
                 if (!track) return;
                 track.lyrics = lyricsTextarea.value;
                 lyricsEditor.hidden = true;
                 lyricsDisplay.hidden = false;
+                await persistMusicPlaylist();
                 renderLyrics(track.lyrics);
                 syncLyricsToTime(audio.currentTime);
             });
@@ -1618,43 +1836,43 @@
             });
 
             musicUploadBtn.addEventListener("click", () => musicFileInput.click());
-            musicFileInput.addEventListener("change", (event) => {
+            musicFileInput.addEventListener("change", async (event) => {
                 const files = Array.from(event.target.files || []);
                 if (files.length === 0) return;
                 const firstNewIndex = musicPlaylist.length;
                 files.forEach((file) => {
-                    musicPlaylist.push({
+                    musicPlaylist.push(hydrateTrackRuntimeUrls({
                         title: file.name.replace(/\.[^/.]+$/, ""),
-                        file: URL.createObjectURL(file),
+                        fileBlob: file,
                         cover: DEFAULT_COVER,
                         lyrics: "",
-                        isYouTube: false,
-                        isLocalCover: false
-                    });
+                        isWebLink: false
+                    }));
                 });
                 currentTrack = firstNewIndex;
+                await persistMusicPlaylist();
                 loadMusicTrack(currentTrack, firstNewIndex > 0 ? "next" : null, true);
                 musicFileInput.value = "";
             });
 
             coverUploadBtn.addEventListener("click", () => {
-                if (musicPlaylist.length === 0 || musicPlaylist[currentTrack]?.isYouTube) return;
+                if (musicPlaylist.length === 0 || musicPlaylist[currentTrack]?.isWebLink) return;
                 coverInput.click();
             });
 
-            coverInput.addEventListener("change", (event) => {
+            coverInput.addEventListener("change", async (event) => {
                 const file = event.target.files && event.target.files[0];
                 if (!file) return;
                 const track = musicPlaylist[currentTrack];
-                if (!track || track.isYouTube) return;
-                if (track.isLocalCover && track.cover.startsWith("blob:")) {
+                if (!track || track.isWebLink) return;
+                if (track.cover && track.cover.startsWith("blob:")) {
                     URL.revokeObjectURL(track.cover);
                 }
-                const newCoverUrl = URL.createObjectURL(file);
-                track.cover = newCoverUrl;
-                track.isLocalCover = true;
-                coverDisplay.src = newCoverUrl;
+                track.coverBlob = file;
+                track.cover = URL.createObjectURL(file);
+                coverDisplay.src = track.cover;
                 updateMediaSessionMetadata(track);
+                await persistMusicPlaylist();
                 renderMusicPlaylist();
                 coverInput.value = "";
             });
@@ -1680,21 +1898,20 @@
             musicPrevBtn.addEventListener("click", prevMusicTrack);
             audio.addEventListener("ended", nextMusicTrack);
 
-            loadMusicTrack(currentTrack);
-
-            // Video Player State (Anti-Freeze Fix Integrated)
+            // Video Player State (Anti-Freeze + Overlay Box + Persistent Storage)
             const videoPlaylist = [];
             let currentVideoIndex = 0;
             let isSeeking = false;
             let stallTimer = null;
 
-            const video = document.getElementById("video-player");
+            const video = videoEl;
             const videoWrapper = document.getElementById("video-wrapper");
             const videoPlaceholder = document.getElementById("video-placeholder");
             const videoTitle = document.getElementById("video-title");
             const videoPlayBtn = document.getElementById("video-play-btn");
             const videoPrevBtn = document.getElementById("video-prev-btn");
             const videoNextBtn = document.getElementById("video-next-btn");
+            const overlayPipBtn = document.getElementById("overlay-pip-btn");
             const muteBtn = document.getElementById("mute-btn");
             const fullscreenBtn = document.getElementById("fullscreen-btn");
             const videoUploadBtn = document.getElementById("video-upload-btn");
@@ -1703,6 +1920,22 @@
             const currentTimeEl = document.getElementById("current-time");
             const totalDurationEl = document.getElementById("total-duration");
             const videoPlaylistList = document.getElementById("video-playlist-list");
+
+            async function persistVideoPlaylist() {
+                const serializable = videoPlaylist.map((v) => ({
+                    title: v.title,
+                    fileBlob: v.fileBlob || null
+                }));
+                await AppStorage.setItem("videoPlaylist", serializable);
+            }
+
+            function hydrateVideoItem(item) {
+                return {
+                    title: item.title,
+                    fileBlob: item.fileBlob || null,
+                    file: item.fileBlob instanceof Blob ? URL.createObjectURL(item.fileBlob) : (item.file || "")
+                };
+            }
 
             function formatClock(seconds) {
                 if (!isFinite(seconds) || seconds < 0) return "00:00";
@@ -1774,7 +2007,7 @@
                     return;
                 }
                 const item = videoPlaylist[index];
-                if (!item) return;
+                if (!item || !item.file) return;
 
                 video.pause();
                 video.src = item.file;
@@ -1867,6 +2100,14 @@
                 }
             }
 
+            if (overlayPipBtn) {
+                overlayPipBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (!video.src) return;
+                    requestOverlayPermissionThenRun(triggerFloatingVideoBox);
+                });
+            }
+
             videoPlayBtn.addEventListener("click", toggleVideoPlay);
             videoWrapper.addEventListener("click", toggleVideoPlay);
             videoNextBtn.addEventListener("click", nextVideoTrack);
@@ -1896,7 +2137,7 @@
             });
 
             videoUploadBtn.addEventListener("click", () => videoFileInput.click());
-            videoFileInput.addEventListener("change", (event) => {
+            videoFileInput.addEventListener("change", async (event) => {
                 const files = Array.from(event.target.files || []);
                 if (files.length === 0) return;
 
@@ -1906,12 +2147,13 @@
                 }
 
                 files.forEach((file) => {
-                    videoPlaylist.push({
+                    videoPlaylist.push(hydrateVideoItem({
                         title: file.name.replace(/\.[^/.]+$/, ""),
-                        file: URL.createObjectURL(file)
-                    });
+                        fileBlob: file
+                    }));
                 });
                 currentVideoIndex = 0;
+                await persistVideoPlaylist();
                 loadVideoTrack(0, true);
                 videoFileInput.value = "";
             });
@@ -1941,7 +2183,32 @@
                 isSeeking = false;
             });
 
-            loadVideoTrack(currentVideoIndex);
+            // Restore saved data from persistent app storage on startup
+            (async function restoreSavedState() {
+                const savedPerm = await AppStorage.getItem("overlayPermission");
+                if (savedPerm === "granted" || savedPerm === "denied") {
+                    overlayPermission = savedPerm;
+                }
+
+                const savedMusic = await AppStorage.getItem("musicPlaylist");
+                if (Array.isArray(savedMusic) && savedMusic.length > 0) {
+                    savedMusic.forEach((item) => {
+                        musicPlaylist.push(hydrateTrackRuntimeUrls(item));
+                    });
+                    currentTrack = 0;
+                }
+                loadMusicTrack(currentTrack);
+
+                const savedVideos = await AppStorage.getItem("videoPlaylist");
+                if (Array.isArray(savedVideos) && savedVideos.length > 0) {
+                    savedVideos.forEach((item) => {
+                        const hydrated = hydrateVideoItem(item);
+                        if (hydrated.file) videoPlaylist.push(hydrated);
+                    });
+                    currentVideoIndex = 0;
+                }
+                loadVideoTrack(currentVideoIndex);
+            })();
         });
     </script>
 </body>
