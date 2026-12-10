@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>V-Player App v6.0.2</title>
+    <title>V-Player App v8.0</title>
 
     <!-- PWA & Mobile App Meta Tags -->
     <meta name="theme-color" content="#5b147a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="V-Player v6.0.2">
+    <meta name="apple-mobile-web-app-title" content="V-Player v8.0">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./icon-192.png">
 
@@ -122,7 +122,8 @@
         }
 
         .install-app-btn,
-        .force-update-btn {
+        .force-update-btn,
+        .dark-mode-toggle-btn {
             background: linear-gradient(135deg, #f5deb3, #ffd166);
             color: #2b1055;
             border: none;
@@ -137,13 +138,16 @@
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
         }
 
-        .force-update-btn {
+        .force-update-btn,
+        .dark-mode-toggle-btn {
             background: rgba(255, 255, 255, 0.16);
             color: var(--cream);
             border: 1px solid var(--cream);
         }
 
-        .force-update-btn:hover {
+        .force-update-btn:hover,
+        .dark-mode-toggle-btn:hover,
+        .dark-mode-toggle-btn.active {
             background: var(--cream);
             color: #2b1055;
         }
@@ -222,7 +226,7 @@
 
         .permission-card {
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             background: #2b1055;
             border: 3px solid var(--cream);
             border-radius: 1.5rem;
@@ -244,6 +248,40 @@
         .permission-card p {
             font-size: 0.9rem;
             line-height: 1.45;
+            color: #fff;
+        }
+
+        .changelog-scroll {
+            max-height: 55vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 4px;
+        }
+
+        .changelog-entry {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(245, 222, 179, 0.45);
+            border-radius: 0.95rem;
+            padding: 10px 12px;
+        }
+
+        .changelog-entry-title {
+            color: var(--cream);
+            font-weight: 800;
+            font-size: 0.88rem;
+            margin-bottom: 5px;
+        }
+
+        .changelog-list {
+            list-style: disc;
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.84rem;
+            line-height: 1.4;
             color: #fff;
         }
 
@@ -875,11 +913,12 @@
             text-overflow: ellipsis;
         }
 
-        .fav-star-btn {
+        .fav-star-btn,
+        .delete-item-btn {
             background: none;
             border: none;
-            color: rgba(255, 255, 255, 0.65);
-            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.92rem;
             cursor: pointer;
             padding: 4px;
             flex-shrink: 0;
@@ -889,10 +928,18 @@
             color: #ff4d6d;
         }
 
+        .delete-item-btn:hover {
+            color: #fca5a5;
+        }
+
         .playlist-item.active {
             background: var(--cream);
             color: #2b1055;
             font-weight: 700;
+        }
+
+        .playlist-item.active .delete-item-btn {
+            color: #5b147a;
         }
 
         /* Lyrics Panel */
@@ -1008,8 +1055,6 @@
             background: linear-gradient(-45deg, #1d4ed8, purple, pink, purple);
             background-size: 300% 300%;
             animation: gradientFlow 8s ease infinite;
-            transform: translateZ(0);
-            will-change: transform;
         }
 
         .video-player-card:fullscreen,
@@ -1067,22 +1112,93 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transform: translateZ(0);
         }
 
         #video-player {
+            position: relative;
+            z-index: 1;
             width: 100%;
             height: 100%;
             object-fit: contain;
-            background: #000;
-            transform: translateZ(0);
-            will-change: transform;
+            background: transparent;
+            transform: scale(1);
+            transform-origin: center center;
+            transition: transform 0.08s linear;
+        }
+
+        .video-wrapper.gesturing #video-player {
+            transition: none;
+        }
+
+        /* Transparent Gesture Layer on top of Video without hiding it */
+        .video-gesture-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 8;
+            background: transparent;
+            cursor: pointer;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Big Center Gesture HUD Indicator (fades out after 1s) */
+        .gesture-hud {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            min-width: 132px;
+            padding: 16px 22px;
+            border-radius: 1.35rem;
+            background: rgba(14, 6, 32, 0.84);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--cream);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #fff;
+            pointer-events: none;
+            z-index: 18;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .gesture-hud.visible {
+            opacity: 1;
+            transition: opacity 0.06s ease;
+        }
+
+        .gesture-hud i {
+            font-size: 2rem;
+            color: var(--cream);
+        }
+
+        .gesture-hud-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.3px;
+        }
+
+        .gesture-hud-sub {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--cream);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .gesture-hud-sub:empty {
+            display: none;
         }
 
         .video-placeholder {
             position: absolute;
             inset: 0;
+            z-index: 4;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1117,7 +1233,7 @@
             gap: 10px;
             opacity: 1;
             transition: opacity 0.25s ease;
-            z-index: 12;
+            z-index: 22;
         }
 
         .video-player-card:fullscreen .fs-controls-overlay,
@@ -1233,6 +1349,150 @@
             z-index: 15;
         }
 
+        /* True Black (#000000) + Grey Surfaces/Text Dark Mode Across All Screens */
+        body.dark-mode-active {
+            animation: none;
+            background: #000000;
+            color: #b8b8b8;
+            --color-1: #000000;
+            --color-2: #000000;
+            --accent: #8a8a8a;
+            --cream: #a8a8a8;
+            --text: #b8b8b8;
+        }
+
+        body.dark-mode-active .top-nav,
+        body.dark-mode-active .ios-install-banner,
+        body.dark-mode-active .drawer-links,
+        body.dark-mode-active .music-player,
+        body.dark-mode-active .lyrics-panel,
+        body.dark-mode-active .video-player-card,
+        body.dark-mode-active .video-player-card:fullscreen,
+        body.dark-mode-active .video-player-card:-webkit-full-screen,
+        body.dark-mode-active .permission-card,
+        body.dark-mode-active .feature-drawer,
+        body.dark-mode-active .dsp-panel,
+        body.dark-mode-active .visualizer-box,
+        body.dark-mode-active .video-wrapper,
+        body.dark-mode-active .video-placeholder,
+        body.dark-mode-active .web-embed-wrapper,
+        body.dark-mode-active .mini-video-box,
+        body.dark-mode-active .thumb-preview-popover,
+        body.dark-mode-active .fs-controls-overlay,
+        body.dark-mode-active .gesture-hud,
+        body.dark-mode-active .back-to-top {
+            animation: none;
+            background: #000000;
+            border-color: #6e6e6e;
+            color: #b8b8b8;
+        }
+
+        body.dark-mode-active .permission-modal {
+            background: rgba(0, 0, 0, 0.88);
+        }
+
+        body.dark-mode-active .changelog-entry,
+        body.dark-mode-active .eq-band,
+        body.dark-mode-active .volume-row,
+        body.dark-mode-active .playlist-item,
+        body.dark-mode-active #web-url-input,
+        body.dark-mode-active #playlist-search-input,
+        body.dark-mode-active #lyrics-textarea,
+        body.dark-mode-active .inline-inputs input,
+        body.dark-mode-active .inline-inputs select,
+        body.dark-mode-active .dsp-row select,
+        body.dark-mode-active .hw-badge,
+        body.dark-mode-active .ios-install-banner button {
+            background: #000000;
+            color: #b8b8b8;
+            border-color: #6e6e6e;
+        }
+
+        body.dark-mode-active #song-title {
+            background: #2e2e2e;
+            color: #d0d0d0;
+        }
+
+        body.dark-mode-active .version-tag,
+        body.dark-mode-active .mode-tab.active,
+        body.dark-mode-active .mode-tab:hover,
+        body.dark-mode-active .drawer-btn.active,
+        body.dark-mode-active .pill-btn.active,
+        body.dark-mode-active .player-controls button:hover,
+        body.dark-mode-active .player-controls button.active-toggle,
+        body.dark-mode-active .btn-allow,
+        body.dark-mode-active .force-update-btn:hover,
+        body.dark-mode-active .dark-mode-toggle-btn:hover,
+        body.dark-mode-active .dark-mode-toggle-btn.active {
+            background: #8c8c8c;
+            color: #000000;
+            border-color: #8c8c8c;
+        }
+
+        body.dark-mode-active .mode-tab,
+        body.dark-mode-active .drawer-btn,
+        body.dark-mode-active .pill-btn,
+        body.dark-mode-active .player-controls button,
+        body.dark-mode-active .btn-deny,
+        body.dark-mode-active .force-update-btn,
+        body.dark-mode-active .dark-mode-toggle-btn,
+        body.dark-mode-active .lyrics-actions button,
+        body.dark-mode-active .lyrics-editor-actions button,
+        body.dark-mode-active .fs-controls-overlay button {
+            background: #000000;
+            color: #b0b0b0;
+            border-color: #6e6e6e;
+        }
+
+        body.dark-mode-active .install-app-btn {
+            background: #969696;
+            color: #000000;
+        }
+
+        body.dark-mode-active .playlist-item.active {
+            background: #7c7c7c;
+            color: #000000;
+        }
+
+        body.dark-mode-active .playlist-item.active i,
+        body.dark-mode-active .playlist-item.active .delete-item-btn {
+            color: #000000;
+        }
+
+        body.dark-mode-active p,
+        body.dark-mode-active li,
+        body.dark-mode-active span,
+        body.dark-mode-active label,
+        body.dark-mode-active #video-title,
+        body.dark-mode-active .lyric-line,
+        body.dark-mode-active .lyrics-empty,
+        body.dark-mode-active .lyrics-hint {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode-active .lyric-line.active,
+        body.dark-mode-active .changelog-entry-title,
+        body.dark-mode-active .permission-card h3,
+        body.dark-mode-active .lyrics-header h3,
+        body.dark-mode-active .feature-drawer h4,
+        body.dark-mode-active .brand-btn,
+        body.dark-mode-active .volume-badge,
+        body.dark-mode-active .progress-row {
+            color: #c4c4c4;
+        }
+
+        body.dark-mode-active ::placeholder {
+            color: #888888;
+        }
+
+        body.dark-mode-active #music-progress-bar,
+        body.dark-mode-active #video-progress-bar,
+        body.dark-mode-active #volume-slider,
+        body.dark-mode-active #crossfade-slider,
+        body.dark-mode-active .eq-band input[type="range"] {
+            accent-color: #9a9a9a;
+        }
+
         @media (max-width: 640px) {
             .mode-tabs {
                 display: none;
@@ -1316,10 +1576,15 @@
             <button type="button" class="brand-btn" data-view="music">
                 <i class="fa-solid fa-compact-disc"></i>
                 <span>V-PLAYER</span>
-                <span class="version-tag">v6.0.2</span>
+                <span class="version-tag">v8.0</span>
             </button>
 
             <div class="nav-right">
+                <button type="button" id="dark-mode-toggle-btn" class="dark-mode-toggle-btn" title="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+
                 <button type="button" id="force-update-btn" class="force-update-btn" title="Force update app">
                     <i class="fa-solid fa-rotate"></i>
                     <span>Force Update</span>
@@ -1350,6 +1615,9 @@
                     </button>
                     <button type="button" class="drawer-btn" data-view="video">
                         <i class="fa-solid fa-film"></i> Video Player
+                    </button>
+                    <button type="button" id="drawer-dark-mode-btn" class="drawer-btn">
+                        <i class="fa-solid fa-moon"></i> Dark Mode: Off
                     </button>
                     <button type="button" id="drawer-force-update" class="drawer-btn">
                         <i class="fa-solid fa-rotate"></i> Force Update
@@ -1425,36 +1693,17 @@
                         <button type="button" id="lyrics-toggle-btn" class="fa-solid fa-align-left" title="Toggle lyrics"></button>
                     </div>
 
-                    <!-- Feature Pills: Listen Together (Jam), Alarm, Mobile Car Mode -->
+                    <!-- Feature Pills: Alarm, Mobile Car Mode & Release Notes -->
                     <div class="feature-strip">
-                        <button type="button" id="jam-drawer-btn" class="pill-btn">
-                            <i class="fa-solid fa-users"></i> Listen Together
-                        </button>
                         <button type="button" id="alarm-drawer-btn" class="pill-btn">
                             <i class="fa-solid fa-bell"></i> Alarm
                         </button>
                         <button type="button" id="car-mode-btn" class="pill-btn" hidden>
                             <i class="fa-solid fa-car"></i> Car Mode
                         </button>
-                    </div>
-
-                    <!-- Listen Together (Synced Room / Jam) Drawer -->
-                    <div class="feature-drawer" id="jam-drawer" hidden>
-                        <h4>
-                            <span><i class="fa-solid fa-users"></i> Listen Together (Room Sync)</span>
-                            <span id="jam-status-text" style="font-size:0.75rem; color:#fef08a;">Offline</span>
-                        </h4>
-                        <div class="inline-inputs">
-                            <input type="text" id="jam-room-input" placeholder="Room code (e.g. VIBE42)" maxlength="12">
-                            <button type="button" id="jam-create-btn" class="pill-btn">New Code</button>
-                            <button type="button" id="jam-join-btn" class="pill-btn active">Join / Sync</button>
-                        </div>
-                        <div class="inline-inputs">
-                            <button type="button" id="jam-sync-now-btn" class="pill-btn">
-                                <i class="fa-solid fa-bolt"></i> Sync Play at Exact Second
-                            </button>
-                            <span style="font-size:0.74rem; color:rgba(255,255,255,0.8);">Works with local tracks &amp; YouTube links</span>
-                        </div>
+                        <button type="button" id="whats-new-btn" class="pill-btn">
+                            <i class="fa-solid fa-bullhorn"></i> What's New
+                        </button>
                     </div>
 
                     <!-- Gradual-Volume Alarm Drawer -->
@@ -1612,10 +1861,20 @@
                 </div>
 
                 <div class="video-wrapper" id="video-wrapper">
-                    <video id="video-player" crossorigin="anonymous" decoding="async" playsinline preload="metadata"></video>
+                    <video id="video-player" playsinline preload="metadata"></video>
                     <div class="video-placeholder" id="video-placeholder">
                         <i class="fa-solid fa-film"></i>
                         <span>No Video Loaded</span>
+                    </div>
+
+                    <!-- Transparent Gesture Layer sitting on top of Video without hiding it -->
+                    <div class="video-gesture-layer" id="video-gesture-layer" aria-label="Video gestures"></div>
+
+                    <!-- Big Center Gesture Indicator -->
+                    <div class="gesture-hud" id="gesture-hud" aria-live="polite">
+                        <i class="fa-solid fa-sun" id="gesture-hud-icon"></i>
+                        <span class="gesture-hud-value" id="gesture-hud-value">100%</span>
+                        <span class="gesture-hud-sub" id="gesture-hud-sub"></span>
                     </div>
 
                     <div class="fs-controls-overlay" id="fs-controls-overlay" onclick="event.stopPropagation()">
@@ -1662,6 +1921,36 @@
                 >
             </div>
         </section>
+    </div>
+
+    <!-- App Update & Bug Fixes Modal -->
+    <div id="update-notes-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="update-notes-title" hidden>
+        <div class="permission-card">
+            <h3 id="update-notes-title">
+                <i class="fa-solid fa-sparkles"></i>
+                <span id="update-notes-heading">V-Player Updated to v8.0</span>
+            </h3>
+            <p>Here are the latest updates and bug fixes in V-Player:</p>
+            <div id="update-notes-body" class="changelog-scroll"></div>
+            <div class="permission-actions">
+                <button type="button" id="dismiss-update-notes-btn" class="btn-allow">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Playlist Item Removal Confirmation Modal -->
+    <div id="playlist-delete-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="playlist-delete-title" hidden>
+        <div class="permission-card">
+            <h3 id="playlist-delete-title">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Remove from Playlist</span>
+            </h3>
+            <p id="playlist-delete-message">Remove this song from playlist?</p>
+            <div class="permission-actions">
+                <button type="button" id="cancel-playlist-delete" class="btn-deny">No</button>
+                <button type="button" id="confirm-playlist-delete" class="btn-allow">Yes</button>
+            </div>
+        </div>
     </div>
 
     <!-- Volume >80% Limiter Override Permission Prompt -->
@@ -1711,6 +2000,35 @@
     </a>
 
     <script>
+        const CURRENT_APP_VERSION = "8.0";
+        const VERSION_CHANGELOG = [
+            {
+                version: "8.0",
+                title: "v8.0 — Dark Mode & Guaranteed Update Popup",
+                items: [
+                    "Added a Dark Mode toggle on the main screen that persists across sessions and turns dark surfaces true black (#000000) with grey highlights and text across all screens.",
+                    "Ensured the update and bug fix modal always pops up when opening a new app version."
+                ]
+            },
+            {
+                version: "7.0.2",
+                title: "v7.0.2 — Update & Bug Fix Popup",
+                items: [
+                    "Added an automatic update popup on app launch showing previous updates and bug fixes.",
+                    "Added a What's New button in the Music drawer so you can reopen release notes anytime."
+                ]
+            },
+            {
+                version: "7.0.1",
+                title: "v7.0.1 — Gesture Video Fix & Playlist Removal",
+                items: [
+                    "Fixed black video screen bug so video frames stay visible above the transparent gesture layer.",
+                    "Added a delete/trash button on playlist items with a confirmation prompt that removes items from the playlist only without deleting device files.",
+                    "Removed Listen Together code, buttons, and screens from the music player."
+                ]
+            }
+        ];
+
         // --- 1. Force Update & PWA Registration ---
         async function forceAppUpdate() {
             try {
@@ -1876,6 +2194,90 @@
                 carModeBtn.hidden = !mobileOnly;
             }
 
+            const darkModeBtn = document.getElementById("dark-mode-toggle-btn");
+            const drawerDarkModeBtn = document.getElementById("drawer-dark-mode-btn");
+            let darkModeEnabled = false;
+
+            function applyDarkMode(enabled, persist = true) {
+                darkModeEnabled = Boolean(enabled);
+                document.body.classList.toggle("dark-mode-active", darkModeEnabled);
+                if (darkModeBtn) {
+                    darkModeBtn.classList.toggle("active", darkModeEnabled);
+                    const icon = darkModeBtn.querySelector("i");
+                    if (icon) {
+                        icon.className = darkModeEnabled ? "fa-solid fa-sun" : "fa-solid fa-moon";
+                    }
+                    const label = darkModeBtn.querySelector("span");
+                    if (label) {
+                        label.textContent = darkModeEnabled ? "Dark: ON" : "Dark Mode";
+                    }
+                }
+                if (drawerDarkModeBtn) {
+                    drawerDarkModeBtn.classList.toggle("active", darkModeEnabled);
+                    drawerDarkModeBtn.innerHTML = `<i class="fa-solid ${darkModeEnabled ? "fa-sun" : "fa-moon"}"></i> Dark Mode: ${darkModeEnabled ? "On" : "Off"}`;
+                }
+                if (persist) {
+                    MediaDB.setSetting("darkModeEnabled", darkModeEnabled).catch(() => {});
+                }
+            }
+
+            function toggleDarkMode() {
+                applyDarkMode(!darkModeEnabled, true);
+            }
+
+            darkModeBtn?.addEventListener("click", toggleDarkMode);
+            drawerDarkModeBtn?.addEventListener("click", toggleDarkMode);
+
+            const updateNotesModal = document.getElementById("update-notes-modal");
+            const updateNotesHeading = document.getElementById("update-notes-heading");
+            const updateNotesBody = document.getElementById("update-notes-body");
+            const dismissUpdateNotesBtn = document.getElementById("dismiss-update-notes-btn");
+            const whatsNewBtn = document.getElementById("whats-new-btn");
+
+            function renderUpdateNotes(previousVersion = null) {
+                if (!updateNotesBody) return;
+                if (updateNotesHeading) {
+                    updateNotesHeading.textContent = previousVersion
+                        ? `Updated from v${previousVersion} to v${CURRENT_APP_VERSION}`
+                        : `V-Player v${CURRENT_APP_VERSION} Updates & Fixes`;
+                }
+                updateNotesBody.innerHTML = "";
+                VERSION_CHANGELOG.forEach((entry) => {
+                    const box = document.createElement("div");
+                    box.className = "changelog-entry";
+
+                    const titleEl = document.createElement("div");
+                    titleEl.className = "changelog-entry-title";
+                    titleEl.textContent = entry.title;
+
+                    const ul = document.createElement("ul");
+                    ul.className = "changelog-list";
+                    entry.items.forEach((bulletText) => {
+                        const li = document.createElement("li");
+                        li.textContent = bulletText;
+                        ul.appendChild(li);
+                    });
+
+                    box.appendChild(titleEl);
+                    box.appendChild(ul);
+                    updateNotesBody.appendChild(box);
+                });
+            }
+
+            function openUpdateNotesModal(previousVersion = null) {
+                renderUpdateNotes(previousVersion);
+                if (updateNotesModal) updateNotesModal.hidden = false;
+            }
+
+            dismissUpdateNotesBtn?.addEventListener("click", async () => {
+                if (updateNotesModal) updateNotesModal.hidden = true;
+                await MediaDB.setSetting("lastSeenAppVersion", CURRENT_APP_VERSION);
+            });
+
+            whatsNewBtn?.addEventListener("click", () => {
+                openUpdateNotesModal(null);
+            });
+
             const sidebarCheckbox = document.getElementById("sidebar-active");
             const viewButtons = document.querySelectorAll("[data-view]");
             const panels = {
@@ -1891,6 +2293,30 @@
             const miniVideoBox = document.getElementById("mini-video-box");
             const miniVideoPreview = document.getElementById("mini-video-preview");
             const closeMiniVideoBtn = document.getElementById("close-mini-video");
+
+            const deleteModal = document.getElementById("playlist-delete-modal");
+            const deleteMessageEl = document.getElementById("playlist-delete-message");
+            const confirmDeleteBtn = document.getElementById("confirm-playlist-delete");
+            const cancelDeleteBtn = document.getElementById("cancel-playlist-delete");
+            let pendingDeleteAction = null;
+
+            function promptPlaylistRemoval(message, onConfirm) {
+                pendingDeleteAction = onConfirm;
+                if (deleteMessageEl) deleteMessageEl.textContent = message;
+                if (deleteModal) deleteModal.hidden = false;
+            }
+
+            confirmDeleteBtn?.addEventListener("click", async () => {
+                const action = pendingDeleteAction;
+                pendingDeleteAction = null;
+                if (deleteModal) deleteModal.hidden = true;
+                if (typeof action === "function") await action();
+            });
+
+            cancelDeleteBtn?.addEventListener("click", () => {
+                pendingDeleteAction = null;
+                if (deleteModal) deleteModal.hidden = true;
+            });
 
             let overlayPermission = "prompt";
             let pendingOverlayAction = null;
@@ -2156,9 +2582,15 @@
                         const x = i * (barWidth + gap);
                         const y = h - barHeight;
                         const grad = visCtx.createLinearGradient(0, y, 0, h);
-                        grad.addColorStop(0, "#ffd166");
-                        grad.addColorStop(0.5, "#ff85c0");
-                        grad.addColorStop(1, "#a855f7");
+                        if (darkModeEnabled) {
+                            grad.addColorStop(0, "#cccccc");
+                            grad.addColorStop(0.5, "#8e8e8e");
+                            grad.addColorStop(1, "#555555");
+                        } else {
+                            grad.addColorStop(0, "#ffd166");
+                            grad.addColorStop(0.5, "#ff85c0");
+                            grad.addColorStop(1, "#a855f7");
+                        }
                         visCtx.fillStyle = grad;
                         visCtx.beginPath();
                         visCtx.roundRect(x, y, barWidth, barHeight, 3);
@@ -2167,7 +2599,7 @@
                 } else {
                     for (let i = 0; i < barCount; i++) {
                         const x = i * (barWidth + gap);
-                        visCtx.fillStyle = "rgba(245, 222, 179, 0.28)";
+                        visCtx.fillStyle = darkModeEnabled ? "rgba(160, 160, 160, 0.3)" : "rgba(245, 222, 179, 0.28)";
                         visCtx.beginPath();
                         visCtx.roundRect(x, h - 5, barWidth, 5, 2);
                         visCtx.fill();
@@ -2302,7 +2734,6 @@
 
             // --- Feature Drawers Toggle Helpers ---
             const drawers = {
-                jam: document.getElementById("jam-drawer"),
                 alarm: document.getElementById("alarm-drawer"),
                 car: document.getElementById("car-drawer")
             };
@@ -2314,7 +2745,6 @@
                 });
             }
 
-            document.getElementById("jam-drawer-btn")?.addEventListener("click", () => toggleFeatureDrawer("jam"));
             document.getElementById("alarm-drawer-btn")?.addEventListener("click", () => {
                 populateAlarmSongOptions();
                 toggleFeatureDrawer("alarm");
@@ -2395,102 +2825,6 @@
             const editLyricsBtn = document.getElementById("edit-lyrics-btn");
             const saveLyricsBtn = document.getElementById("save-lyrics-btn");
             const cancelLyricsBtn = document.getElementById("cancel-lyrics-btn");
-
-            // --- Listen Together (Synced Room / Jam) ---
-            let jamChannel = null;
-            let activeJamRoom = "";
-            let applyingRemoteJam = false;
-
-            const jamRoomInput = document.getElementById("jam-room-input");
-            const jamStatusText = document.getElementById("jam-status-text");
-
-            function broadcastJamState(action) {
-                if (!activeJamRoom || applyingRemoteJam) return;
-                const track = getCurrentTrack();
-                const payload = {
-                    room: activeJamRoom,
-                    action,
-                    trackId: track?.id || null,
-                    embedUrl: track?.embedUrl || "",
-                    isWebLink: Boolean(track?.isWebLink),
-                    position: !track?.isWebLink ? (activeDeck.currentTime || 0) : 0,
-                    sentAt: Date.now()
-                };
-                try {
-                    jamChannel?.postMessage(payload);
-                } catch {}
-                try {
-                    localStorage.setItem(`vplayer_jam_${activeJamRoom}`, JSON.stringify(payload));
-                } catch {}
-            }
-
-            function handleIncomingJamMessage(data) {
-                if (!data || data.room !== activeJamRoom) return;
-                applyingRemoteJam = true;
-                try {
-                    const elapsedSec = Math.max(0, (Date.now() - (data.sentAt || Date.now())) / 1000);
-                    const targetTime = (data.position || 0) + (data.action === "play" || data.action === "sync" ? elapsedSec : 0);
-
-                    if (data.trackId && musicPlaylist.some((t) => t.id === data.trackId)) {
-                        if (currentTrackId !== data.trackId) {
-                            loadMusicTrackById(data.trackId, null, false, false);
-                        }
-                    }
-
-                    if (data.isWebLink && data.embedUrl) {
-                        webEmbedWrapper.hidden = false;
-                        webIframe.src = data.embedUrl;
-                    } else if (!isNaN(activeDeck.duration) && activeDeck.duration > 0) {
-                        activeDeck.currentTime = Math.min(targetTime, activeDeck.duration);
-                    }
-
-                    if (data.action === "play" || data.action === "sync") {
-                        if (!data.isWebLink) {
-                            ensureAudioEngine();
-                            userPaused = false;
-                            activeDeck.play().then(() => setMusicPlayingState(true)).catch(() => {});
-                        }
-                    } else if (data.action === "pause") {
-                        userPaused = true;
-                        activeDeck.pause();
-                        setMusicPlayingState(false);
-                    }
-                } finally {
-                    setTimeout(() => { applyingRemoteJam = false; }, 120);
-                }
-            }
-
-            function connectJamRoom(code) {
-                const cleanCode = (code || "").trim().toUpperCase();
-                if (!cleanCode) return;
-                activeJamRoom = cleanCode;
-                jamRoomInput.value = cleanCode;
-                if (jamChannel) jamChannel.close();
-                if ("BroadcastChannel" in window) {
-                    jamChannel = new BroadcastChannel(`vplayer_jam_${cleanCode}`);
-                    jamChannel.onmessage = (e) => handleIncomingJamMessage(e.data);
-                }
-                if (jamStatusText) jamStatusText.textContent = `Room ${cleanCode}`;
-                broadcastJamState("sync");
-            }
-
-            window.addEventListener("storage", (e) => {
-                if (activeJamRoom && e.key === `vplayer_jam_${activeJamRoom}` && e.newValue) {
-                    try { handleIncomingJamMessage(JSON.parse(e.newValue)); } catch {}
-                }
-            });
-
-            document.getElementById("jam-create-btn")?.addEventListener("click", () => {
-                const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-                connectJamRoom(code);
-            });
-            document.getElementById("jam-join-btn")?.addEventListener("click", () => {
-                connectJamRoom(jamRoomInput.value);
-            });
-            document.getElementById("jam-sync-now-btn")?.addEventListener("click", () => {
-                if (!activeJamRoom) connectJamRoom(jamRoomInput.value || "JAM1");
-                broadcastJamState("sync");
-            });
 
             // --- Gradual-Volume Wake-Up Alarm ---
             let alarmConfig = { enabled: false, time: "07:00", songId: "", rampSec: 30, firedToday: "" };
@@ -2810,7 +3144,6 @@
                 await persistSongsToIndexedDB();
                 showWebStatus("Saved link from the web to IndexedDB!");
                 loadMusicTrackById(newTrack.id, null, !parsed.isEmbed, false);
-                broadcastJamState("track");
             }
 
             webEmbedBtn.addEventListener("click", () => handleWebAdd(webUrlInput.value));
@@ -3011,6 +3344,29 @@
                 }
             }
 
+            async function removeSongFromPlaylist(trackId) {
+                const idx = musicPlaylist.findIndex((t) => t.id === trackId);
+                if (idx === -1) return;
+                const removed = musicPlaylist[idx];
+                if (removed.file && removed.file.startsWith("blob:")) URL.revokeObjectURL(removed.file);
+                if (removed.cover && removed.cover.startsWith("blob:")) URL.revokeObjectURL(removed.cover);
+
+                const wasCurrent = currentTrackId === trackId;
+                musicPlaylist.splice(idx, 1);
+                await persistSongsToIndexedDB();
+                populateAlarmSongOptions();
+
+                if (musicPlaylist.length === 0) {
+                    currentTrackId = null;
+                    loadEmptyMusicState();
+                } else if (wasCurrent) {
+                    const nextTrack = musicPlaylist[Math.min(idx, musicPlaylist.length - 1)];
+                    loadMusicTrackById(nextTrack.id, null, !activeDeck.paused, false);
+                } else {
+                    renderMusicPlaylist();
+                }
+            }
+
             function renderMusicPlaylist() {
                 musicPlaylistList.innerHTML = "";
                 const visible = getVisibleTracks();
@@ -3047,9 +3403,19 @@
                         renderMusicPlaylist();
                     });
 
+                    const delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.className = "delete-item-btn fa-solid fa-trash";
+                    delBtn.title = "Remove song from playlist";
+                    delBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        promptPlaylistRemoval("Remove this song from playlist?", () => removeSongFromPlaylist(track.id));
+                    });
+
                     li.appendChild(thumb);
                     li.appendChild(name);
                     li.appendChild(favBtn);
+                    li.appendChild(delBtn);
 
                     li.addEventListener("click", () => {
                         if (track.id === currentTrackId) {
@@ -3057,7 +3423,6 @@
                             return;
                         }
                         loadMusicTrackById(track.id, "next", true, crossfadeSeconds > 0);
-                        broadcastJamState("track");
                     });
 
                     musicPlaylistList.appendChild(li);
@@ -3223,10 +3588,7 @@
                 if (activeDeck.paused) {
                     userPaused = false;
                     activeDeck.play()
-                        .then(() => {
-                            setMusicPlayingState(true);
-                            broadcastJamState("play");
-                        })
+                        .then(() => setMusicPlayingState(true))
                         .catch(() => setMusicPlayingState(false));
                 } else {
                     userPaused = true;
@@ -3234,7 +3596,6 @@
                     activeDeck.pause();
                     standbyDeck.pause();
                     setMusicPlayingState(false);
-                    broadcastJamState("pause");
                 }
             }
 
@@ -3256,7 +3617,6 @@
                 const nextIdx = idx >= 0 ? (idx + 1) % pool.length : 0;
                 const next = pool[nextIdx];
                 loadMusicTrackById(next.id, "next", true, useCrossfade);
-                broadcastJamState("track");
             }
 
             function prevMusicTrack() {
@@ -3270,7 +3630,6 @@
                 const prevIdx = idx >= 0 ? (idx - 1 + pool.length) % pool.length : 0;
                 const prev = pool[prevIdx];
                 loadMusicTrackById(prev.id, "prev", true, crossfadeSeconds > 0);
-                broadcastJamState("track");
             }
 
             [deckA, deckB].forEach((deck) => {
@@ -3295,7 +3654,6 @@
                 if (!isNaN(activeDeck.duration) && activeDeck.duration > 0) {
                     activeDeck.currentTime = (musicProgressBar.value / 100) * activeDeck.duration;
                     updateMediaSessionPosition();
-                    broadcastJamState("sync");
                 }
             });
 
@@ -3373,7 +3731,7 @@
             musicNextBtn.addEventListener("click", () => nextMusicTrack(crossfadeSeconds > 0));
             musicPrevBtn.addEventListener("click", prevMusicTrack);
 
-            // --- Video Player State (IndexedDB + Anti-Freeze + Overlay Box) ---
+            // --- Video Player State (IndexedDB + Anti-Freeze + Overlay Box + Screen Gestures) ---
             let videoPlaylist = [];
             let currentVideoIndex = 0;
             let isSeeking = false;
@@ -3474,6 +3832,7 @@
 
             const video = videoEl;
             const videoWrapper = document.getElementById("video-wrapper");
+            const gestureLayer = document.getElementById("video-gesture-layer");
             const videoPlaceholder = document.getElementById("video-placeholder");
             const videoTitle = document.getElementById("video-title");
             const videoPlayBtn = document.getElementById("video-play-btn");
@@ -3496,29 +3855,246 @@
             const fsMuteBtn = document.getElementById("fs-mute-btn");
             const fsExitBtn = document.getElementById("fs-exit-btn");
 
+            const thumbPopover = document.getElementById("thumb-preview-popover");
+            const thumbCanvas = document.getElementById("thumb-preview-canvas");
+            const thumbCtx = thumbCanvas?.getContext("2d");
+            const thumbTimeLabel = document.getElementById("thumb-preview-time");
+
             const FS_HIDE_DELAY_MS = 3000;
             let fsHideTimer = null;
 
-            const thumbPopover = document.getElementById("thumb-preview-popover");
-            const thumbCanvas = document.getElementById("thumb-preview-canvas");
-            const thumbCtx = thumbCanvas.getContext("2d");
-            const thumbTimeLabel = document.getElementById("thumb-preview-time");
-            const thumbHelperVideo = document.createElement("video");
-            thumbHelperVideo.muted = true;
-            thumbHelperVideo.playsinline = true;
-            thumbHelperVideo.preload = "auto";
+            // --- Screen Gestures & Big Center HUD (Brightness, Volume, Seek, Double-Tap, Pinch, Single Tap) ---
+            const gestureHud = document.getElementById("gesture-hud");
+            const gestureHudIcon = document.getElementById("gesture-hud-icon");
+            const gestureHudValue = document.getElementById("gesture-hud-value");
+            const gestureHudSub = document.getElementById("gesture-hud-sub");
 
-            function syncThumbSource() {
-                if (video.src) {
-                    thumbHelperVideo.src = video.src;
-                    thumbHelperVideo.load();
-                } else {
-                    thumbHelperVideo.removeAttribute("src");
+            let hudFadeTimer = null;
+            let videoBrightnessPct = 100;
+            let videoZoomScale = 1.0;
+
+            function applyVideoVisualTransform() {
+                const clampedZoom = Math.max(1.0, Math.min(3.0, videoZoomScale));
+                videoZoomScale = clampedZoom;
+                video.style.transform = `scale(${clampedZoom.toFixed(2)})`;
+                video.style.filter = `brightness(${(videoBrightnessPct / 100).toFixed(2)})`;
+            }
+
+            function syncMuteIconsFromState() {
+                const isMuted = video.muted || video.volume === 0;
+                muteBtn.classList.toggle("fa-volume-xmark", isMuted);
+                muteBtn.classList.toggle("fa-volume-high", !isMuted);
+                fsMuteBtn?.classList.toggle("fa-volume-xmark", isMuted);
+                fsMuteBtn?.classList.toggle("fa-volume-high", !isMuted);
+            }
+
+            function showGestureHud(iconClass, mainText, subText = "", keepVisible = false) {
+                if (!gestureHud) return;
+                gestureHudIcon.className = `fa-solid ${iconClass}`;
+                gestureHudValue.textContent = mainText;
+                gestureHudSub.textContent = subText;
+                gestureHud.classList.add("visible");
+                if (hudFadeTimer) {
+                    clearTimeout(hudFadeTimer);
+                    hudFadeTimer = null;
+                }
+                if (!keepVisible) {
+                    hudFadeTimer = setTimeout(() => {
+                        gestureHud.classList.remove("visible");
+                    }, 1000);
                 }
             }
 
-            function renderThumbnailAt(pct, clientX) {
+            function scheduleHudFadeAfterRelease() {
+                if (hudFadeTimer) clearTimeout(hudFadeTimer);
+                hudFadeTimer = setTimeout(() => {
+                    gestureHud?.classList.remove("visible");
+                }, 1000);
+            }
+
+            function formatSeekDelta(deltaSec) {
+                const rounded = Math.round(deltaSec);
+                return `${rounded >= 0 ? "+" : ""}${rounded}s`;
+            }
+
+            function applyRelativeSeek(deltaSeconds) {
                 if (!video.src || isNaN(video.duration) || video.duration <= 0) return;
+                const target = Math.max(0, Math.min(video.duration, video.currentTime + deltaSeconds));
+                video.currentTime = target;
+                videoProgressBar.value = (target / video.duration) * 100;
+                currentTimeEl.textContent = formatClock(target);
+            }
+
+            const activePointers = new Map();
+            let gestureMode = null;
+            let startX = 0;
+            let startY = 0;
+            let startBrightnessPct = 100;
+            let startVolumePct = 100;
+            let startVideoTime = 0;
+            let pendingSeekDelta = 0;
+            let initialPinchDist = 0;
+            let initialPinchZoom = 1;
+            let lastTapTime = 0;
+            let lastTapSide = null;
+            let singleTapTimer = null;
+            let suppressNextClick = false;
+
+            function getTouchDistance(p1, p2) {
+                return Math.hypot(p2.clientX - p1.clientX, p2.clientY - p1.clientY);
+            }
+
+            gestureLayer?.addEventListener("pointerdown", (e) => {
+                if (!video.src) return;
+
+                activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+
+                if (activePointers.size >= 2) {
+                    const pts = Array.from(activePointers.values());
+                    initialPinchDist = Math.max(10, getTouchDistance(pts[0], pts[1]));
+                    initialPinchZoom = videoZoomScale;
+                    gestureMode = "pinch";
+                    videoWrapper.classList.add("gesturing");
+                    showGestureHud("fa-magnifying-glass-plus", `${Math.round(videoZoomScale * 100)}%`, "Pinch zoom", true);
+                    return;
+                }
+
+                startX = e.clientX;
+                startY = e.clientY;
+                startBrightnessPct = videoBrightnessPct;
+                startVolumePct = Math.round((video.muted ? 0 : video.volume) * 100);
+                startVideoTime = isFinite(video.currentTime) ? video.currentTime : 0;
+                pendingSeekDelta = 0;
+                gestureMode = null;
+            });
+
+            gestureLayer?.addEventListener("pointermove", (e) => {
+                if (!activePointers.has(e.pointerId) || !video.src) return;
+                activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+
+                const rect = videoWrapper.getBoundingClientRect();
+
+                if (activePointers.size >= 2) {
+                    const pts = Array.from(activePointers.values());
+                    const dist = Math.max(10, getTouchDistance(pts[0], pts[1]));
+                    const nextZoom = Math.max(1.0, Math.min(3.0, initialPinchZoom * (dist / initialPinchDist)));
+                    videoZoomScale = nextZoom;
+                    applyVideoVisualTransform();
+                    showGestureHud(
+                        nextZoom >= initialPinchZoom ? "fa-magnifying-glass-plus" : "fa-magnifying-glass-minus",
+                        `${Math.round(videoZoomScale * 100)}%`,
+                        `${videoZoomScale.toFixed(1)}x zoom`,
+                        true
+                    );
+                    return;
+                }
+
+                if (gestureMode === "pinch") return;
+
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                const threshold = 14;
+
+                if (!gestureMode) {
+                    if (Math.abs(dx) < threshold && Math.abs(dy) < threshold) return;
+                    if (Math.abs(dx) > Math.abs(dy) * 1.2) {
+                        gestureMode = "seek";
+                    } else {
+                        const relX = (startX - rect.left) / Math.max(1, rect.width);
+                        gestureMode = relX < 0.5 ? "brightness" : "volume";
+                    }
+                    videoWrapper.classList.add("gesturing");
+                }
+
+                if (gestureMode === "brightness") {
+                    const deltaPct = (-dy / Math.max(80, rect.height * 0.75)) * 100;
+                    videoBrightnessPct = Math.max(15, Math.min(100, Math.round(startBrightnessPct + deltaPct)));
+                    applyVideoVisualTransform();
+                    showGestureHud("fa-sun", `${videoBrightnessPct}%`, "Brightness", true);
+                } else if (gestureMode === "volume") {
+                    const deltaPct = (-dy / Math.max(80, rect.height * 0.75)) * 100;
+                    const nextVol = Math.max(0, Math.min(100, Math.round(startVolumePct + deltaPct)));
+                    video.muted = nextVol === 0;
+                    video.volume = nextVol / 100;
+                    syncMuteIconsFromState();
+                    const volIcon = nextVol === 0 ? "fa-volume-xmark" : nextVol < 50 ? "fa-volume-low" : "fa-volume-high";
+                    showGestureHud(volIcon, `${nextVol}%`, "Volume", true);
+                } else if (gestureMode === "seek") {
+                    const rawDelta = (dx / Math.max(120, rect.width * 0.7)) * 60;
+                    pendingSeekDelta = Math.round(rawDelta / 5) * 5;
+                    const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
+                    const previewTime = Math.max(0, Math.min(dur, startVideoTime + pendingSeekDelta));
+                    const seekIcon = pendingSeekDelta >= 0 ? "fa-forward" : "fa-backward";
+                    showGestureHud(seekIcon, formatSeekDelta(pendingSeekDelta), formatClock(previewTime), true);
+                }
+            });
+
+            function finishPointerGesture(e) {
+                if (!activePointers.has(e.pointerId)) return;
+                activePointers.delete(e.pointerId);
+
+                const wasGesturing = Boolean(gestureMode);
+                if (activePointers.size === 0) {
+                    videoWrapper.classList.remove("gesturing");
+                }
+
+                if (gestureMode === "seek" && isFinite(video.duration) && video.duration > 0) {
+                    const target = Math.max(0, Math.min(video.duration, startVideoTime + pendingSeekDelta));
+                    video.currentTime = target;
+                    videoProgressBar.value = (target / video.duration) * 100;
+                    currentTimeEl.textContent = formatClock(target);
+                    const seekIcon = pendingSeekDelta >= 0 ? "fa-forward" : "fa-backward";
+                    showGestureHud(seekIcon, formatSeekDelta(pendingSeekDelta), formatClock(target), false);
+                } else if (wasGesturing) {
+                    scheduleHudFadeAfterRelease();
+                } else if (video.src) {
+                    const rect = videoWrapper.getBoundingClientRect();
+                    const isLeftHalf = (e.clientX - rect.left) < rect.width / 2;
+                    const side = isLeftHalf ? "left" : "right";
+                    const now = Date.now();
+
+                    suppressNextClick = true;
+                    setTimeout(() => { suppressNextClick = false; }, 320);
+
+                    if (now - lastTapTime < 300 && lastTapSide === side) {
+                        if (singleTapTimer) {
+                            clearTimeout(singleTapTimer);
+                            singleTapTimer = null;
+                        }
+                        lastTapTime = 0;
+                        lastTapSide = null;
+                        if (side === "left") {
+                            applyRelativeSeek(-10);
+                            showGestureHud("fa-rotate-left", "-10s", "", false);
+                        } else {
+                            applyRelativeSeek(10);
+                            showGestureHud("fa-rotate-right", "+10s", "", false);
+                        }
+                    } else {
+                        lastTapTime = now;
+                        lastTapSide = side;
+                        singleTapTimer = setTimeout(() => {
+                            singleTapTimer = null;
+                            if (isAnyFullscreen()) {
+                                const currentlyHidden = videoCard.classList.contains("fs-controls-hidden");
+                                setFullscreenControlsVisible(currentlyHidden);
+                            } else {
+                                toggleVideoPlay();
+                            }
+                        }, 300);
+                    }
+                }
+
+                if (activePointers.size === 0) {
+                    gestureMode = null;
+                }
+            }
+
+            gestureLayer?.addEventListener("pointerup", finishPointerGesture);
+            gestureLayer?.addEventListener("pointercancel", finishPointerGesture);
+
+            function renderThumbnailAt(pct, clientX) {
+                if (!video.src || isNaN(video.duration) || video.duration <= 0 || !thumbPopover || !thumbTimeLabel) return;
                 const targetTime = Math.max(0, Math.min(video.duration, (pct / 100) * video.duration));
                 thumbTimeLabel.textContent = formatClock(targetTime);
 
@@ -3527,12 +4103,9 @@
                 thumbPopover.style.left = `${clampedX}px`;
                 thumbPopover.hidden = false;
 
-                if (thumbHelperVideo.readyState >= 2) {
-                    if (Math.abs(thumbHelperVideo.currentTime - targetTime) > 0.35) {
-                        thumbHelperVideo.currentTime = targetTime;
-                    }
+                if (thumbCtx && video.readyState >= 2) {
                     try {
-                        thumbCtx.drawImage(thumbHelperVideo, 0, 0, thumbCanvas.width, thumbCanvas.height);
+                        thumbCtx.drawImage(video, 0, 0, thumbCanvas.width, thumbCanvas.height);
                     } catch {}
                 }
             }
@@ -3544,7 +4117,7 @@
             });
 
             videoProgressBar.addEventListener("pointerleave", () => {
-                if (!isSeeking) thumbPopover.hidden = true;
+                if (!isSeeking && thumbPopover) thumbPopover.hidden = true;
             });
 
             async function persistVideosToIndexedDB() {
@@ -3595,6 +4168,27 @@
                     .catch(() => setVideoPlayingState(false));
             }
 
+            async function removeVideoFromPlaylist(index) {
+                if (index < 0 || index >= videoPlaylist.length) return;
+                const removed = videoPlaylist[index];
+                if (removed?.file && removed.file.startsWith("blob:")) URL.revokeObjectURL(removed.file);
+
+                const wasCurrent = index === currentVideoIndex;
+                videoPlaylist.splice(index, 1);
+                await persistVideosToIndexedDB();
+
+                if (videoPlaylist.length === 0) {
+                    currentVideoIndex = 0;
+                    loadVideoTrack(0, false);
+                } else if (wasCurrent) {
+                    currentVideoIndex = Math.min(index, videoPlaylist.length - 1);
+                    loadVideoTrack(currentVideoIndex, !video.paused);
+                } else {
+                    if (index < currentVideoIndex) currentVideoIndex -= 1;
+                    renderVideoPlaylist();
+                }
+            }
+
             function renderVideoPlaylist() {
                 videoPlaylistList.innerHTML = "";
                 if (videoPlaylist.length === 0) {
@@ -3609,8 +4203,19 @@
                     const name = document.createElement("span");
                     name.className = "track-label";
                     name.textContent = item.title;
+
+                    const delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.className = "delete-item-btn fa-solid fa-trash";
+                    delBtn.title = "Remove video from playlist";
+                    delBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        promptPlaylistRemoval("Remove this video from playlist?", () => removeVideoFromPlaylist(idx));
+                    });
+
                     li.appendChild(icon);
                     li.appendChild(name);
+                    li.appendChild(delBtn);
                     li.addEventListener("click", () => {
                         if (idx === currentVideoIndex) {
                             toggleVideoPlay();
@@ -3625,11 +4230,14 @@
 
             function loadVideoTrack(index, autoPlay = false) {
                 clearStallTimer();
+                videoZoomScale = 1.0;
+                videoBrightnessPct = 100;
+                applyVideoVisualTransform();
+
                 if (videoPlaylist.length === 0) {
                     video.pause();
                     video.removeAttribute("src");
                     video.load();
-                    syncThumbSource();
                     videoPlaceholder.classList.remove("hidden");
                     videoTitle.textContent = "No Video Selected";
                     videoProgressBar.value = 0;
@@ -3645,7 +4253,6 @@
                 video.pause();
                 video.src = item.file;
                 video.load();
-                syncThumbSource();
                 videoPlaceholder.classList.add("hidden");
                 videoTitle.textContent = item.title;
                 videoProgressBar.value = 0;
@@ -3763,10 +4370,7 @@
             });
             fsMuteBtn?.addEventListener("click", () => {
                 video.muted = !video.muted;
-                muteBtn.classList.toggle("fa-volume-xmark", video.muted);
-                muteBtn.classList.toggle("fa-volume-high", !video.muted);
-                fsMuteBtn.classList.toggle("fa-volume-xmark", video.muted);
-                fsMuteBtn.classList.toggle("fa-volume-high", !video.muted);
+                syncMuteIconsFromState();
                 setFullscreenControlsVisible(true);
             });
             fsExitBtn?.addEventListener("click", () => {
@@ -3780,7 +4384,8 @@
             });
 
             videoPlayBtn.addEventListener("click", toggleVideoPlay);
-            videoWrapper.addEventListener("click", () => {
+            gestureLayer?.addEventListener("click", () => {
+                if (suppressNextClick) return;
                 if (isAnyFullscreen()) {
                     setFullscreenControlsVisible(false);
                 } else {
@@ -3798,10 +4403,7 @@
 
             muteBtn.addEventListener("click", () => {
                 video.muted = !video.muted;
-                muteBtn.classList.toggle("fa-volume-xmark", video.muted);
-                muteBtn.classList.toggle("fa-volume-high", !video.muted);
-                fsMuteBtn?.classList.toggle("fa-volume-xmark", video.muted);
-                fsMuteBtn?.classList.toggle("fa-volume-high", !video.muted);
+                syncMuteIconsFromState();
             });
 
             fullscreenBtn.addEventListener("click", (e) => {
@@ -3831,6 +4433,7 @@
                     setFullscreenControlsVisible(true);
                     return;
                 }
+                if (videoWrapper && videoWrapper.contains(e.target)) return;
                 setFullscreenControlsVisible(false);
             });
 
@@ -3886,11 +4489,10 @@
                 if (!isNaN(video.duration) && video.duration > 0) {
                     const targetTime = (videoProgressBar.value / 100) * video.duration;
                     currentTimeEl.textContent = formatClock(targetTime);
-                    thumbTimeLabel.textContent = formatClock(targetTime);
-                    if (thumbHelperVideo.readyState >= 2) {
-                        thumbHelperVideo.currentTime = targetTime;
+                    if (thumbTimeLabel) thumbTimeLabel.textContent = formatClock(targetTime);
+                    if (thumbCtx && video.readyState >= 2) {
                         try {
-                            thumbCtx.drawImage(thumbHelperVideo, 0, 0, thumbCanvas.width, thumbCanvas.height);
+                            thumbCtx.drawImage(video, 0, 0, thumbCanvas.width, thumbCanvas.height);
                         } catch {}
                     }
                 }
@@ -3900,11 +4502,19 @@
                     video.currentTime = (videoProgressBar.value / 100) * video.duration;
                 }
                 isSeeking = false;
-                setTimeout(() => { thumbPopover.hidden = true; }, 350);
+                setTimeout(() => { if (thumbPopover) thumbPopover.hidden = true; }, 350);
             });
 
             // --- Hydrate Entire App State from IndexedDB on Launch ---
             (async function bootstrapFromIndexedDB() {
+                const savedDarkMode = Boolean(await MediaDB.getSetting("darkModeEnabled", false));
+                applyDarkMode(savedDarkMode, false);
+
+                const lastSeenVersion = await MediaDB.getSetting("lastSeenAppVersion", null);
+                if (lastSeenVersion !== CURRENT_APP_VERSION) {
+                    openUpdateNotesModal(lastSeenVersion);
+                }
+
                 const savedOverlayPerm = await MediaDB.getSetting("overlayPermission", "prompt");
                 if (savedOverlayPerm === "granted" || savedOverlayPerm === "denied") {
                     overlayPermission = savedOverlayPerm;
