@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>V-Player App v9.0</title>
+    <title>V-Player App v10.0</title>
 
     <!-- PWA & Mobile App Meta Tags -->
     <meta name="theme-color" content="#5b147a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="V-Player v9.0">
+    <meta name="apple-mobile-web-app-title" content="V-Player v10.0">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./icon-192.png">
 
@@ -68,6 +68,159 @@
 
         @keyframes vplayerSpin {
             to { transform: rotate(360deg); }
+        }
+
+        /* Opening Animation / Splash Screen (~1.75s total) */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            background: #000000;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: calc(36px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+            pointer-events: auto;
+        }
+
+        .splash-screen.splash-exit {
+            opacity: 0;
+            transform: translateY(-14px) scale(1.02);
+            pointer-events: none;
+        }
+
+        .splash-screen[hidden] {
+            display: none;
+        }
+
+        .splash-center {
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .splash-title {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: clamp(2.1rem, 8vw, 3.3rem);
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            line-height: 1.1;
+            filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.35)) drop-shadow(0 0 28px rgba(168, 85, 247, 0.45));
+        }
+
+        .splash-letter {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd166 0%, #f5deb3 42%, #c084fc 78%, #8a2be2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            transform: translateY(14px) scale(0.92);
+            animation: splashLetterIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: calc(var(--i) * 75ms + 80ms);
+            will-change: transform, opacity;
+        }
+
+        .splash-letter.splash-space {
+            width: 0.42em;
+        }
+
+        .splash-version {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            color: #f5deb3;
+            text-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+            opacity: 0;
+            transform: translateY(8px);
+            animation: splashVersionIn 0.45s ease forwards 0.68s;
+            will-change: transform, opacity;
+        }
+
+        .splash-visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+            height: 28px;
+            opacity: 0;
+            animation: splashVersionIn 0.35s ease forwards 0.25s;
+        }
+
+        .splash-bar {
+            width: 5px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffd166 0%, #c084fc 60%, #7e22ce 100%);
+            box-shadow: 0 0 10px rgba(255, 209, 102, 0.35);
+            transform-origin: bottom;
+            animation: splashPulseBar 0.78s ease-in-out infinite;
+            animation-delay: calc(var(--b) * 90ms);
+            will-change: transform;
+        }
+
+        @keyframes splashLetterIn {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes splashVersionIn {
+            0% {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes splashPulseBar {
+            0%, 100% {
+                transform: scaleY(0.35);
+                opacity: 0.65;
+            }
+            50% {
+                transform: scaleY(1.85);
+                opacity: 1;
+            }
+        }
+
+        body.dark-mode-active .splash-screen {
+            background: #000000;
+        }
+
+        body.dark-mode-active .splash-letter {
+            background: linear-gradient(135deg, #e5c07b 0%, #b8b8b8 50%, #9b72cf 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        body.dark-mode-active .splash-version {
+            color: #b8b8b8;
+            text-shadow: 0 0 10px rgba(155, 114, 207, 0.35);
+        }
+
+        body.dark-mode-active .splash-bar {
+            background: linear-gradient(180deg, #d4af6a 0%, #9b72cf 65%, #5a5a5a 100%);
+            box-shadow: none;
         }
 
         .app-shell {
@@ -1931,12 +2084,30 @@
     </style>
 </head>
 <body>
+    <!-- Opening Animation / Splash Screen -->
+    <div id="splash-screen" class="splash-screen" role="status" aria-live="polite" aria-label="Opening V-Player v10.0">
+        <div class="splash-center">
+            <div id="splash-title" class="splash-title" aria-label="V-PLAYER"></div>
+            <div class="splash-version">v10.0</div>
+        </div>
+        <div class="splash-visualizer" aria-hidden="true">
+            <span class="splash-bar" style="--b:0;"></span>
+            <span class="splash-bar" style="--b:1;"></span>
+            <span class="splash-bar" style="--b:2;"></span>
+            <span class="splash-bar" style="--b:3;"></span>
+            <span class="splash-bar" style="--b:4;"></span>
+            <span class="splash-bar" style="--b:5;"></span>
+            <span class="splash-bar" style="--b:6;"></span>
+            <span class="splash-bar" style="--b:7;"></span>
+        </div>
+    </div>
+
     <div class="app-shell" id="top">
         <nav class="top-nav" aria-label="Primary Navigation">
             <button type="button" class="brand-btn" data-view="music">
                 <i class="fa-solid fa-compact-disc"></i>
                 <span>V-PLAYER</span>
-                <span class="version-tag">v9.0</span>
+                <span class="version-tag">v10.0</span>
             </button>
 
             <div class="nav-right">
@@ -2325,6 +2496,20 @@
                 <div class="settings-section" id="settings-general-section">
                     <div class="settings-item">
                         <div class="settings-item-info">
+                            <span class="settings-item-title">Opening Animation</span>
+                            <span class="settings-item-desc">
+                                Show the splash screen animation when opening V-Player. Turn OFF for an instant open.
+                            </span>
+                            <span id="opening-animation-status" class="settings-status-pill">Status: ON</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Opening Animation ON/OFF">
+                            <input type="checkbox" id="opening-animation-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-item-info">
                             <span class="settings-item-title">Dark Mode</span>
                             <span class="settings-item-desc">
                                 Switch V-Player between vibrant theme colors and True Black (#000000) dark mode across all screens.
@@ -2440,7 +2625,7 @@
         <div class="permission-card">
             <h3 id="update-notes-title">
                 <i class="fa-solid fa-sparkles"></i>
-                <span id="update-notes-heading">V-Player Updated to v9.0</span>
+                <span id="update-notes-heading">V-Player Updated to v10.0</span>
             </h3>
             <p>Here are the latest updates and bug fixes in V-Player:</p>
             <div id="update-notes-body" class="changelog-scroll"></div>
@@ -2512,26 +2697,46 @@
     </a>
 
     <script>
-        const CURRENT_APP_VERSION = "9.0";
+        const CURRENT_APP_VERSION = "10.0";
         const VERSION_CHANGELOG = [
+            {
+                version: "10.0",
+                title: "v10.0 — App Opening Animation & Settings Toggle",
+                items: [
+                    "Added a smooth ~1.75s black splash screen with letter-by-letter gold + purple glowing V-PLAYER title, v10.0 badge, and pulsing visualizer bars.",
+                    "Kept audio playback completely non-blocking during the opening animation and supported both Dark Mode and Light Mode.",
+                    "Added an Opening Animation ON/OFF toggle in Settings for instant opening when turned off."
+                ]
+            },
             {
                 version: "9.0.8",
                 title: "v9.0.8 — Lockscreen Overlay Reliability & Controls Fix",
                 items: [
                     "Fixed Lockscreen Overlay so it appears when leaving the app or locking the phone, showing song cover, title, Play/Pause, Next, Previous, Shuffle, and Repeat.",
-                    "Enabled live lockscreen controls for Play/Pause, Next, Previous, Shuffle, and Repeat without unlocking.",
-                    "Ensured song changes update cover and title smoothly without pausing playback, and added full Light Mode + Dark Mode support."
-                ]
-            },
-            {
-                version: "9.0.7",
-                title: "v9.0.7 — What's New Moved to Settings",
-                items: [
-                    "Moved What's New into Settings alongside Dark Mode, Lockscreen Overlay, and Force Update.",
-                    "Removed What's New from the Music Player screen to keep playback controls focused."
+                    "Enabled live lockscreen controls for Play/Pause, Next, Previous, Shuffle, and Repeat without unlocking."
                 ]
             }
         ];
+
+        // --- Opening Splash Screen Helper ---
+        (function buildSplashLetters() {
+            const splashTitleEl = document.getElementById("splash-title");
+            if (!splashTitleEl) return;
+            const brandText = "V-PLAYER";
+            splashTitleEl.innerHTML = "";
+            Array.from(brandText).forEach((ch, idx) => {
+                const span = document.createElement("span");
+                span.style.setProperty("--i", String(idx));
+                if (ch === " ") {
+                    span.className = "splash-letter splash-space";
+                    span.innerHTML = "&nbsp;";
+                } else {
+                    span.className = "splash-letter";
+                    span.textContent = ch;
+                }
+                splashTitleEl.appendChild(span);
+            });
+        })();
 
         // --- 1. Force Update & PWA Registration ---
         async function forceAppUpdate() {
@@ -2819,6 +3024,58 @@
 
         // --- 3. Core App Logic ---
         document.addEventListener("DOMContentLoaded", () => {
+            const splashScreenEl = document.getElementById("splash-screen");
+            const openingAnimToggle = document.getElementById("opening-animation-toggle");
+            const openingAnimStatus = document.getElementById("opening-animation-status");
+            let openingAnimationEnabled = true;
+            let splashExitTimer = null;
+            let splashHideTimer = null;
+
+            function hideSplashImmediately() {
+                if (splashExitTimer) clearTimeout(splashExitTimer);
+                if (splashHideTimer) clearTimeout(splashHideTimer);
+                if (splashScreenEl) {
+                    splashScreenEl.classList.add("splash-exit");
+                    splashScreenEl.hidden = true;
+                }
+            }
+
+            function runOpeningSplashIfEnabled() {
+                if (!splashScreenEl) return;
+                if (!openingAnimationEnabled) {
+                    hideSplashImmediately();
+                    return;
+                }
+                splashScreenEl.hidden = false;
+                splashScreenEl.classList.remove("splash-exit");
+                splashExitTimer = setTimeout(() => {
+                    splashScreenEl.classList.add("splash-exit");
+                    splashHideTimer = setTimeout(() => {
+                        splashScreenEl.hidden = true;
+                    }, 420);
+                }, 1350);
+            }
+
+            function syncOpeningAnimationUI() {
+                if (openingAnimToggle) {
+                    openingAnimToggle.checked = Boolean(openingAnimationEnabled);
+                }
+                if (openingAnimStatus) {
+                    openingAnimStatus.textContent = openingAnimationEnabled
+                        ? "Status: ON (Shows ~1.75s animation on open)"
+                        : "Status: OFF (Instant open)";
+                }
+            }
+
+            openingAnimToggle?.addEventListener("change", async () => {
+                openingAnimationEnabled = Boolean(openingAnimToggle.checked);
+                syncOpeningAnimationUI();
+                if (!openingAnimationEnabled) {
+                    hideSplashImmediately();
+                }
+                await MediaDB.setSetting("openingAnimationEnabled", openingAnimationEnabled).catch(() => {});
+            });
+
             const mobileOnly = isMobileDevice();
             const carModeBtn = document.getElementById("car-mode-btn");
             if (carModeBtn) {
@@ -5687,6 +5944,10 @@
             // --- Hydrate Entire App State from IndexedDB on Launch ---
             (async function bootstrapFromIndexedDB() {
                 await LyricsVault.loadAllIntoMemory();
+
+                openingAnimationEnabled = Boolean(await MediaDB.getSetting("openingAnimationEnabled", true));
+                syncOpeningAnimationUI();
+                runOpeningSplashIfEnabled();
 
                 const savedDarkMode = Boolean(await MediaDB.getSetting("darkModeEnabled", false));
                 applyDarkMode(savedDarkMode, false);
