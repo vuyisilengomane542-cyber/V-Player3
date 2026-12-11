@@ -70,6 +70,224 @@
             to { transform: rotate(360deg); }
         }
 
+        /* First-Time Profile Setup Screen */
+        .welcome-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 140;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+            background: linear-gradient(-45deg, #2b1055, #5b147a, #8a2be2, #3b0764);
+            background-size: 300% 300%;
+            animation: gradientFlow 10s ease infinite;
+            overflow-y: auto;
+        }
+
+        .welcome-screen[hidden] {
+            display: none;
+        }
+
+        .welcome-card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(26, 9, 54, 0.94);
+            backdrop-filter: blur(14px);
+            border: 3px solid var(--cream);
+            border-radius: 1.75rem;
+            padding: 20px 18px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(245, 222, 179, 0.14);
+            border: 1px solid var(--cream);
+            color: var(--cream);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .welcome-title {
+            font-size: clamp(1.45rem, 5.5vw, 1.8rem);
+            font-weight: 900;
+            color: var(--cream);
+            line-height: 1.2;
+        }
+
+        .welcome-prompt {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .setup-field {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+
+        .setup-label {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--cream);
+        }
+
+        .avatar-picker-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(245, 222, 179, 0.45);
+            border-radius: 1.1rem;
+            padding: 10px 12px;
+        }
+
+        .avatar-circle-preview {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 2px solid var(--cream);
+            background: rgba(91, 20, 122, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .avatar-circle-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-picker-controls {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            align-items: flex-start;
+        }
+
+        .avatar-emoji-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .avatar-emoji-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 222, 179, 0.5);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-emoji-btn.selected,
+        .avatar-emoji-btn:hover {
+            background: var(--cream);
+            color: #2b1055;
+            border-color: var(--cream);
+        }
+
+        .welcome-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 2px solid var(--cream);
+            background: rgba(0, 0, 0, 0.42);
+            color: #ffffff;
+            font-size: 0.94rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .welcome-textarea {
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 1rem;
+            border: 2px solid var(--cream);
+            background: rgba(0, 0, 0, 0.42);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 500;
+            outline: none;
+            resize: none;
+        }
+
+        .welcome-input::placeholder,
+        .welcome-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+        .welcome-input:focus,
+        .welcome-textarea:focus {
+            border-color: #ffd166;
+        }
+
+        .welcome-actions {
+            width: 100%;
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .welcome-primary-btn {
+            flex: 1.4;
+            background: linear-gradient(135deg, #f5deb3, #ffd166);
+            color: #2b1055;
+            border: none;
+            border-radius: 999px;
+            padding: 11px 18px;
+            font-size: 0.95rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .welcome-skip-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid var(--cream);
+            border-radius: 999px;
+            padding: 11px 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .welcome-skip-btn:hover {
+            background: rgba(245, 222, 179, 0.24);
+        }
+
         /* Opening Animation / Splash Screen (~1.75s total) */
         .splash-screen {
             position: fixed;
@@ -104,6 +322,7 @@
             flex-direction: column;
             align-items: center;
             gap: 10px;
+            text-align: center;
         }
 
         .splash-title {
@@ -135,15 +354,31 @@
             width: 0.42em;
         }
 
+        .splash-welcome-text {
+            font-size: clamp(1.05rem, 4.2vw, 1.35rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffd166;
+            text-shadow: 0 0 16px rgba(192, 132, 252, 0.65);
+            opacity: 0;
+            transform: translateY(8px);
+            animation: splashVersionIn 0.42s ease forwards 0.52s;
+            will-change: transform, opacity;
+        }
+
+        .splash-welcome-text[hidden] {
+            display: none;
+        }
+
         .splash-version {
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 800;
             letter-spacing: 0.22em;
             color: #f5deb3;
             text-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
             opacity: 0;
             transform: translateY(8px);
-            animation: splashVersionIn 0.45s ease forwards 0.68s;
+            animation: splashVersionIn 0.45s ease forwards 0.72s;
             will-change: transform, opacity;
         }
 
@@ -202,6 +437,45 @@
             }
         }
 
+        body.dark-mode-active .welcome-screen {
+            animation: none;
+            background: #000000;
+        }
+
+        body.dark-mode-active .welcome-card {
+            background: #000000;
+            border-color: #6e6e6e;
+            color: #b8b8b8;
+        }
+
+        body.dark-mode-active .welcome-badge,
+        body.dark-mode-active .welcome-input,
+        body.dark-mode-active .welcome-textarea,
+        body.dark-mode-active .welcome-skip-btn,
+        body.dark-mode-active .avatar-picker-row,
+        body.dark-mode-active .avatar-circle-preview,
+        body.dark-mode-active .avatar-emoji-btn {
+            background: #000000;
+            color: #b8b8b8;
+            border-color: #6e6e6e;
+        }
+
+        body.dark-mode-active .avatar-emoji-btn.selected,
+        body.dark-mode-active .avatar-emoji-btn:hover {
+            background: #8c8c8c;
+            color: #000000;
+            border-color: #8c8c8c;
+        }
+
+        body.dark-mode-active .welcome-title {
+            color: #d4d4d4;
+        }
+
+        body.dark-mode-active .welcome-primary-btn {
+            background: #969696;
+            color: #000000;
+        }
+
         body.dark-mode-active .splash-screen {
             background: #000000;
         }
@@ -211,6 +485,11 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+        }
+
+        body.dark-mode-active .splash-welcome-text {
+            color: #d0d0d0;
+            text-shadow: 0 0 10px rgba(155, 114, 207, 0.35);
         }
 
         body.dark-mode-active .splash-version {
@@ -254,16 +533,16 @@
             border: none;
             color: var(--cream);
             font-weight: 800;
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             letter-spacing: 0.5px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             cursor: pointer;
         }
 
         .version-tag {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
             color: #2b1055;
             background: var(--cream);
@@ -275,7 +554,31 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
+        }
+
+        .header-profile-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid var(--cream);
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        .header-profile-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .install-app-btn {
@@ -453,6 +756,125 @@
             cursor: pointer;
         }
 
+        /* My Profile View */
+        .profile-card {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 3px solid var(--cream);
+            border-radius: 1.75rem;
+            padding: 20px 18px;
+            background: rgba(43, 16, 85, 0.9);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .profile-hero-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            border: 3px solid var(--cream);
+            background: rgba(91, 20, 122, 0.85);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.1rem;
+            overflow: hidden;
+        }
+
+        .profile-hero-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-name-heading {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--cream);
+        }
+
+        .profile-bio-text {
+            max-width: 440px;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .profile-stats-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .profile-stat-box {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(245, 222, 179, 0.45);
+            border-radius: 1.1rem;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .profile-stat-value {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--cream);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .profile-stat-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .profile-playlists-box {
+            width: 100%;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(245, 222, 179, 0.45);
+            border-radius: 1.15rem;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .profile-playlists-box h3 {
+            font-size: 0.95rem;
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-playlist-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .profile-playlist-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(245, 222, 179, 0.55);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
         /* Settings View */
         .settings-card {
             width: 100%;
@@ -592,94 +1014,6 @@
         .toggle-switch input:checked + .toggle-slider::before {
             transform: translateX(26px);
             background: #2b1055;
-        }
-
-        /* Lockscreen Overlay (Light Mode & Dark Mode Supported) */
-        .lockscreen-overlay {
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(160deg, #3b0764 0%, #5b147a 55%, #2b1055 100%);
-            color: #ffffff;
-            z-index: 90;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 22px;
-            padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
-        }
-
-        .lockscreen-overlay[hidden] {
-            display: none;
-        }
-
-        .lockscreen-badge {
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid var(--cream);
-            color: var(--cream);
-        }
-
-        .lockscreen-cover {
-            width: 196px;
-            height: 196px;
-            border-radius: 1.5rem;
-            object-fit: cover;
-            border: 3px solid var(--cream);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-            background: #2b1055;
-        }
-
-        .lockscreen-title {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #ffffff;
-            text-align: center;
-            max-width: 92%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .lockscreen-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .lockscreen-controls button {
-            position: relative;
-            width: 54px;
-            height: 54px;
-            border-radius: 999px;
-            border: 2px solid var(--cream);
-            background: rgba(255, 255, 255, 0.16);
-            color: #ffffff;
-            font-size: 1.15rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .lockscreen-controls button.lockscreen-play-btn {
-            width: 66px;
-            height: 66px;
-            font-size: 1.45rem;
-            background: var(--cream);
-            color: #2b1055;
-        }
-
-        .lockscreen-controls button.active-toggle {
-            background: var(--cream);
-            color: #2b1055;
         }
 
         .mini-video-box {
@@ -1872,8 +2206,8 @@
         body.dark-mode-active .video-player-card,
         body.dark-mode-active .video-player-card:fullscreen,
         body.dark-mode-active .video-player-card:-webkit-full-screen,
+        body.dark-mode-active .profile-card,
         body.dark-mode-active .settings-card,
-        body.dark-mode-active .lockscreen-overlay,
         body.dark-mode-active .permission-card,
         body.dark-mode-active .feature-drawer,
         body.dark-mode-active .dsp-panel,
@@ -1897,6 +2231,11 @@
             background: rgba(0, 0, 0, 0.88);
         }
 
+        body.dark-mode-active .profile-stat-box,
+        body.dark-mode-active .profile-playlists-box,
+        body.dark-mode-active .profile-playlist-chip,
+        body.dark-mode-active .profile-hero-circle,
+        body.dark-mode-active .header-profile-btn,
         body.dark-mode-active .settings-item,
         body.dark-mode-active .changelog-entry,
         body.dark-mode-active .eq-band,
@@ -1910,8 +2249,7 @@
         body.dark-mode-active .inline-inputs select,
         body.dark-mode-active .dsp-row select,
         body.dark-mode-active .hw-badge,
-        body.dark-mode-active .ios-install-banner button,
-        body.dark-mode-active .lockscreen-badge {
+        body.dark-mode-active .ios-install-banner button {
             background: #000000;
             color: #b8b8b8;
             border-color: #6e6e6e;
@@ -1931,8 +2269,6 @@
         body.dark-mode-active .controls-row button.active-toggle,
         body.dark-mode-active .video-player-card .player-controls button:hover,
         body.dark-mode-active .video-player-card .player-controls button.active-toggle,
-        body.dark-mode-active .lockscreen-controls button.lockscreen-play-btn,
-        body.dark-mode-active .lockscreen-controls button.active-toggle,
         body.dark-mode-active .btn-allow,
         body.dark-mode-active .settings-action-btn:hover {
             background: #8c8c8c;
@@ -1945,7 +2281,6 @@
         body.dark-mode-active .pill-btn,
         body.dark-mode-active .controls-row button,
         body.dark-mode-active .video-player-card .player-controls button,
-        body.dark-mode-active .lockscreen-controls button,
         body.dark-mode-active .btn-deny,
         body.dark-mode-active .settings-action-btn,
         body.dark-mode-active .lyrics-actions button,
@@ -1977,7 +2312,6 @@
         body.dark-mode-active span,
         body.dark-mode-active label,
         body.dark-mode-active #video-title,
-        body.dark-mode-active #lockscreen-title,
         body.dark-mode-active .lyric-line,
         body.dark-mode-active .lyrics-empty,
         body.dark-mode-active .lyrics-hint {
@@ -1991,7 +2325,9 @@
         body.dark-mode-active .feature-drawer h4,
         body.dark-mode-active .brand-btn,
         body.dark-mode-active .volume-badge,
-        body.dark-mode-active .progress-row {
+        body.dark-mode-active .progress-row,
+        body.dark-mode-active .profile-name-heading,
+        body.dark-mode-active .profile-stat-value {
             color: #c4c4c4;
         }
 
@@ -2084,10 +2420,76 @@
     </style>
 </head>
 <body>
+    <!-- First-Time Local Profile Setup Screen -->
+    <div id="welcome-setup-screen" class="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-setup-title" hidden>
+        <div class="welcome-card">
+            <span class="welcome-badge">
+                <i class="fa-solid fa-compact-disc"></i>
+                <span>V-PLAYER v10.0</span>
+            </span>
+            <h1 id="welcome-setup-title" class="welcome-title">Welcome to V-Player!</h1>
+            <p class="welcome-prompt">Set up your local profile — no account or login needed.</p>
+
+            <div class="setup-field">
+                <label for="welcome-name-input" class="setup-label">What should we call you?</label>
+                <input
+                    type="text"
+                    id="welcome-name-input"
+                    class="welcome-input"
+                    maxlength="40"
+                    placeholder="Display name (e.g. Vuyi)..."
+                    autocomplete="given-name"
+                >
+            </div>
+
+            <div class="setup-field">
+                <span class="setup-label">Choose a profile picture</span>
+                <div class="avatar-picker-row">
+                    <div id="setup-avatar-preview" class="avatar-circle-preview" aria-hidden="true">🎧</div>
+                    <div class="avatar-picker-controls">
+                        <button type="button" id="setup-upload-photo-btn" class="pill-btn">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Upload Photo</span>
+                        </button>
+                        <div class="avatar-emoji-strip" id="setup-emoji-strip" aria-label="Choose avatar emoji">
+                            <button type="button" class="avatar-emoji-btn selected" data-emoji="🎧">🎧</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="🎶">🎶</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="🔥">🔥</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="💜">💜</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="🌟">🌟</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="😎">😎</button>
+                        </div>
+                    </div>
+                </div>
+                <input type="file" id="setup-photo-file-input" accept="image/*" hidden>
+            </div>
+
+            <div class="setup-field">
+                <label for="welcome-bio-input" class="setup-label">Tell us about you (optional)</label>
+                <textarea
+                    id="welcome-bio-input"
+                    class="welcome-textarea"
+                    rows="2"
+                    maxlength="140"
+                    placeholder='e.g. "I love Amapiano"'
+                ></textarea>
+            </div>
+
+            <div class="welcome-actions">
+                <button type="button" id="welcome-skip-btn" class="welcome-skip-btn">Skip</button>
+                <button type="button" id="welcome-continue-btn" class="welcome-primary-btn">
+                    <span>Continue</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Opening Animation / Splash Screen -->
     <div id="splash-screen" class="splash-screen" role="status" aria-live="polite" aria-label="Opening V-Player v10.0">
         <div class="splash-center">
             <div id="splash-title" class="splash-title" aria-label="V-PLAYER"></div>
+            <div id="splash-welcome-text" class="splash-welcome-text" hidden></div>
             <div class="splash-version">v10.0</div>
         </div>
         <div class="splash-visualizer" aria-hidden="true">
@@ -2111,6 +2513,10 @@
             </button>
 
             <div class="nav-right">
+                <button type="button" id="header-profile-btn" class="header-profile-btn" title="My Profile" aria-label="Open My Profile">
+                    <span id="header-profile-content">🎧</span>
+                </button>
+
                 <button type="button" id="install-app-btn" class="install-app-btn" hidden>
                     <i class="fa-solid fa-download"></i>
                     <span>Install</span>
@@ -2119,6 +2525,7 @@
                 <div class="mode-tabs">
                     <button type="button" class="mode-tab active" data-view="music">Music</button>
                     <button type="button" class="mode-tab" data-view="video">Video</button>
+                    <button type="button" class="mode-tab" data-view="profile">My Profile</button>
                     <button type="button" class="mode-tab" data-view="settings">Settings</button>
                 </div>
 
@@ -2137,6 +2544,9 @@
                     </button>
                     <button type="button" class="drawer-btn" data-view="video">
                         <i class="fa-solid fa-film"></i> Video Player
+                    </button>
+                    <button type="button" class="drawer-btn" data-view="profile">
+                        <i class="fa-solid fa-user"></i> My Profile
                     </button>
                     <button type="button" class="drawer-btn" data-view="settings">
                         <i class="fa-solid fa-gear"></i> Settings
@@ -2486,6 +2896,40 @@
             </div>
         </section>
 
+        <!-- MY PROFILE SECTION -->
+        <section id="view-profile" class="view-panel">
+            <div class="profile-card">
+                <div id="profile-hero-circle" class="profile-hero-circle" aria-hidden="true">🎧</div>
+                <h2 id="profile-display-name" class="profile-name-heading">Guest</h2>
+                <p id="profile-bio-display" class="profile-bio-text">No bio set yet.</p>
+
+                <button type="button" id="edit-profile-btn" class="settings-action-btn">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Edit Profile</span>
+                </button>
+
+                <div class="profile-stats-grid">
+                    <div class="profile-stat-box">
+                        <span id="stat-songs-count" class="profile-stat-value">0</span>
+                        <span class="profile-stat-label">Songs</span>
+                    </div>
+                    <div class="profile-stat-box">
+                        <span id="stat-playlists-count" class="profile-stat-value">0</span>
+                        <span class="profile-stat-label">Playlists</span>
+                    </div>
+                    <div class="profile-stat-box">
+                        <span id="stat-play-time" class="profile-stat-value">0m</span>
+                        <span class="profile-stat-label">Total Play Time</span>
+                    </div>
+                </div>
+
+                <div class="profile-playlists-box">
+                    <h3><i class="fa-solid fa-list-ul"></i> Your Playlists</h3>
+                    <div id="profile-playlists-list" class="profile-playlist-chips"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- SETTINGS SECTION -->
         <section id="view-settings" class="view-panel">
             <div class="settings-card">
@@ -2494,6 +2938,46 @@
                 </div>
 
                 <div class="settings-section" id="settings-general-section">
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <span class="settings-item-title">My Profile</span>
+                            <span id="settings-profile-summary" class="settings-item-desc">
+                                View stats, playlists, picture, and bio.
+                            </span>
+                        </div>
+                        <button type="button" id="open-profile-view-btn" class="settings-action-btn">
+                            <i class="fa-solid fa-user"></i>
+                            <span>My Profile</span>
+                        </button>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <span id="settings-your-name-label" class="settings-item-title">Your Name: Guest</span>
+                            <span class="settings-item-desc">
+                                Personalize your V-Player opening screen greeting anytime.
+                            </span>
+                        </div>
+                        <button type="button" id="change-name-btn" class="settings-action-btn" title="Change your name">
+                            <i class="fa-solid fa-user-pen"></i>
+                            <span>Change Name</span>
+                        </button>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <span class="settings-item-title">Show Welcome Message</span>
+                            <span class="settings-item-desc">
+                                Show "Welcome, [Name]!" under V-PLAYER during the opening animation.
+                            </span>
+                            <span id="show-welcome-status" class="settings-status-pill">Status: ON</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Show Welcome Message ON/OFF">
+                            <input type="checkbox" id="show-welcome-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
                     <div class="settings-item">
                         <div class="settings-item-info">
                             <span class="settings-item-title">Opening Animation</span>
@@ -2518,20 +3002,6 @@
                         </div>
                         <label class="toggle-switch" aria-label="Dark Mode ON/OFF">
                             <input type="checkbox" id="dark-mode-switch">
-                            <span class="toggle-slider"></span>
-                        </label>
-                    </div>
-
-                    <div class="settings-item">
-                        <div class="settings-item-info">
-                            <span class="settings-item-title">Lockscreen Overlay</span>
-                            <span class="settings-item-desc">
-                                Requires "Display over other apps" / "Draw over lockscreen" permission to display playback controls and song updates on the lockscreen without unlocking.
-                            </span>
-                            <span id="lockscreen-permission-status" class="settings-status-pill">Status: OFF (Permission not granted)</span>
-                        </div>
-                        <label class="toggle-switch" aria-label="Lockscreen Overlay ON/OFF">
-                            <input type="checkbox" id="lockscreen-overlay-toggle">
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
@@ -2566,36 +3036,62 @@
         </section>
     </div>
 
-    <!-- Lockscreen Overlay Permission Prompt ("Display over other apps" / "Draw over lockscreen") -->
-    <div id="lockscreen-permission-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="lockscreen-perm-title" hidden>
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title" hidden>
         <div class="permission-card">
-            <h3 id="lockscreen-perm-title">
-                <i class="fa-solid fa-lock"></i>
-                <span>Allow "Display over other apps" / "Draw over lockscreen"?</span>
+            <h3 id="edit-profile-title">
+                <i class="fa-solid fa-user-pen"></i>
+                <span>Edit Profile</span>
             </h3>
-            <p>
-                <strong>Why this permission is required:</strong> V-Player needs "Display over other apps" / "Draw over lockscreen" permission so the Lockscreen Overlay can draw over your lockscreen and background session with the song cover, song title, Play/Pause, Next, Previous, Shuffle, and Repeat controls—without unlocking your phone.
-            </p>
-            <div class="permission-actions">
-                <button type="button" id="deny-lockscreen-perm" class="btn-deny">Keep OFF</button>
-                <button type="button" id="grant-lockscreen-perm" class="btn-allow">Grant Permission &amp; Turn ON</button>
-            </div>
-        </div>
-    </div>
 
-    <!-- Lockscreen Overlay -->
-    <div id="lockscreen-overlay" class="lockscreen-overlay" role="dialog" aria-modal="false" aria-label="V-Player Lockscreen Controls" hidden>
-        <span class="lockscreen-badge"><i class="fa-solid fa-lock"></i> Lockscreen Overlay</span>
-        <img id="lockscreen-cover" class="lockscreen-cover" src="" alt="Album Cover">
-        <p id="lockscreen-title" class="lockscreen-title">No Song Selected</p>
-        <div class="lockscreen-controls">
-            <button type="button" id="lockscreen-shuffle-btn" class="fa-solid fa-shuffle" title="Shuffle"></button>
-            <button type="button" id="lockscreen-prev-btn" class="fa-solid fa-backward" title="Previous"></button>
-            <button type="button" id="lockscreen-play-btn" class="lockscreen-play-btn fa-solid fa-play" title="Play / Pause"></button>
-            <button type="button" id="lockscreen-next-btn" class="fa-solid fa-forward" title="Next"></button>
-            <button type="button" id="lockscreen-repeat-btn" class="fa-solid fa-repeat" title="Repeat: Off">
-                <span id="lockscreen-repeat-badge" class="repeat-one-dot" hidden>1</span>
-            </button>
+            <div class="setup-field">
+                <label for="edit-profile-name-input" class="setup-label">Display Name</label>
+                <input
+                    type="text"
+                    id="edit-profile-name-input"
+                    maxlength="40"
+                    placeholder="Enter your name (e.g. Vuyi)..."
+                    style="width:100%; padding:9px 13px; border-radius:999px; border:1px solid var(--cream); background:rgba(0,0,0,0.42); color:#fff; font-size:0.92rem; outline:none;"
+                >
+            </div>
+
+            <div class="setup-field">
+                <span class="setup-label">Profile Picture</span>
+                <div class="avatar-picker-row">
+                    <div id="edit-avatar-preview" class="avatar-circle-preview" aria-hidden="true">🎧</div>
+                    <div class="avatar-picker-controls">
+                        <button type="button" id="edit-upload-photo-btn" class="pill-btn">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Upload Photo</span>
+                        </button>
+                        <div class="avatar-emoji-strip" id="edit-emoji-strip" aria-label="Choose avatar emoji">
+                            <button type="button" class="avatar-emoji-btn" data-emoji="🎧">🎧</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="🎶">🎶</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="🔥">🔥</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="💜">💜</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="🌟">🌟</button>
+                            <button type="button" class="avatar-emoji-btn" data-emoji="😎">😎</button>
+                        </div>
+                    </div>
+                </div>
+                <input type="file" id="edit-photo-file-input" accept="image/*" hidden>
+            </div>
+
+            <div class="setup-field">
+                <label for="edit-profile-bio-input" class="setup-label">Bio</label>
+                <textarea
+                    id="edit-profile-bio-input"
+                    rows="2"
+                    maxlength="140"
+                    placeholder='e.g. "I love Amapiano"'
+                    style="width:100%; padding:8px 13px; border-radius:1rem; border:1px solid var(--cream); background:rgba(0,0,0,0.42); color:#fff; font-size:0.88rem; outline:none; resize:none;"
+                ></textarea>
+            </div>
+
+            <div class="permission-actions">
+                <button type="button" id="cancel-edit-profile-btn" class="btn-deny">Cancel</button>
+                <button type="button" id="save-edit-profile-btn" class="btn-allow">Save Profile</button>
+            </div>
         </div>
     </div>
 
@@ -2701,19 +3197,11 @@
         const VERSION_CHANGELOG = [
             {
                 version: "10.0",
-                title: "v10.0 — App Opening Animation & Settings Toggle",
+                title: "v10.0 — Local Profile System, My Profile Page & Personalized Splash",
                 items: [
-                    "Added a smooth ~1.75s black splash screen with letter-by-letter gold + purple glowing V-PLAYER title, v10.0 badge, and pulsing visualizer bars.",
-                    "Kept audio playback completely non-blocking during the opening animation and supported both Dark Mode and Light Mode.",
-                    "Added an Opening Animation ON/OFF toggle in Settings for instant opening when turned off."
-                ]
-            },
-            {
-                version: "9.0.8",
-                title: "v9.0.8 — Lockscreen Overlay Reliability & Controls Fix",
-                items: [
-                    "Fixed Lockscreen Overlay so it appears when leaving the app or locking the phone, showing song cover, title, Play/Pause, Next, Previous, Shuffle, and Repeat.",
-                    "Enabled live lockscreen controls for Play/Pause, Next, Previous, Shuffle, and Repeat without unlocking."
+                    "Added first-time local profile setup (Display Name, Profile Picture upload or emoji avatar, optional Bio, Continue and Skip) with no login or backend required.",
+                    "Added My Profile page with large circular picture, display name, bio, live stats (songs, playlists, total play time), playlist chips, and Edit Profile.",
+                    "Added a header profile avatar button and updated the opening splash screen to greet \"Welcome, [Name]!\" or \"Welcome!\"."
                 ]
             }
         ];
@@ -3016,6 +3504,100 @@
             return { buildSongLyricsKey, loadAllIntoMemory, getLyricsForTrack, saveLyricsForTrack };
         })();
 
+        // --- Local Profile Storage (localStorage + IndexedDB Backup) ---
+        const LocalProfileStore = (() => {
+            const LS_PROFILE_KEY = "vplayer_local_profile_v1";
+            const LS_PLAY_TIME_KEY = "vplayer_total_play_seconds_v1";
+
+            function sanitizeText(raw, maxLen = 40) {
+                return String(raw || "").trim().replace(/\s+/g, " ").slice(0, maxLen);
+            }
+
+            function readLocalProfile() {
+                try {
+                    const raw = localStorage.getItem(LS_PROFILE_KEY);
+                    if (!raw) return null;
+                    return JSON.parse(raw);
+                } catch {
+                    return null;
+                }
+            }
+
+            function readLocalPlaySeconds() {
+                try {
+                    const n = Number(localStorage.getItem(LS_PLAY_TIME_KEY) || "0");
+                    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+                } catch {
+                    return 0;
+                }
+            }
+
+            async function loadAll() {
+                let parsed = readLocalProfile();
+                let playSeconds = readLocalPlaySeconds();
+
+                try {
+                    const dbProfile = await MediaDB.getSetting("localProfile", null);
+                    const dbPlaySec = await MediaDB.getSetting("totalPlaySeconds", null);
+                    if (!parsed && dbProfile && typeof dbProfile === "object") {
+                        parsed = dbProfile;
+                    }
+                    if (!playSeconds && typeof dbPlaySec === "number" && dbPlaySec > 0) {
+                        playSeconds = Math.floor(dbPlaySec);
+                    }
+                } catch {}
+
+                const profile = {
+                    name: sanitizeText(parsed?.name || "", 40),
+                    bio: sanitizeText(parsed?.bio || "", 140),
+                    avatarType: parsed?.avatarType === "image" && typeof parsed?.avatarData === "string" ? "image" : "emoji",
+                    avatarData: typeof parsed?.avatarData === "string" && parsed.avatarData ? parsed.avatarData : "🎧",
+                    setupCompleted: Boolean(parsed?.setupCompleted),
+                    showWelcome: parsed?.showWelcome !== undefined ? Boolean(parsed.showWelcome) : true
+                };
+
+                try {
+                    localStorage.setItem(LS_PROFILE_KEY, JSON.stringify(profile));
+                    localStorage.setItem(LS_PLAY_TIME_KEY, String(playSeconds));
+                } catch {}
+
+                return { profile, playSeconds };
+            }
+
+            async function saveProfile(profile) {
+                const clean = {
+                    name: sanitizeText(profile.name, 40),
+                    bio: sanitizeText(profile.bio, 140),
+                    avatarType: profile.avatarType === "image" && typeof profile.avatarData === "string" ? "image" : "emoji",
+                    avatarData: typeof profile.avatarData === "string" && profile.avatarData ? profile.avatarData : "🎧",
+                    setupCompleted: Boolean(profile.setupCompleted),
+                    showWelcome: Boolean(profile.showWelcome)
+                };
+
+                try {
+                    localStorage.setItem(LS_PROFILE_KEY, JSON.stringify(clean));
+                } catch {}
+                try {
+                    await MediaDB.setSetting("localProfile", clean);
+                } catch {}
+
+                return clean;
+            }
+
+            async function savePlaySeconds(seconds) {
+                const safeSec = Math.max(0, Math.floor(Number(seconds) || 0));
+                try {
+                    localStorage.setItem(LS_PLAY_TIME_KEY, String(safeSec));
+                } catch {}
+                try {
+                    await MediaDB.setSetting("totalPlaySeconds", safeSec);
+                } catch {}
+                return safeSec;
+            }
+
+            return { sanitizeText, loadAll, saveProfile, savePlaySeconds };
+        })();
+
         function isMobileDevice() {
             const uaMobile = /android|iphone|ipad|ipod|windows phone|mobile/i.test(navigator.userAgent || "");
             const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
@@ -3024,12 +3606,216 @@
 
         // --- 3. Core App Logic ---
         document.addEventListener("DOMContentLoaded", () => {
+            const welcomeScreenEl = document.getElementById("welcome-setup-screen");
+            const welcomeNameInput = document.getElementById("welcome-name-input");
+            const welcomeBioInput = document.getElementById("welcome-bio-input");
+            const welcomeContinueBtn = document.getElementById("welcome-continue-btn");
+            const welcomeSkipBtn = document.getElementById("welcome-skip-btn");
+            const setupAvatarPreview = document.getElementById("setup-avatar-preview");
+            const setupUploadPhotoBtn = document.getElementById("setup-upload-photo-btn");
+            const setupPhotoFileInput = document.getElementById("setup-photo-file-input");
+            const setupEmojiStrip = document.getElementById("setup-emoji-strip");
+
+            const editProfileModal = document.getElementById("edit-profile-modal");
+            const editProfileNameInput = document.getElementById("edit-profile-name-input");
+            const editProfileBioInput = document.getElementById("edit-profile-bio-input");
+            const editAvatarPreview = document.getElementById("edit-avatar-preview");
+            const editUploadPhotoBtn = document.getElementById("edit-upload-photo-btn");
+            const editPhotoFileInput = document.getElementById("edit-photo-file-input");
+            const editEmojiStrip = document.getElementById("edit-emoji-strip");
+            const saveEditProfileBtn = document.getElementById("save-edit-profile-btn");
+            const cancelEditProfileBtn = document.getElementById("cancel-edit-profile-btn");
+
+            const headerProfileBtn = document.getElementById("header-profile-btn");
+            const headerProfileContent = document.getElementById("header-profile-content");
+            const profileHeroCircle = document.getElementById("profile-hero-circle");
+            const profileDisplayName = document.getElementById("profile-display-name");
+            const profileBioDisplay = document.getElementById("profile-bio-display");
+            const editProfileBtn = document.getElementById("edit-profile-btn");
+            const statSongsCount = document.getElementById("stat-songs-count");
+            const statPlaylistsCount = document.getElementById("stat-playlists-count");
+            const statPlayTime = document.getElementById("stat-play-time");
+            const profilePlaylistsList = document.getElementById("profile-playlists-list");
+
+            const settingsYourNameLabel = document.getElementById("settings-your-name-label");
+            const settingsProfileSummary = document.getElementById("settings-profile-summary");
+            const openProfileViewBtn = document.getElementById("open-profile-view-btn");
+            const changeNameBtn = document.getElementById("change-name-btn");
+            const showWelcomeToggle = document.getElementById("show-welcome-toggle");
+            const showWelcomeStatus = document.getElementById("show-welcome-status");
+
             const splashScreenEl = document.getElementById("splash-screen");
+            const splashWelcomeEl = document.getElementById("splash-welcome-text");
             const openingAnimToggle = document.getElementById("opening-animation-toggle");
             const openingAnimStatus = document.getElementById("opening-animation-status");
+
+            let localProfile = {
+                name: "",
+                bio: "",
+                avatarType: "emoji",
+                avatarData: "🎧",
+                setupCompleted: false,
+                showWelcome: true
+            };
+            let totalPlaySeconds = 0;
+            let draftSetupAvatar = { type: "emoji", data: "🎧" };
+            let draftEditAvatar = { type: "emoji", data: "🎧" };
             let openingAnimationEnabled = true;
             let splashExitTimer = null;
             let splashHideTimer = null;
+
+            function renderAvatarIntoContainer(container, avatarType, avatarData, altText = "Profile avatar") {
+                if (!container) return;
+                if (avatarType === "image" && typeof avatarData === "string" && avatarData.startsWith("data:image/")) {
+                    container.innerHTML = "";
+                    const img = document.createElement("img");
+                    img.src = avatarData;
+                    img.alt = altText;
+                    container.appendChild(img);
+                } else {
+                    container.textContent = avatarData || "🎧";
+                }
+            }
+
+            function formatTotalPlayTime(sec) {
+                const safe = Math.max(0, Math.floor(Number(sec) || 0));
+                if (safe < 60) return `${safe}s`;
+                const mins = Math.floor(safe / 60);
+                if (mins < 60) return `${mins}m`;
+                const hrs = Math.floor(mins / 60);
+                const remMins = mins % 60;
+                return remMins > 0 ? `${hrs}h ${remMins}m` : `${hrs}h`;
+            }
+
+            function syncProfileStatsAndPlaylists() {
+                if (statSongsCount) statSongsCount.textContent = String(allMusicTracks.length);
+                if (statPlaylistsCount) statPlaylistsCount.textContent = String(musicPlaylists.length);
+                if (statPlayTime) statPlayTime.textContent = formatTotalPlayTime(totalPlaySeconds);
+
+                if (profilePlaylistsList) {
+                    profilePlaylistsList.innerHTML = "";
+                    if (!musicPlaylists.length) {
+                        const emptySpan = document.createElement("span");
+                        emptySpan.className = "profile-playlist-chip";
+                        emptySpan.textContent = "My Music";
+                        profilePlaylistsList.appendChild(emptySpan);
+                    } else {
+                        musicPlaylists.forEach((pl) => {
+                            const count = allMusicTracks.filter((t) => (t.playlistId || "default-music") === pl.id).length;
+                            const chip = document.createElement("span");
+                            chip.className = "profile-playlist-chip";
+                            chip.textContent = `${pl.name} (${count})`;
+                            profilePlaylistsList.appendChild(chip);
+                        });
+                    }
+                }
+            }
+
+            function syncProfileUI() {
+                const displayName = localProfile.name || "Guest";
+                renderAvatarIntoContainer(headerProfileContent, localProfile.avatarType, localProfile.avatarData, displayName);
+                renderAvatarIntoContainer(profileHeroCircle, localProfile.avatarType, localProfile.avatarData, displayName);
+
+                if (profileDisplayName) profileDisplayName.textContent = displayName;
+                if (profileBioDisplay) {
+                    profileBioDisplay.textContent = localProfile.bio || "No bio set yet.";
+                }
+                if (settingsYourNameLabel) {
+                    settingsYourNameLabel.textContent = `Your Name: ${displayName}`;
+                }
+                if (settingsProfileSummary) {
+                    settingsProfileSummary.textContent = localProfile.bio
+                        ? `${displayName} • "${localProfile.bio}"`
+                        : `${displayName} • Local profile saved`;
+                }
+                if (showWelcomeToggle) {
+                    showWelcomeToggle.checked = Boolean(localProfile.showWelcome);
+                }
+                if (showWelcomeStatus) {
+                    if (!localProfile.showWelcome) {
+                        showWelcomeStatus.textContent = "Status: OFF";
+                    } else if (localProfile.name) {
+                        showWelcomeStatus.textContent = `Status: ON (Shows "Welcome, ${localProfile.name}!")`;
+                    } else {
+                        showWelcomeStatus.textContent = 'Status: ON (Shows "Welcome!")';
+                    }
+                }
+                if (splashWelcomeEl) {
+                    if (localProfile.showWelcome) {
+                        splashWelcomeEl.textContent = localProfile.name
+                            ? `Welcome, ${localProfile.name}!`
+                            : "Welcome!";
+                        splashWelcomeEl.hidden = false;
+                    } else {
+                        splashWelcomeEl.textContent = "";
+                        splashWelcomeEl.hidden = true;
+                    }
+                }
+                syncProfileStatsAndPlaylists();
+            }
+
+            function readImageFileAsDataUrl(file, callback) {
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    if (typeof reader.result === "string") {
+                        callback(reader.result);
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function wireEmojiStrip(stripEl, onSelectEmoji) {
+                if (!stripEl) return;
+                stripEl.querySelectorAll(".avatar-emoji-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const emoji = btn.dataset.emoji || "🎧";
+                        onSelectEmoji(emoji);
+                    });
+                });
+            }
+
+            function highlightSelectedEmoji(stripEl, avatarObj) {
+                if (!stripEl) return;
+                stripEl.querySelectorAll(".avatar-emoji-btn").forEach((btn) => {
+                    const isMatch = avatarObj.type === "emoji" && btn.dataset.emoji === avatarObj.data;
+                    btn.classList.toggle("selected", isMatch);
+                });
+            }
+
+            wireEmojiStrip(setupEmojiStrip, (emoji) => {
+                draftSetupAvatar = { type: "emoji", data: emoji };
+                renderAvatarIntoContainer(setupAvatarPreview, "emoji", emoji, "Avatar preview");
+                highlightSelectedEmoji(setupEmojiStrip, draftSetupAvatar);
+            });
+
+            setupUploadPhotoBtn?.addEventListener("click", () => setupPhotoFileInput?.click());
+            setupPhotoFileInput?.addEventListener("change", (e) => {
+                const file = e.target.files && e.target.files[0];
+                readImageFileAsDataUrl(file, (dataUrl) => {
+                    draftSetupAvatar = { type: "image", data: dataUrl };
+                    renderAvatarIntoContainer(setupAvatarPreview, "image", dataUrl, "Uploaded avatar");
+                    highlightSelectedEmoji(setupEmojiStrip, draftSetupAvatar);
+                });
+                setupPhotoFileInput.value = "";
+            });
+
+            wireEmojiStrip(editEmojiStrip, (emoji) => {
+                draftEditAvatar = { type: "emoji", data: emoji };
+                renderAvatarIntoContainer(editAvatarPreview, "emoji", emoji, "Avatar preview");
+                highlightSelectedEmoji(editEmojiStrip, draftEditAvatar);
+            });
+
+            editUploadPhotoBtn?.addEventListener("click", () => editPhotoFileInput?.click());
+            editPhotoFileInput?.addEventListener("change", (e) => {
+                const file = e.target.files && e.target.files[0];
+                readImageFileAsDataUrl(file, (dataUrl) => {
+                    draftEditAvatar = { type: "image", data: dataUrl };
+                    renderAvatarIntoContainer(editAvatarPreview, "image", dataUrl, "Uploaded avatar");
+                    highlightSelectedEmoji(editEmojiStrip, draftEditAvatar);
+                });
+                editPhotoFileInput.value = "";
+            });
 
             function hideSplashImmediately() {
                 if (splashExitTimer) clearTimeout(splashExitTimer);
@@ -3041,6 +3827,7 @@
             }
 
             function runOpeningSplashIfEnabled() {
+                syncProfileUI();
                 if (!splashScreenEl) return;
                 if (!openingAnimationEnabled) {
                     hideSplashImmediately();
@@ -3053,8 +3840,89 @@
                     splashHideTimer = setTimeout(() => {
                         splashScreenEl.hidden = true;
                     }, 420);
-                }, 1350);
+                }, 1400);
             }
+
+            function showFirstTimeSetupScreen() {
+                hideSplashImmediately();
+                draftSetupAvatar = {
+                    type: localProfile.avatarType || "emoji",
+                    data: localProfile.avatarData || "🎧"
+                };
+                if (welcomeNameInput) welcomeNameInput.value = localProfile.name || "";
+                if (welcomeBioInput) welcomeBioInput.value = localProfile.bio || "";
+                renderAvatarIntoContainer(setupAvatarPreview, draftSetupAvatar.type, draftSetupAvatar.data, "Setup avatar");
+                highlightSelectedEmoji(setupEmojiStrip, draftSetupAvatar);
+                if (welcomeScreenEl) {
+                    welcomeScreenEl.hidden = false;
+                    setTimeout(() => welcomeNameInput?.focus(), 30);
+                }
+            }
+
+            async function finishFirstTimeSetup({ skip = false }) {
+                const chosenName = skip ? "" : LocalProfileStore.sanitizeText(welcomeNameInput?.value || "", 40);
+                const chosenBio = skip ? "" : LocalProfileStore.sanitizeText(welcomeBioInput?.value || "", 140);
+                localProfile = await LocalProfileStore.saveProfile({
+                    ...localProfile,
+                    name: chosenName,
+                    bio: chosenBio,
+                    avatarType: skip ? "emoji" : draftSetupAvatar.type,
+                    avatarData: skip ? "🎧" : draftSetupAvatar.data,
+                    setupCompleted: true
+                });
+                syncProfileUI();
+                if (welcomeScreenEl) welcomeScreenEl.hidden = true;
+                runOpeningSplashIfEnabled();
+            }
+
+            welcomeContinueBtn?.addEventListener("click", () => finishFirstTimeSetup({ skip: false }));
+            welcomeSkipBtn?.addEventListener("click", () => finishFirstTimeSetup({ skip: true }));
+
+            function openEditProfileModal() {
+                draftEditAvatar = {
+                    type: localProfile.avatarType || "emoji",
+                    data: localProfile.avatarData || "🎧"
+                };
+                if (editProfileNameInput) editProfileNameInput.value = localProfile.name || "";
+                if (editProfileBioInput) editProfileBioInput.value = localProfile.bio || "";
+                renderAvatarIntoContainer(editAvatarPreview, draftEditAvatar.type, draftEditAvatar.data, "Edit avatar");
+                highlightSelectedEmoji(editEmojiStrip, draftEditAvatar);
+                if (editProfileModal) {
+                    editProfileModal.hidden = false;
+                    setTimeout(() => editProfileNameInput?.focus(), 20);
+                }
+            }
+
+            cancelEditProfileBtn?.addEventListener("click", () => {
+                if (editProfileModal) editProfileModal.hidden = true;
+            });
+
+            saveEditProfileBtn?.addEventListener("click", async () => {
+                localProfile = await LocalProfileStore.saveProfile({
+                    ...localProfile,
+                    name: LocalProfileStore.sanitizeText(editProfileNameInput?.value || "", 40),
+                    bio: LocalProfileStore.sanitizeText(editProfileBioInput?.value || "", 140),
+                    avatarType: draftEditAvatar.type,
+                    avatarData: draftEditAvatar.data,
+                    setupCompleted: true
+                });
+                syncProfileUI();
+                if (editProfileModal) editProfileModal.hidden = true;
+            });
+
+            editProfileBtn?.addEventListener("click", openEditProfileModal);
+            changeNameBtn?.addEventListener("click", openEditProfileModal);
+            openProfileViewBtn?.addEventListener("click", () => switchView("profile"));
+            headerProfileBtn?.addEventListener("click", () => switchView("profile"));
+
+            showWelcomeToggle?.addEventListener("change", async () => {
+                localProfile = await LocalProfileStore.saveProfile({
+                    ...localProfile,
+                    showWelcome: Boolean(showWelcomeToggle.checked),
+                    setupCompleted: true
+                });
+                syncProfileUI();
+            });
 
             function syncOpeningAnimationUI() {
                 if (openingAnimToggle) {
@@ -3062,7 +3930,7 @@
                 }
                 if (openingAnimStatus) {
                     openingAnimStatus.textContent = openingAnimationEnabled
-                        ? "Status: ON (Shows ~1.75s animation on open)"
+                        ? "Status: ON (Shows ~1.8s animation on open)"
                         : "Status: OFF (Instant open)";
                 }
             }
@@ -3098,7 +3966,6 @@
                 if (persist) {
                     MediaDB.setSetting("darkModeEnabled", darkModeEnabled).catch(() => {});
                 }
-                updateLockscreenOverlayContent();
             }
 
             darkModeSwitch?.addEventListener("change", () => {
@@ -3155,7 +4022,7 @@
                 openUpdateNotesModal(null);
             });
 
-            // --- Playlist Create / Rename Modal ---
+            // --- Playlist Create / Rename Prompt Modal ---
             const playlistNameModal = document.getElementById("playlist-name-modal");
             const playlistNameHeading = document.getElementById("playlist-name-heading");
             const playlistNameDesc = document.getElementById("playlist-name-desc");
@@ -3203,6 +4070,7 @@
             const panels = {
                 music: document.getElementById("view-music"),
                 video: document.getElementById("view-video"),
+                profile: document.getElementById("view-profile"),
                 settings: document.getElementById("view-settings")
             };
 
@@ -3294,81 +4162,6 @@
                 miniVideoBox.hidden = true;
             });
 
-            // --- Settings & Lockscreen Overlay State (OFF by default) ---
-            let lockscreenOverlayEnabled = false;
-            let lockscreenPermissionGranted = false;
-
-            const lockscreenToggleInput = document.getElementById("lockscreen-overlay-toggle");
-            const lockscreenStatusLabel = document.getElementById("lockscreen-permission-status");
-            const lockscreenPermModal = document.getElementById("lockscreen-permission-modal");
-            const grantLockscreenPermBtn = document.getElementById("grant-lockscreen-perm");
-            const denyLockscreenPermBtn = document.getElementById("deny-lockscreen-perm");
-
-            const lockscreenOverlayEl = document.getElementById("lockscreen-overlay");
-            const lockscreenCoverEl = document.getElementById("lockscreen-cover");
-            const lockscreenTitleEl = document.getElementById("lockscreen-title");
-            const lockscreenPlayBtn = document.getElementById("lockscreen-play-btn");
-            const lockscreenPrevBtn = document.getElementById("lockscreen-prev-btn");
-            const lockscreenNextBtn = document.getElementById("lockscreen-next-btn");
-            const lockscreenShuffleBtn = document.getElementById("lockscreen-shuffle-btn");
-            const lockscreenRepeatBtn = document.getElementById("lockscreen-repeat-btn");
-            const lockscreenRepeatBadge = document.getElementById("lockscreen-repeat-badge");
-
-            function syncLockscreenSettingsUI() {
-                if (lockscreenToggleInput) {
-                    lockscreenToggleInput.checked = Boolean(lockscreenOverlayEnabled && lockscreenPermissionGranted);
-                }
-                if (lockscreenStatusLabel) {
-                    if (!lockscreenPermissionGranted) {
-                        lockscreenStatusLabel.textContent = "Status: OFF (Display over other apps / lockscreen permission needed)";
-                    } else if (!lockscreenOverlayEnabled) {
-                        lockscreenStatusLabel.textContent = "Status: OFF (Permission granted)";
-                    } else {
-                        lockscreenStatusLabel.textContent = "Status: ON (Lockscreen overlay active when locked / backgrounded)";
-                    }
-                }
-                if ((!lockscreenOverlayEnabled || !lockscreenPermissionGranted) && lockscreenOverlayEl) {
-                    lockscreenOverlayEl.hidden = true;
-                }
-            }
-
-            async function setLockscreenOverlayEnabled(enabled, persist = true) {
-                lockscreenOverlayEnabled = Boolean(enabled) && Boolean(lockscreenPermissionGranted);
-                syncLockscreenSettingsUI();
-                if (persist) {
-                    await MediaDB.setSetting("lockscreenOverlayEnabled", lockscreenOverlayEnabled).catch(() => {});
-                }
-                updateLockscreenOverlayVisibilityAndContent();
-            }
-
-            lockscreenToggleInput?.addEventListener("change", async () => {
-                const wantsOn = Boolean(lockscreenToggleInput.checked);
-                if (!wantsOn) {
-                    await setLockscreenOverlayEnabled(false, true);
-                    return;
-                }
-                if (lockscreenPermissionGranted) {
-                    await setLockscreenOverlayEnabled(true, true);
-                } else {
-                    lockscreenToggleInput.checked = false;
-                    if (lockscreenPermModal) lockscreenPermModal.hidden = false;
-                }
-            });
-
-            grantLockscreenPermBtn?.addEventListener("click", async () => {
-                lockscreenPermissionGranted = true;
-                await MediaDB.setSetting("lockscreenPermissionGranted", true).catch(() => {});
-                if (lockscreenPermModal) lockscreenPermModal.hidden = true;
-                await setLockscreenOverlayEnabled(true, true);
-            });
-
-            denyLockscreenPermBtn?.addEventListener("click", async () => {
-                lockscreenPermissionGranted = false;
-                await MediaDB.setSetting("lockscreenPermissionGranted", false).catch(() => {});
-                if (lockscreenPermModal) lockscreenPermModal.hidden = true;
-                await setLockscreenOverlayEnabled(false, true);
-            });
-
             function switchView(viewName) {
                 const previousView = document.querySelector(".view-panel.active")?.id;
                 const target = panels[viewName] ? viewName : "music";
@@ -3389,6 +4182,9 @@
                 document.querySelectorAll(".mode-tab, .drawer-btn").forEach((btn) => {
                     btn.classList.toggle("active", btn.dataset.view === target);
                 });
+                if (target === "profile") {
+                    syncProfileStatsAndPlaylists();
+                }
                 if (sidebarCheckbox) sidebarCheckbox.checked = false;
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }
@@ -3843,7 +4639,6 @@
                 videoShuffleBtn?.classList.toggle("active-toggle", videoShuffle);
                 syncRepeatButtonUI(musicRepeatBtn, musicRepeatBadge, musicRepeatMode);
                 syncRepeatButtonUI(videoRepeatBtn, videoRepeatBadge, videoRepeatMode);
-                updateLockscreenOverlayContent();
             }
 
             musicShuffleBtn?.addEventListener("click", async () => {
@@ -3948,78 +4743,6 @@
                 return hiddenByVisibility || hiddenByFocus;
             }
 
-            function hasActiveMusicSession() {
-                const track = getCurrentTrack();
-                if (!track) return false;
-                if (!track.isWebLink && audioDeck && audioDeck.src) return true;
-                return Boolean(track.isWebLink && track.embedUrl);
-            }
-
-            function updateLockscreenOverlayContent() {
-                const track = getCurrentTrack();
-                const coverSrc = (track && track.cover) ? track.cover : DEFAULT_COVER;
-                const trackTitle = (track && track.title) ? track.title : "No Song Selected";
-
-                if (lockscreenCoverEl && lockscreenCoverEl.src !== coverSrc) {
-                    lockscreenCoverEl.src = coverSrc;
-                }
-                if (lockscreenTitleEl) {
-                    lockscreenTitleEl.textContent = trackTitle;
-                }
-                const isPlaying = Boolean(track && !track.isWebLink && audioDeck && !audioDeck.paused && !userPaused);
-                if (lockscreenPlayBtn) {
-                    lockscreenPlayBtn.classList.toggle("fa-pause", isPlaying);
-                    lockscreenPlayBtn.classList.toggle("fa-play", !isPlaying);
-                }
-                lockscreenShuffleBtn?.classList.toggle("active-toggle", musicShuffle);
-                syncRepeatButtonUI(lockscreenRepeatBtn, lockscreenRepeatBadge, musicRepeatMode);
-            }
-
-            function updateLockscreenOverlayVisibilityAndContent() {
-                updateLockscreenOverlayContent();
-                if (!lockscreenOverlayEl) return;
-                const shouldShow = Boolean(
-                    lockscreenOverlayEnabled &&
-                    lockscreenPermissionGranted &&
-                    isBackgroundSession() &&
-                    hasActiveMusicSession()
-                );
-                lockscreenOverlayEl.hidden = !shouldShow;
-            }
-
-            lockscreenPlayBtn?.addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                toggleMusicPlay();
-                updateLockscreenOverlayContent();
-            });
-            lockscreenPrevBtn?.addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                prevMusicTrack();
-                updateLockscreenOverlayContent();
-            });
-            lockscreenNextBtn?.addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                nextMusicTrack(false);
-                updateLockscreenOverlayContent();
-            });
-            lockscreenShuffleBtn?.addEventListener("click", async (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                musicShuffle = !musicShuffle;
-                syncShuffleAndRepeatUI();
-                await MediaDB.setSetting("musicShuffle", musicShuffle);
-            });
-            lockscreenRepeatBtn?.addEventListener("click", async (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                musicRepeatMode = (musicRepeatMode + 1) % 3;
-                syncShuffleAndRepeatUI();
-                await MediaDB.setSetting("musicRepeatMode", musicRepeatMode);
-            });
-
             function setSongLoadingState(loading) {
                 isSongLoading = Boolean(loading);
                 if (songLoadingOverlay) {
@@ -4032,6 +4755,7 @@
 
             function syncActiveMusicPlaylistView() {
                 musicPlaylist = allMusicTracks.filter((t) => (t.playlistId || "default-music") === activeMusicPlaylistId);
+                syncProfileStatsAndPlaylists();
             }
 
             function renderMusicPlaylistSelector() {
@@ -4044,6 +4768,7 @@
                     if (pl.id === activeMusicPlaylistId) opt.selected = true;
                     musicPlaylistSelect.appendChild(opt);
                 });
+                syncProfileStatsAndPlaylists();
             }
 
             musicPlaylistSelect?.addEventListener("change", async () => {
@@ -4198,6 +4923,23 @@
                 }
             }, 1000);
 
+            // Track total playback time while music or video is actively playing
+            let lastPlayTick = Date.now();
+            setInterval(async () => {
+                const now = Date.now();
+                const deltaSec = Math.min(10, Math.round((now - lastPlayTick) / 1000));
+                lastPlayTick = now;
+                const audioPlaying = audioDeck && !audioDeck.paused && !audioDeck.ended;
+                const vidPlaying = videoEl && !videoEl.paused && !videoEl.ended;
+                if ((audioPlaying || vidPlaying) && deltaSec > 0) {
+                    totalPlaySeconds += deltaSec;
+                    await LocalProfileStore.savePlaySeconds(totalPlaySeconds);
+                    if (panels.profile?.classList.contains("active")) {
+                        syncProfileStatsAndPlaylists();
+                    }
+                }
+            }, 2000);
+
             function getCurrentTrack() {
                 if (!musicPlaylist.length) return null;
                 return musicPlaylist.find((t) => t.id === currentTrackId) || musicPlaylist[0];
@@ -4304,7 +5046,6 @@
                             setMusicPlayingState(true);
                             setSongLoadingState(false);
                             updateMediaSessionPosition(deck);
-                            updateLockscreenOverlayContent();
                         }).catch(() => {
                             if (left > 0 && !userPaused) {
                                 setTimeout(() => {
@@ -4318,7 +5059,6 @@
                     } else {
                         setMusicPlayingState(!deck.paused);
                         setSongLoadingState(false);
-                        updateLockscreenOverlayContent();
                     }
                 };
                 attemptPlay(retries);
@@ -4332,14 +5072,12 @@
                         ensureAudioEngine();
                         forceKeepPlayingDeck(audioDeck, 3);
                         setMusicPlayingState(true);
-                        updateLockscreenOverlayContent();
                     }
                 });
                 navigator.mediaSession.setActionHandler("pause", () => {
                     userPaused = true;
                     audioDeck.pause();
                     setMusicPlayingState(false);
-                    updateLockscreenOverlayContent();
                 });
                 navigator.mediaSession.setActionHandler("previoustrack", () => {
                     userPaused = false;
@@ -4371,7 +5109,6 @@
                     triggerFloatingVideoBox();
                 }
                 resumeBackgroundAudioIfNeeded();
-                updateLockscreenOverlayVisibilityAndContent();
             }
 
             document.addEventListener("visibilitychange", handleBackgroundOrLockState);
@@ -4379,14 +5116,8 @@
                 setTimeout(handleBackgroundOrLockState, 60);
             });
             window.addEventListener("pagehide", handleBackgroundOrLockState);
-            window.addEventListener("focus", () => {
-                resumeBackgroundAudioIfNeeded();
-                updateLockscreenOverlayVisibilityAndContent();
-            });
-            window.addEventListener("pageshow", () => {
-                resumeBackgroundAudioIfNeeded();
-                updateLockscreenOverlayVisibilityAndContent();
-            });
+            window.addEventListener("focus", resumeBackgroundAudioIfNeeded);
+            window.addEventListener("pageshow", resumeBackgroundAudioIfNeeded);
 
             function parseWebMediaUrl(rawUrl) {
                 if (!rawUrl || !rawUrl.trim()) return null;
@@ -4616,7 +5347,6 @@
                 if ("mediaSession" in navigator) {
                     navigator.mediaSession.playbackState = effectivePlaying ? "playing" : (userPaused ? "paused" : "playing");
                 }
-                updateLockscreenOverlayContent();
             }
 
             async function removeSongFromPlaylist(trackId) {
@@ -4740,7 +5470,6 @@
                 setMusicPlayingState(false);
                 renderLyricsForTrack(null);
                 renderMusicPlaylist();
-                updateLockscreenOverlayVisibilityAndContent();
             }
 
             function loadMusicTrackById(trackId, direction = null, autoPlay = false) {
@@ -4779,7 +5508,6 @@
                         coverDisplay.src = track.cover || DEFAULT_COVER;
                         musicProgressBar.value = 0;
                         setSongLoadingState(true);
-                        updateLockscreenOverlayContent();
 
                         audioDeck.src = track.file;
                         audioDeck.currentTime = 0;
@@ -4792,7 +5520,6 @@
                     }
                     renderLyricsForTrack(track);
                     renderMusicPlaylist();
-                    updateLockscreenOverlayVisibilityAndContent();
                 };
 
                 if (!direction || track.isWebLink || isBackgroundSession()) {
@@ -5041,7 +5768,6 @@
                 track.cover = URL.createObjectURL(file);
                 coverDisplay.src = track.cover;
                 updateMediaSessionMetadata(track);
-                updateLockscreenOverlayContent();
                 await persistSongsToIndexedDB();
                 renderMusicPlaylist();
                 coverInput.value = "";
@@ -5590,10 +6316,10 @@
                     const li = document.createElement("li");
                     li.className = "playlist-item" + (idx === currentVideoIndex ? " active" : "");
                     const icon = document.createElement("i");
-                    icon.className = idx === currentVideoIndex ? "fa-solid fa-circle-play" : "fa-solid fa-video";
-                    const name = document.createElement("span");
-                    name.className = "track-label";
-                    name.textContent = item.title;
+                    icon.className = "fa-solid fa-film";
+                    const label = document.createElement("span");
+                    label.className = "track-label";
+                    label.textContent = item.title;
 
                     const delBtn = document.createElement("button");
                     delBtn.type = "button";
@@ -5605,15 +6331,11 @@
                     });
 
                     li.appendChild(icon);
-                    li.appendChild(name);
+                    li.appendChild(label);
                     li.appendChild(delBtn);
                     li.addEventListener("click", () => {
-                        if (idx === currentVideoIndex) {
-                            toggleVideoPlay();
-                            return;
-                        }
                         currentVideoIndex = idx;
-                        loadVideoTrack(currentVideoIndex, true);
+                        loadVideoTrack(idx, true);
                     });
                     videoPlaylistList.appendChild(li);
                 });
@@ -5621,16 +6343,11 @@
 
             function loadVideoTrack(index, autoPlay = false) {
                 clearStallTimer();
-                videoZoomScale = 1.0;
-                videoBrightnessPct = 100;
-                applyVideoVisualTransform();
-
                 if (videoPlaylist.length === 0) {
                     video.pause();
                     video.removeAttribute("src");
-                    video.load();
-                    videoPlaceholder.classList.remove("hidden");
                     videoTitle.textContent = "No Video Selected";
+                    videoPlaceholder.classList.remove("hidden");
                     videoProgressBar.value = 0;
                     currentTimeEl.textContent = "00:00";
                     totalDurationEl.textContent = "00:00";
@@ -5638,275 +6355,153 @@
                     renderVideoPlaylist();
                     return;
                 }
-                const item = videoPlaylist[index];
-                if (!item || !item.file) return;
-
-                video.pause();
+                currentVideoIndex = ((index % videoPlaylist.length) + videoPlaylist.length) % videoPlaylist.length;
+                const item = videoPlaylist[currentVideoIndex];
                 video.src = item.file;
                 video.load();
-                videoPlaceholder.classList.add("hidden");
                 videoTitle.textContent = item.title;
+                videoPlaceholder.classList.add("hidden");
                 videoProgressBar.value = 0;
                 currentTimeEl.textContent = "00:00";
                 totalDurationEl.textContent = "00:00";
                 renderVideoPlaylist();
-
                 if (autoPlay) {
-                    video.addEventListener("canplay", function onCanPlay() {
-                        video.removeEventListener("canplay", onCanPlay);
-                        playVideoSafe();
-                    }, { once: true });
+                    playVideoSafe();
+                } else {
+                    setVideoPlayingState(false);
                 }
             }
 
             function toggleVideoPlay() {
-                if (videoPlaylist.length === 0 || !video.src) return;
-                if (video.paused) {
-                    playVideoSafe();
-                } else {
+                if (!video.src) return;
+                if (video.paused) playVideoSafe();
+                else {
                     clearStallTimer();
                     video.pause();
                     setVideoPlayingState(false);
                 }
             }
 
-            function pickVideoNextIndex(isAutoAdvance) {
-                if (videoPlaylist.length === 0) return -1;
-                if (isAutoAdvance && videoRepeatMode === 2) {
-                    return currentVideoIndex;
-                }
-                if (videoPlaylist.length === 1) {
-                    if (!isAutoAdvance || videoRepeatMode === 1) return 0;
-                    return -1;
-                }
-                if (videoShuffle) {
-                    const candidates = videoPlaylist.map((_, idx) => idx).filter((idx) => idx !== currentVideoIndex);
-                    const pool = candidates.length > 0 ? candidates : videoPlaylist.map((_, idx) => idx);
-                    return pool[Math.floor(Math.random() * pool.length)];
-                }
-                if (currentVideoIndex + 1 >= videoPlaylist.length && isAutoAdvance && videoRepeatMode === 0) {
-                    return -1;
-                }
-                return (currentVideoIndex + 1) % videoPlaylist.length;
-            }
-
             function nextVideoTrack(isAutoAdvance = false) {
                 if (videoPlaylist.length === 0) return;
-                const nextIdx = pickVideoNextIndex(isAutoAdvance);
-                if (nextIdx < 0) {
-                    setVideoPlayingState(false);
-                    return;
-                }
-                currentVideoIndex = nextIdx;
-                if (videoPlaylist.length === 1 && videoRepeatMode === 2) {
+                if (isAutoAdvance && videoRepeatMode === 2) {
                     video.currentTime = 0;
                     playVideoSafe();
                     return;
                 }
-                loadVideoTrack(currentVideoIndex, true);
+                if (videoPlaylist.length === 1) {
+                    if (!isAutoAdvance || videoRepeatMode === 1) {
+                        video.currentTime = 0;
+                        playVideoSafe();
+                    } else {
+                        setVideoPlayingState(false);
+                    }
+                    return;
+                }
+                if (videoShuffle) {
+                    const candidates = videoPlaylist.map((_, i) => i).filter((i) => i !== currentVideoIndex);
+                    const nextIdx = candidates[Math.floor(Math.random() * candidates.length)];
+                    loadVideoTrack(nextIdx, true);
+                    return;
+                }
+                if (isAutoAdvance && videoRepeatMode === 0 && currentVideoIndex + 1 >= videoPlaylist.length) {
+                    setVideoPlayingState(false);
+                    return;
+                }
+                loadVideoTrack(currentVideoIndex + 1, true);
             }
 
             function prevVideoTrack() {
                 if (videoPlaylist.length === 0) return;
-                if (videoPlaylist.length === 1) {
-                    video.currentTime = 0;
-                    playVideoSafe();
+                if (videoShuffle && videoPlaylist.length > 1) {
+                    const candidates = videoPlaylist.map((_, i) => i).filter((i) => i !== currentVideoIndex);
+                    const prevIdx = candidates[Math.floor(Math.random() * candidates.length)];
+                    loadVideoTrack(prevIdx, true);
                     return;
                 }
-                if (videoShuffle) {
-                    const candidates = videoPlaylist.map((_, idx) => idx).filter((idx) => idx !== currentVideoIndex);
-                    const pool = candidates.length > 0 ? candidates : videoPlaylist.map((_, idx) => idx);
-                    currentVideoIndex = pool[Math.floor(Math.random() * pool.length)];
-                } else {
-                    currentVideoIndex = (currentVideoIndex - 1 + videoPlaylist.length) % videoPlaylist.length;
-                }
-                loadVideoTrack(currentVideoIndex, true);
+                loadVideoTrack(currentVideoIndex - 1, true);
             }
 
-            video.addEventListener("waiting", () => {
-                clearStallTimer();
-                stallTimer = setTimeout(() => {
-                    if (!video.paused && video.readyState < 3) {
-                        const resumeTime = video.currentTime;
-                        video.load();
-                        video.addEventListener("loadedmetadata", () => {
-                            if (isFinite(resumeTime) && resumeTime > 0) {
-                                video.currentTime = Math.min(resumeTime, video.duration || resumeTime);
-                            }
-                            playVideoSafe();
-                        }, { once: true });
-                    }
-                }, 2500);
-            });
-
-            video.addEventListener("playing", clearStallTimer);
-            video.addEventListener("canplay", clearStallTimer);
-
-            video.addEventListener("error", () => {
-                clearStallTimer();
-                setVideoPlayingState(false);
-                videoTitle.textContent = "Unsupported container/codec on this device — try MP4 (H.264/AAC) or WebM";
-            });
+            function toggleMute() {
+                video.muted = !video.muted;
+                syncMuteIconsFromState();
+            }
 
             function isAnyFullscreen() {
-                return Boolean(
-                    document.fullscreenElement ||
-                    document.webkitFullscreenElement ||
-                    document.msFullscreenElement
-                );
+                return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
             }
 
-            function setFullscreenControlsVisible(visible) {
-                if (!videoCard) return;
-                videoCard.classList.toggle("fs-controls-hidden", !visible);
+            function clearFullscreenHideTimer() {
                 if (fsHideTimer) {
                     clearTimeout(fsHideTimer);
                     fsHideTimer = null;
                 }
-                if (visible && isAnyFullscreen()) {
-                    fsHideTimer = setTimeout(() => {
-                        videoCard.classList.add("fs-controls-hidden");
-                    }, FS_HIDE_DELAY_MS);
-                }
             }
 
-            function toggleFullscreen() {
-                if (videoPlaylist.length === 0) return;
-                const targetEl = videoCard || videoWrapper;
+            function setFullscreenControlsVisible(visible) {
+                clearFullscreenHideTimer();
                 if (!isAnyFullscreen()) {
-                    const req =
-                        targetEl.requestFullscreen ||
-                        targetEl.webkitRequestFullscreen ||
-                        targetEl.msRequestFullscreen;
-                    if (req) Promise.resolve(req.call(targetEl)).catch(() => {});
+                    videoCard.classList.remove("fs-controls-hidden");
+                    return;
+                }
+                if (visible) {
+                    videoCard.classList.remove("fs-controls-hidden");
+                    fsHideTimer = setTimeout(() => {
+                        if (isAnyFullscreen()) {
+                            videoCard.classList.add("fs-controls-hidden");
+                        }
+                    }, FS_HIDE_DELAY_MS);
                 } else {
-                    const exit =
-                        document.exitFullscreen ||
-                        document.webkitExitFullscreen ||
-                        document.msExitFullscreen;
-                    if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+                    videoCard.classList.add("fs-controls-hidden");
                 }
             }
 
-            fsPlayBtn?.addEventListener("click", () => {
-                toggleVideoPlay();
-                setFullscreenControlsVisible(true);
-            });
-            fsPrevBtn?.addEventListener("click", () => {
-                prevVideoTrack();
-                setFullscreenControlsVisible(true);
-            });
-            fsNextBtn?.addEventListener("click", () => {
-                nextVideoTrack(false);
-                setFullscreenControlsVisible(true);
-            });
-            fsMuteBtn?.addEventListener("click", () => {
-                video.muted = !video.muted;
-                syncMuteIconsFromState();
-                setFullscreenControlsVisible(true);
-            });
-            fsExitBtn?.addEventListener("click", () => {
-                if (isAnyFullscreen()) toggleFullscreen();
-            });
-
-            overlayPipBtn?.addEventListener("click", (e) => {
-                e.stopPropagation();
-                if (!video.src) return;
-                requestOverlayPermissionThenRun(triggerFloatingVideoBox);
-            });
-
-            videoPlayBtn.addEventListener("click", toggleVideoPlay);
-            gestureLayer?.addEventListener("click", () => {
-                if (suppressNextClick) return;
-                if (isAnyFullscreen()) {
-                    setFullscreenControlsVisible(false);
-                } else {
-                    toggleVideoPlay();
-                }
-            });
-            videoNextBtn.addEventListener("click", () => nextVideoTrack(false));
-            videoPrevBtn.addEventListener("click", prevVideoTrack);
-            video.addEventListener("ended", () => {
-                clearStallTimer();
-                nextVideoTrack(true);
-            });
-            video.addEventListener("play", () => setVideoPlayingState(true));
-            video.addEventListener("pause", () => setVideoPlayingState(false));
-
-            muteBtn.addEventListener("click", () => {
-                video.muted = !video.muted;
-                syncMuteIconsFromState();
-            });
-
-            fullscreenBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                toggleFullscreen();
-            });
-
-            document.addEventListener("fullscreenchange", () => {
+            function syncFullscreenIcon() {
                 const active = isAnyFullscreen();
                 fullscreenBtn.classList.toggle("fa-compress", active);
                 fullscreenBtn.classList.toggle("fa-expand", !active);
-
                 if (active) {
                     setFullscreenControlsVisible(true);
                 } else {
-                    if (fsHideTimer) {
-                        clearTimeout(fsHideTimer);
-                        fsHideTimer = null;
+                    clearFullscreenHideTimer();
+                    videoCard.classList.remove("fs-controls-hidden");
+                }
+            }
+
+            async function toggleFullscreen() {
+                if (!isAnyFullscreen()) {
+                    try {
+                        if (videoCard.requestFullscreen) {
+                            await videoCard.requestFullscreen();
+                        } else if (videoCard.webkitRequestFullscreen) {
+                            videoCard.webkitRequestFullscreen();
+                        } else if (video.webkitEnterFullscreen) {
+                            video.webkitEnterFullscreen();
+                        }
+                    } catch {}
+                } else {
+                    try {
+                        if (document.exitFullscreen) {
+                            await document.exitFullscreen();
+                        } else if (document.webkitExitFullscreen) {
+                            document.webkitExitFullscreen();
+                        }
+                    } catch {}
+                }
+            }
+
+            function scheduleStallRecovery() {
+                clearStallTimer();
+                if (video.paused || video.ended || !video.src) return;
+                stallTimer = setTimeout(() => {
+                    if (!video.paused && !video.ended && video.src) {
+                        const resumeAt = video.currentTime;
+                        video.load();
+                        video.currentTime = resumeAt;
+                        playVideoSafe();
                     }
-                    videoCard?.classList.remove("fs-controls-hidden");
-                }
-            });
-
-            document.addEventListener("click", (e) => {
-                if (!isAnyFullscreen()) return;
-                if (fsControlsOverlay && fsControlsOverlay.contains(e.target)) {
-                    setFullscreenControlsVisible(true);
-                    return;
-                }
-                if (videoWrapper && videoWrapper.contains(e.target)) return;
-                setFullscreenControlsVisible(false);
-            });
-
-            videoCard?.addEventListener("pointermove", () => {
-                if (isAnyFullscreen() && !videoCard.classList.contains("fs-controls-hidden")) {
-                    setFullscreenControlsVisible(true);
-                }
-            });
-
-            fsControlsOverlay?.addEventListener("pointerdown", () => {
-                if (isAnyFullscreen()) {
-                    setFullscreenControlsVisible(true);
-                }
-            });
-
-            videoUploadBtn.addEventListener("click", () => videoFileInput.click());
-            videoFileInput.addEventListener("change", async (event) => {
-                const files = Array.from(event.target.files || []);
-                if (files.length === 0) return;
-
-                allVideoTracks = allVideoTracks.filter((v) => {
-                    if ((v.playlistId || "default-video") === activeVideoPlaylistId) {
-                        if (v?.file?.startsWith("blob:")) URL.revokeObjectURL(v.file);
-                        return false;
-                    }
-                    return true;
-                });
-
-                files.forEach((file) => {
-                    allVideoTracks.push(hydrateVideoRecord({
-                        id: `vid-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                        playlistId: activeVideoPlaylistId,
-                        title: file.name.replace(/\.[^/.]+$/, ""),
-                        fileBlob: file
-                    }));
-                });
-                currentVideoIndex = 0;
-                await persistVideosToIndexedDB();
-                loadVideoTrack(0, true);
-                videoFileInput.value = "";
-            });
+                }, 2500);
+            }
 
             video.addEventListener("loadedmetadata", () => {
                 totalDurationEl.textContent = formatClock(video.duration);
@@ -5917,134 +6512,277 @@
                     currentTimeEl.textContent = formatClock(video.currentTime);
                 }
             });
-            videoProgressBar.addEventListener("pointerdown", (e) => {
-                isSeeking = true;
-                renderThumbnailAt(parseFloat(videoProgressBar.value), e.clientX);
+            video.addEventListener("playing", () => {
+                clearStallTimer();
+                setVideoPlayingState(true);
             });
+            video.addEventListener("pause", () => {
+                clearStallTimer();
+                setVideoPlayingState(false);
+            });
+            video.addEventListener("waiting", scheduleStallRecovery);
+            video.addEventListener("stalled", scheduleStallRecovery);
+            video.addEventListener("ended", () => {
+                clearStallTimer();
+                nextVideoTrack(true);
+            });
+            video.addEventListener("error", () => {
+                clearStallTimer();
+                setTimeout(() => nextVideoTrack(true), 300);
+            });
+
             videoProgressBar.addEventListener("input", () => {
+                isSeeking = true;
                 if (!isNaN(video.duration) && video.duration > 0) {
-                    const targetTime = (videoProgressBar.value / 100) * video.duration;
-                    currentTimeEl.textContent = formatClock(targetTime);
-                    if (thumbTimeLabel) thumbTimeLabel.textContent = formatClock(targetTime);
-                    if (thumbCtx && video.readyState >= 2) {
-                        try {
-                            thumbCtx.drawImage(video, 0, 0, thumbCanvas.width, thumbCanvas.height);
-                        } catch {}
-                    }
+                    const previewTime = (videoProgressBar.value / 100) * video.duration;
+                    currentTimeEl.textContent = formatClock(previewTime);
+                    renderThumbnailAt(
+                        videoProgressBar.value,
+                        videoProgressBar.getBoundingClientRect().left +
+                            (videoProgressBar.value / 100) * videoProgressBar.getBoundingClientRect().width
+                    );
                 }
             });
+
             videoProgressBar.addEventListener("change", () => {
                 if (!isNaN(video.duration) && video.duration > 0) {
                     video.currentTime = (videoProgressBar.value / 100) * video.duration;
                 }
                 isSeeking = false;
-                setTimeout(() => { if (thumbPopover) thumbPopover.hidden = true; }, 350);
+                if (thumbPopover) thumbPopover.hidden = true;
             });
 
-            // --- Hydrate Entire App State from IndexedDB on Launch ---
-            (async function bootstrapFromIndexedDB() {
+            videoPlayBtn.addEventListener("click", toggleVideoPlay);
+            videoNextBtn.addEventListener("click", () => nextVideoTrack(false));
+            videoPrevBtn.addEventListener("click", prevVideoTrack);
+            muteBtn.addEventListener("click", toggleMute);
+            fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+            overlayPipBtn?.addEventListener("click", () => {
+                requestOverlayPermissionThenRun(triggerFloatingVideoBox);
+            });
+
+            fsPlayBtn?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleVideoPlay();
+                setFullscreenControlsVisible(true);
+            });
+            fsPrevBtn?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                prevVideoTrack();
+                setFullscreenControlsVisible(true);
+            });
+            fsNextBtn?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                nextVideoTrack(false);
+                setFullscreenControlsVisible(true);
+            });
+            fsMuteBtn?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleMute();
+                setFullscreenControlsVisible(true);
+            });
+            fsExitBtn?.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                clearFullscreenHideTimer();
+                if (isAnyFullscreen()) {
+                    await toggleFullscreen();
+                }
+            });
+
+            fsControlsOverlay?.addEventListener("pointerdown", () => {
+                setFullscreenControlsVisible(true);
+            });
+            fsControlsOverlay?.addEventListener("pointermove", () => {
+                setFullscreenControlsVisible(true);
+            });
+
+            videoCard.addEventListener("pointermove", () => {
+                if (isAnyFullscreen()) {
+                    setFullscreenControlsVisible(true);
+                }
+            });
+
+            videoWrapper.addEventListener("click", () => {
+                if (suppressNextClick) {
+                    suppressNextClick = false;
+                    return;
+                }
+                if (isAnyFullscreen()) {
+                    const currentlyHidden = videoCard.classList.contains("fs-controls-hidden");
+                    setFullscreenControlsVisible(currentlyHidden);
+                } else {
+                    toggleVideoPlay();
+                }
+            });
+
+            document.addEventListener("fullscreenchange", syncFullscreenIcon);
+            document.addEventListener("webkitfullscreenchange", syncFullscreenIcon);
+
+            videoUploadBtn.addEventListener("click", () => videoFileInput.click());
+            videoFileInput.addEventListener("change", async (event) => {
+                const files = Array.from(event.target.files || []);
+                if (files.length === 0) return;
+                const startIdx = videoPlaylist.length;
+                files.forEach((file) => {
+                    allVideoTracks.push(hydrateVideoRecord({
+                        id: `vid-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                        playlistId: activeVideoPlaylistId,
+                        title: file.name.replace(/\.[^/.]+$/, ""),
+                        fileBlob: file
+                    }));
+                });
+                await persistVideosToIndexedDB();
+                currentVideoIndex = startIdx;
+                loadVideoTrack(currentVideoIndex, true);
+                videoFileInput.value = "";
+            });
+
+            // --- Hydrate All Data from Local Profile Store & IndexedDB on Startup ---
+            (async function hydrateFromStorage() {
                 await LyricsVault.loadAllIntoMemory();
 
-                openingAnimationEnabled = Boolean(await MediaDB.getSetting("openingAnimationEnabled", true));
+                const profileBundle = await LocalProfileStore.loadAll();
+                localProfile = profileBundle.profile;
+                totalPlaySeconds = profileBundle.playSeconds;
+
+                const savedDark = await MediaDB.getSetting("darkModeEnabled", false);
+                applyDarkMode(Boolean(savedDark), false);
+
+                const savedAnim = await MediaDB.getSetting("openingAnimationEnabled", true);
+                openingAnimationEnabled = savedAnim !== false;
                 syncOpeningAnimationUI();
-                runOpeningSplashIfEnabled();
 
-                const savedDarkMode = Boolean(await MediaDB.getSetting("darkModeEnabled", false));
-                applyDarkMode(savedDarkMode, false);
+                const savedMusicSurround = await MediaDB.getSetting("musicSurroundEnabled", false);
+                musicSurroundEnabled = Boolean(savedMusicSurround);
+                syncMusicSurroundUI();
 
-                lockscreenPermissionGranted = Boolean(await MediaDB.getSetting("lockscreenPermissionGranted", false));
-                lockscreenOverlayEnabled = Boolean(await MediaDB.getSetting("lockscreenOverlayEnabled", false));
-                if (lockscreenOverlayEnabled && !lockscreenPermissionGranted) {
-                    lockscreenOverlayEnabled = false;
+                const savedMPlaylists = await MediaDB.getSetting("musicPlaylists", null);
+                if (Array.isArray(savedMPlaylists) && savedMPlaylists.length > 0) {
+                    musicPlaylists = savedMPlaylists;
                 }
-                syncLockscreenSettingsUI();
-
-                const lastSeenVersion = await MediaDB.getSetting("lastSeenAppVersion", null);
-                if (lastSeenVersion !== CURRENT_APP_VERSION) {
-                    openUpdateNotesModal(lastSeenVersion);
+                const savedActiveMPl = await MediaDB.getSetting("activeMusicPlaylistId", null);
+                if (savedActiveMPl && musicPlaylists.some((p) => p.id === savedActiveMPl)) {
+                    activeMusicPlaylistId = savedActiveMPl;
+                } else {
+                    activeMusicPlaylistId = musicPlaylists[0]?.id || "default-music";
                 }
-
-                musicShuffle = Boolean(await MediaDB.getSetting("musicShuffle", false));
-                const savedMusicRepeat = await MediaDB.getSetting("musicRepeatMode", 0);
-                musicRepeatMode = typeof savedMusicRepeat === "number" ? savedMusicRepeat : 0;
-
-                videoShuffle = Boolean(await MediaDB.getSetting("videoShuffle", false));
-                const savedVideoRepeat = await MediaDB.getSetting("videoRepeatMode", 0);
-                videoRepeatMode = typeof savedVideoRepeat === "number" ? savedVideoRepeat : 0;
-                syncShuffleAndRepeatUI();
-
-                const savedMusicPlaylists = await MediaDB.getSetting("musicPlaylists", null);
-                if (Array.isArray(savedMusicPlaylists) && savedMusicPlaylists.length > 0) {
-                    musicPlaylists = savedMusicPlaylists;
-                }
-                const savedActiveMusicPl = await MediaDB.getSetting("activeMusicPlaylistId", musicPlaylists[0].id);
-                activeMusicPlaylistId = musicPlaylists.some((p) => p.id === savedActiveMusicPl)
-                    ? savedActiveMusicPl
-                    : musicPlaylists[0].id;
                 renderMusicPlaylistSelector();
 
-                const savedVideoPlaylists = await MediaDB.getSetting("videoPlaylists", null);
-                if (Array.isArray(savedVideoPlaylists) && savedVideoPlaylists.length > 0) {
-                    videoPlaylists = savedVideoPlaylists;
+                const savedVPlaylists = await MediaDB.getSetting("videoPlaylists", null);
+                if (Array.isArray(savedVPlaylists) && savedVPlaylists.length > 0) {
+                    videoPlaylists = savedVPlaylists;
                 }
-                const savedActiveVideoPl = await MediaDB.getSetting("activeVideoPlaylistId", videoPlaylists[0].id);
-                activeVideoPlaylistId = videoPlaylists.some((p) => p.id === savedActiveVideoPl)
-                    ? savedActiveVideoPl
-                    : videoPlaylists[0].id;
+                const savedActiveVPl = await MediaDB.getSetting("activeVideoPlaylistId", null);
+                if (savedActiveVPl && videoPlaylists.some((p) => p.id === savedActiveVPl)) {
+                    activeVideoPlaylistId = savedActiveVPl;
+                } else {
+                    activeVideoPlaylistId = videoPlaylists[0]?.id || "default-video";
+                }
                 renderVideoPlaylistSelector();
 
-                const savedOverlayPerm = await MediaDB.getSetting("overlayPermission", "prompt");
-                if (savedOverlayPerm === "granted" || savedOverlayPerm === "denied") {
-                    overlayPermission = savedOverlayPerm;
+                const savedVolPerm = await MediaDB.getSetting("highVolumeGranted", false);
+                highVolumeGranted = Boolean(savedVolPerm);
+
+                const savedVol = await MediaDB.getSetting("volumePct", 80);
+                applyVolumeGain(typeof savedVol === "number" ? savedVol : 80);
+
+                const savedEqPreset = await MediaDB.getSetting("eqPresetState", "flat");
+                const savedEqGains = await MediaDB.getSetting("eqGainsState", [0, 0, 0, 0, 0]);
+                eqPresetState = savedEqPreset || "flat";
+                if (Array.isArray(savedEqGains) && savedEqGains.length === 5) {
+                    eqGainsState = savedEqGains.map((n) => Number(n) || 0);
                 }
+                applyEQStateToUIAndFilters();
+
+                musicShuffle = Boolean(await MediaDB.getSetting("musicShuffle", false));
+                musicRepeatMode = Number(await MediaDB.getSetting("musicRepeatMode", 0)) || 0;
+                videoShuffle = Boolean(await MediaDB.getSetting("videoShuffle", false));
+                videoRepeatMode = Number(await MediaDB.getSetting("videoRepeatMode", 0)) || 0;
+                syncShuffleAndRepeatUI();
 
                 const savedAlarm = await MediaDB.getSetting("alarmConfig", null);
                 if (savedAlarm && typeof savedAlarm === "object") {
                     alarmConfig = { ...alarmConfig, ...savedAlarm };
                     if (alarmTimeInput) alarmTimeInput.value = alarmConfig.time || "07:00";
                     if (alarmRampInput) alarmRampInput.value = alarmConfig.rampSec || 30;
-                    if (alarmStatusLabel && alarmConfig.enabled) {
-                        alarmStatusLabel.textContent = `Armed for ${alarmConfig.time}`;
+                    if (alarmStatusLabel) {
+                        alarmStatusLabel.textContent = alarmConfig.enabled ? `Armed for ${alarmConfig.time}` : "Off";
                     }
                 }
 
-                surroundEnabled = Boolean(await MediaDB.getSetting("videoSurround", false));
+                const savedOverlayPerm = await MediaDB.getSetting("overlayPermission", "prompt");
+                overlayPermission = savedOverlayPerm || "prompt";
+
+                const savedSurround = await MediaDB.getSetting("videoSurround", false);
+                surroundEnabled = Boolean(savedSurround);
                 surroundToggleBtn?.classList.toggle("active", surroundEnabled);
 
-                musicSurroundEnabled = Boolean(await MediaDB.getSetting("musicSurroundEnabled", false));
-                syncMusicSurroundUI();
-
-                const savedNorm = await MediaDB.getSetting("videoNormalise", true);
-                normaliseEnabled = typeof savedNorm === "boolean" ? savedNorm : true;
+                const savedNormalise = await MediaDB.getSetting("videoNormalise", true);
+                normaliseEnabled = savedNormalise !== false;
                 normaliseToggleBtn?.classList.toggle("active", normaliseEnabled);
 
-                highVolumeGranted = Boolean(await MediaDB.getSetting("highVolumeGranted", false));
-                const savedVol = await MediaDB.getSetting("volumePct", 80);
-                applyVolumeGain(typeof savedVol === "number" ? savedVol : 80);
-
-                const savedPreset = await MediaDB.getSetting("eqPresetState", "flat");
-                const savedGains = await MediaDB.getSetting("eqGainsState", null);
-                if (typeof savedPreset === "string") eqPresetState = savedPreset;
-                if (Array.isArray(savedGains) && savedGains.length === 5) {
-                    eqGainsState = savedGains.map((v) => Number(v) || 0);
+                const songRecords = await MediaDB.getAll(MediaDB.STORES.SONGS);
+                if (songRecords.length > 0) {
+                    allMusicTracks = songRecords.map((rec) => {
+                        const hydrated = hydrateSongRecord(rec);
+                        if (!rec.playlistId && musicPlaylists.length > 0) {
+                            hydrated.playlistId = activeMusicPlaylistId;
+                        }
+                        return hydrated;
+                    });
+                } else {
+                    allMusicTracks = [];
                 }
-                applyEQStateToUIAndFilters();
-
-                const storedSongs = await MediaDB.getAll(MediaDB.STORES.SONGS);
-                allMusicTracks = storedSongs.map(hydrateSongRecord);
                 syncActiveMusicPlaylistView();
                 populateAlarmSongOptions();
+
                 if (musicPlaylist.length > 0) {
-                    loadMusicTrackById(musicPlaylist[0].id, null, false);
+                    currentTrackId = musicPlaylist[0].id;
+                    loadMusicTrackById(currentTrackId, null, false);
                 } else {
+                    currentTrackId = null;
                     loadEmptyMusicState();
                 }
 
-                const storedVideos = await MediaDB.getAll(MediaDB.STORES.VIDEOS);
-                allVideoTracks = storedVideos.map(hydrateVideoRecord).filter((v) => v.file);
+                const videoRecords = await MediaDB.getAll(MediaDB.STORES.VIDEOS);
+                if (videoRecords.length > 0) {
+                    allVideoTracks = videoRecords.map((rec) => {
+                        const hydrated = hydrateVideoRecord(rec);
+                        if (!rec.playlistId && videoPlaylists.length > 0) {
+                            hydrated.playlistId = activeVideoPlaylistId;
+                        }
+                        return hydrated;
+                    });
+                } else {
+                    allVideoTracks = [];
+                }
                 syncActiveVideoPlaylistView();
-                currentVideoIndex = 0;
-                loadVideoTrack(0, false);
+
+                if (videoPlaylist.length > 0) {
+                    currentVideoIndex = 0;
+                    loadVideoTrack(0, false);
+                } else {
+                    loadVideoTrack(0, false);
+                }
+
+                syncProfileUI();
+
+                // Show first-time setup only when no name is saved and setup hasn't been completed yet
+                const needsFirstTimeSetup = !localProfile.setupCompleted && !localProfile.name;
+                if (needsFirstTimeSetup) {
+                    showFirstTimeSetupScreen();
+                } else {
+                    if (welcomeScreenEl) welcomeScreenEl.hidden = true;
+                    runOpeningSplashIfEnabled();
+                }
+
+                const lastSeenVersion = await MediaDB.getSetting("lastSeenAppVersion", null);
+                if (!lastSeenVersion) {
+                    await MediaDB.setSetting("lastSeenAppVersion", CURRENT_APP_VERSION);
+                } else if (lastSeenVersion !== CURRENT_APP_VERSION) {
+                    openUpdateNotesModal(lastSeenVersion);
+                }
             })();
         });
     </script>
