@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>V-Player App v8.0</title>
+    <title>V-Player App v9.0</title>
 
     <!-- PWA & Mobile App Meta Tags -->
     <meta name="theme-color" content="#5b147a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="V-Player v8.0">
+    <meta name="apple-mobile-web-app-title" content="V-Player v9.0">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./icon-192.png">
 
@@ -64,6 +64,10 @@
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
+        }
+
+        @keyframes vplayerSpin {
+            to { transform: rotate(360deg); }
         }
 
         .app-shell {
@@ -121,9 +125,7 @@
             gap: 6px;
         }
 
-        .install-app-btn,
-        .force-update-btn,
-        .dark-mode-toggle-btn {
+        .install-app-btn {
             background: linear-gradient(135deg, #f5deb3, #ffd166);
             color: #2b1055;
             border: none;
@@ -136,20 +138,6 @@
             align-items: center;
             gap: 6px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-        }
-
-        .force-update-btn,
-        .dark-mode-toggle-btn {
-            background: rgba(255, 255, 255, 0.16);
-            color: var(--cream);
-            border: 1px solid var(--cream);
-        }
-
-        .force-update-btn:hover,
-        .dark-mode-toggle-btn:hover,
-        .dark-mode-toggle-btn.active {
-            background: var(--cream);
-            color: #2b1055;
         }
 
         .install-app-btn[hidden] {
@@ -312,6 +300,221 @@
             cursor: pointer;
         }
 
+        /* Settings View */
+        .settings-card {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 3px solid var(--cream);
+            border-radius: 1.75rem;
+            padding: 18px;
+            background: rgba(43, 16, 85, 0.88);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(245, 222, 179, 0.4);
+            padding-bottom: 10px;
+        }
+
+        .settings-header h2 {
+            color: var(--cream);
+            font-size: 1.15rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 1.15rem;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(245, 222, 179, 0.45);
+        }
+
+        .settings-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .settings-item-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--cream);
+        }
+
+        .settings-item-desc {
+            font-size: 0.82rem;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .settings-status-pill {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #fef08a;
+        }
+
+        .settings-action-btn {
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--cream);
+            border: 1px solid var(--cream);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .settings-action-btn:hover {
+            background: var(--cream);
+            color: #2b1055;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 56px;
+            height: 30px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.22);
+            border: 2px solid var(--cream);
+            border-radius: 999px;
+            transition: background-color 0.2s ease;
+        }
+
+        .toggle-slider::before {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: 3px;
+            top: 3px;
+            border-radius: 50%;
+            background: var(--cream);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--cream);
+        }
+
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(26px);
+            background: #2b1055;
+        }
+
+        /* Lockscreen Overlay */
+        .lockscreen-overlay {
+            position: fixed;
+            inset: 0;
+            background: #090314;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+        }
+
+        .lockscreen-overlay[hidden] {
+            display: none;
+        }
+
+        .lockscreen-cover {
+            width: 190px;
+            height: 190px;
+            border-radius: 1.5rem;
+            object-fit: cover;
+            border: 3px solid var(--cream);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        .lockscreen-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            max-width: 90%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .lockscreen-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .lockscreen-controls button {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            border-radius: 999px;
+            border: 2px solid var(--cream);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lockscreen-controls button.lockscreen-play-btn {
+            width: 64px;
+            height: 64px;
+            font-size: 1.4rem;
+            background: var(--cream);
+            color: #2b1055;
+        }
+
+        .lockscreen-controls button.active-toggle {
+            background: var(--cream);
+            color: #2b1055;
+        }
+
         .mini-video-box {
             position: fixed;
             bottom: calc(68px + env(safe-area-inset-bottom));
@@ -406,7 +609,7 @@
             animation: gradientFlow 8s ease infinite;
         }
 
-        /* Mobile Car Mode: Portrait Layout, Giant Buttons & Big Playlist Below Buttons */
+        /* Mobile Car Mode */
         body.car-mode-active .app-shell {
             max-width: 560px;
         }
@@ -426,7 +629,7 @@
             gap: 18px;
         }
 
-        body.car-mode-active #song-cover {
+        body.car-mode-active .cover-stage {
             width: 164px;
             height: 164px;
         }
@@ -440,7 +643,11 @@
             gap: 12px;
         }
 
-        body.car-mode-active .player-controls button {
+        body.car-mode-active .controls-row {
+            gap: 12px;
+        }
+
+        body.car-mode-active .controls-row button {
             width: 64px;
             height: 64px;
             font-size: 1.5rem;
@@ -560,13 +767,58 @@
             transition: none !important;
         }
 
-        #song-cover {
+        .cover-stage {
+            position: relative;
             width: 126px;
             height: 126px;
-            object-fit: cover;
             border-radius: 1rem;
+            overflow: hidden;
             border: 2px solid var(--cream);
             background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        #song-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .song-loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(16, 8, 47, 0.78);
+            backdrop-filter: blur(3px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--cream);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            z-index: 4;
+        }
+
+        .song-loading-overlay[hidden] {
+            display: none;
+        }
+
+        .loading-spinner {
+            width: 26px;
+            height: 26px;
+            border: 3px solid rgba(245, 222, 179, 0.28);
+            border-top-color: var(--cream);
+            border-radius: 50%;
+            animation: vplayerSpin 0.8s linear infinite;
+            flex-shrink: 0;
+        }
+
+        .loading-spinner.sm {
+            width: 15px;
+            height: 15px;
+            border-width: 2px;
         }
 
         #song-title {
@@ -640,31 +892,54 @@
         }
 
         .player-controls {
+            width: 100%;
             display: flex;
-            gap: 8px;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .player-controls button {
+        .controls-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .controls-row button {
+            position: relative;
             background: rgba(0, 0, 0, 0.22);
             border: 1px solid rgba(245, 222, 179, 0.45);
             border-radius: 999px;
             color: #fff;
-            width: 40px;
-            height: 40px;
-            font-size: 0.98rem;
+            width: 42px;
+            height: 42px;
+            font-size: 1rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
-        .player-controls button:hover,
-        .player-controls button.active-toggle {
+        .controls-row button:hover,
+        .controls-row button.active-toggle {
             background: var(--cream);
             color: #2b1055;
+        }
+
+        .repeat-one-dot {
+            position: absolute;
+            bottom: 3px;
+            right: 4px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            line-height: 1;
+            padding: 1px 3px;
+            border-radius: 999px;
+            background: #ff4d6d;
+            color: #fff;
         }
 
         .feature-strip {
@@ -814,6 +1089,27 @@
             padding-top: 10px;
         }
 
+        .playlist-manager-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .playlist-select {
+            flex: 1;
+            min-width: 130px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--cream);
+            background: rgba(0, 0, 0, 0.38);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            outline: none;
+        }
+
         .search-sort-row {
             display: flex;
             gap: 6px;
@@ -913,6 +1209,13 @@
             text-overflow: ellipsis;
         }
 
+        .track-loading-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--cream);
+            flex-shrink: 0;
+        }
+
         .fav-star-btn,
         .delete-item-btn {
             background: none;
@@ -938,7 +1241,8 @@
             font-weight: 700;
         }
 
-        .playlist-item.active .delete-item-btn {
+        .playlist-item.active .delete-item-btn,
+        .playlist-item.active .track-loading-tag {
             color: #5b147a;
         }
 
@@ -991,6 +1295,12 @@
             cursor: pointer;
         }
 
+        .lyrics-actions button:hover,
+        .lyrics-editor-actions button:hover {
+            background: var(--cream);
+            color: #2b1055;
+        }
+
         .lyrics-display {
             max-height: 220px;
             overflow-y: auto;
@@ -1002,7 +1312,7 @@
         .lyric-line {
             font-size: 0.9rem;
             line-height: 1.45;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.85);
         }
 
         .lyric-line.active {
@@ -1011,7 +1321,7 @@
         }
 
         .lyrics-empty {
-            color: rgba(255, 255, 255, 0.75);
+            color: rgba(255, 255, 255, 0.78);
             font-style: italic;
             font-size: 0.85rem;
         }
@@ -1036,6 +1346,7 @@
             display: flex;
             gap: 8px;
             margin-top: 8px;
+            flex-wrap: wrap;
         }
 
         /* Video Player Card */
@@ -1130,7 +1441,6 @@
             transition: none;
         }
 
-        /* Transparent Gesture Layer on top of Video without hiding it */
         .video-gesture-layer {
             position: absolute;
             inset: 0;
@@ -1142,7 +1452,6 @@
             -webkit-user-select: none;
         }
 
-        /* Big Center Gesture HUD Indicator (fades out after 1s) */
         .gesture-hud {
             position: absolute;
             top: 50%;
@@ -1332,6 +1641,33 @@
             font-variant-numeric: tabular-nums;
         }
 
+        .video-player-card .player-controls {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .video-player-card .player-controls button {
+            position: relative;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(245, 222, 179, 0.45);
+            border-radius: 999px;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            font-size: 0.98rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-player-card .player-controls button:hover,
+        .video-player-card .player-controls button.active-toggle {
+            background: var(--cream);
+            color: #2b1055;
+        }
+
         .back-to-top {
             position: fixed;
             bottom: calc(14px + env(safe-area-inset-bottom));
@@ -1369,6 +1705,8 @@
         body.dark-mode-active .video-player-card,
         body.dark-mode-active .video-player-card:fullscreen,
         body.dark-mode-active .video-player-card:-webkit-full-screen,
+        body.dark-mode-active .settings-card,
+        body.dark-mode-active .lockscreen-overlay,
         body.dark-mode-active .permission-card,
         body.dark-mode-active .feature-drawer,
         body.dark-mode-active .dsp-panel,
@@ -1380,6 +1718,7 @@
         body.dark-mode-active .thumb-preview-popover,
         body.dark-mode-active .fs-controls-overlay,
         body.dark-mode-active .gesture-hud,
+        body.dark-mode-active .song-loading-overlay,
         body.dark-mode-active .back-to-top {
             animation: none;
             background: #000000;
@@ -1391,10 +1730,12 @@
             background: rgba(0, 0, 0, 0.88);
         }
 
+        body.dark-mode-active .settings-item,
         body.dark-mode-active .changelog-entry,
         body.dark-mode-active .eq-band,
         body.dark-mode-active .volume-row,
         body.dark-mode-active .playlist-item,
+        body.dark-mode-active .playlist-select,
         body.dark-mode-active #web-url-input,
         body.dark-mode-active #playlist-search-input,
         body.dark-mode-active #lyrics-textarea,
@@ -1418,12 +1759,14 @@
         body.dark-mode-active .mode-tab:hover,
         body.dark-mode-active .drawer-btn.active,
         body.dark-mode-active .pill-btn.active,
-        body.dark-mode-active .player-controls button:hover,
-        body.dark-mode-active .player-controls button.active-toggle,
+        body.dark-mode-active .controls-row button:hover,
+        body.dark-mode-active .controls-row button.active-toggle,
+        body.dark-mode-active .video-player-card .player-controls button:hover,
+        body.dark-mode-active .video-player-card .player-controls button.active-toggle,
+        body.dark-mode-active .lockscreen-controls button.lockscreen-play-btn,
+        body.dark-mode-active .lockscreen-controls button.active-toggle,
         body.dark-mode-active .btn-allow,
-        body.dark-mode-active .force-update-btn:hover,
-        body.dark-mode-active .dark-mode-toggle-btn:hover,
-        body.dark-mode-active .dark-mode-toggle-btn.active {
+        body.dark-mode-active .settings-action-btn:hover {
             background: #8c8c8c;
             color: #000000;
             border-color: #8c8c8c;
@@ -1432,10 +1775,11 @@
         body.dark-mode-active .mode-tab,
         body.dark-mode-active .drawer-btn,
         body.dark-mode-active .pill-btn,
-        body.dark-mode-active .player-controls button,
+        body.dark-mode-active .controls-row button,
+        body.dark-mode-active .video-player-card .player-controls button,
+        body.dark-mode-active .lockscreen-controls button,
         body.dark-mode-active .btn-deny,
-        body.dark-mode-active .force-update-btn,
-        body.dark-mode-active .dark-mode-toggle-btn,
+        body.dark-mode-active .settings-action-btn,
         body.dark-mode-active .lyrics-actions button,
         body.dark-mode-active .lyrics-editor-actions button,
         body.dark-mode-active .fs-controls-overlay button {
@@ -1455,7 +1799,8 @@
         }
 
         body.dark-mode-active .playlist-item.active i,
-        body.dark-mode-active .playlist-item.active .delete-item-btn {
+        body.dark-mode-active .playlist-item.active .delete-item-btn,
+        body.dark-mode-active .playlist-item.active .track-loading-tag {
             color: #000000;
         }
 
@@ -1488,7 +1833,6 @@
         body.dark-mode-active #music-progress-bar,
         body.dark-mode-active #video-progress-bar,
         body.dark-mode-active #volume-slider,
-        body.dark-mode-active #crossfade-slider,
         body.dark-mode-active .eq-band input[type="range"] {
             accent-color: #9a9a9a;
         }
@@ -1576,20 +1920,10 @@
             <button type="button" class="brand-btn" data-view="music">
                 <i class="fa-solid fa-compact-disc"></i>
                 <span>V-PLAYER</span>
-                <span class="version-tag">v8.0</span>
+                <span class="version-tag">v9.0</span>
             </button>
 
             <div class="nav-right">
-                <button type="button" id="dark-mode-toggle-btn" class="dark-mode-toggle-btn" title="Toggle Dark Mode">
-                    <i class="fa-solid fa-moon"></i>
-                    <span>Dark Mode</span>
-                </button>
-
-                <button type="button" id="force-update-btn" class="force-update-btn" title="Force update app">
-                    <i class="fa-solid fa-rotate"></i>
-                    <span>Force Update</span>
-                </button>
-
                 <button type="button" id="install-app-btn" class="install-app-btn" hidden>
                     <i class="fa-solid fa-download"></i>
                     <span>Install</span>
@@ -1598,6 +1932,7 @@
                 <div class="mode-tabs">
                     <button type="button" class="mode-tab active" data-view="music">Music</button>
                     <button type="button" class="mode-tab" data-view="video">Video</button>
+                    <button type="button" class="mode-tab" data-view="settings">Settings</button>
                 </div>
 
                 <input type="checkbox" id="sidebar-active" aria-hidden="true">
@@ -1616,11 +1951,8 @@
                     <button type="button" class="drawer-btn" data-view="video">
                         <i class="fa-solid fa-film"></i> Video Player
                     </button>
-                    <button type="button" id="drawer-dark-mode-btn" class="drawer-btn">
-                        <i class="fa-solid fa-moon"></i> Dark Mode: Off
-                    </button>
-                    <button type="button" id="drawer-force-update" class="drawer-btn">
-                        <i class="fa-solid fa-rotate"></i> Force Update
+                    <button type="button" class="drawer-btn" data-view="settings">
+                        <i class="fa-solid fa-gear"></i> Settings
                     </button>
                 </div>
             </div>
@@ -1664,7 +1996,13 @@
                     </div>
 
                     <div class="track-info" id="track-info">
-                        <img id="song-cover" src="" alt="Album Cover">
+                        <div class="cover-stage">
+                            <img id="song-cover" src="" alt="Album Cover">
+                            <div id="song-loading-overlay" class="song-loading-overlay" aria-live="polite" hidden>
+                                <div class="loading-spinner"></div>
+                                <span>Loading</span>
+                            </div>
+                        </div>
                         <p id="song-title">No Song Selected</p>
                     </div>
 
@@ -1672,8 +2010,7 @@
                         <canvas id="audio-visualizer" width="400" height="54"></canvas>
                     </div>
 
-                    <audio id="audio-deck-a" crossorigin="anonymous" playsinline preload="metadata"></audio>
-                    <audio id="audio-deck-b" crossorigin="anonymous" playsinline preload="metadata"></audio>
+                    <audio id="audio-deck-a" crossorigin="anonymous" playsinline preload="auto"></audio>
 
                     <input type="range" id="music-progress-bar" value="0" min="0" max="100" step="0.1" aria-label="Music progress">
 
@@ -1684,26 +2021,50 @@
                     </div>
 
                     <div class="player-controls">
-                        <button type="button" id="music-prev-btn" class="fa-solid fa-backward" title="Previous"></button>
-                        <button type="button" id="music-play-btn" class="fa-solid fa-play" title="Play / Pause"></button>
-                        <button type="button" id="music-next-btn" class="fa-solid fa-forward" title="Next"></button>
-                        <button type="button" id="music-upload-btn" class="fa-solid fa-folder-open" title="Add songs to IndexedDB"></button>
-                        <button type="button" id="cover-upload-btn" class="fa-solid fa-image" title="Set cover image"></button>
-                        <button type="button" id="dsp-toggle-btn" class="fa-solid fa-sliders" title="Crossfade & Parametric EQ"></button>
-                        <button type="button" id="lyrics-toggle-btn" class="fa-solid fa-align-left" title="Toggle lyrics"></button>
+                        <div class="controls-row controls-row-main" aria-label="Main Playback Controls">
+                            <button type="button" id="music-shuffle-btn" class="fa-solid fa-shuffle" title="Shuffle"></button>
+                            <button type="button" id="music-prev-btn" class="fa-solid fa-backward" title="Previous"></button>
+                            <button type="button" id="music-play-btn" class="fa-solid fa-play" title="Play / Pause"></button>
+                            <button type="button" id="music-next-btn" class="fa-solid fa-forward" title="Next"></button>
+                            <button type="button" id="music-repeat-btn" class="fa-solid fa-repeat" title="Repeat: Off">
+                                <span id="music-repeat-badge" class="repeat-one-dot" hidden>1</span>
+                            </button>
+                        </div>
+
+                        <div class="controls-row controls-row-tools" aria-label="Secondary Tools">
+                            <button type="button" id="music-upload-btn" class="fa-solid fa-folder-open" title="Add Song"></button>
+                            <button type="button" id="cover-upload-btn" class="fa-solid fa-image" title="Set Cover Image"></button>
+                            <button type="button" id="music-surround-btn" class="fa-solid fa-headphones" title="Surround Sound: Off"></button>
+                            <button type="button" id="dsp-toggle-btn" class="fa-solid fa-sliders" title="Parametric EQ"></button>
+                        </div>
                     </div>
 
-                    <!-- Feature Pills: Alarm, Mobile Car Mode & Release Notes -->
+                    <!-- Feature Pills: Sleep Timer, Alarm & Mobile Car Mode -->
                     <div class="feature-strip">
+                        <button type="button" id="sleep-drawer-btn" class="pill-btn">
+                            <i class="fa-solid fa-bed"></i> <span id="sleep-pill-label">Sleep (3h)</span>
+                        </button>
                         <button type="button" id="alarm-drawer-btn" class="pill-btn">
                             <i class="fa-solid fa-bell"></i> Alarm
                         </button>
                         <button type="button" id="car-mode-btn" class="pill-btn" hidden>
                             <i class="fa-solid fa-car"></i> Car Mode
                         </button>
-                        <button type="button" id="whats-new-btn" class="pill-btn">
-                            <i class="fa-solid fa-bullhorn"></i> What's New
-                        </button>
+                    </div>
+
+                    <!-- 3-Hour Sleep Timer Drawer -->
+                    <div class="feature-drawer" id="sleep-drawer" hidden>
+                        <h4>
+                            <span><i class="fa-solid fa-bed"></i> Sleep Timer (Auto-Stop Music)</span>
+                            <span id="sleep-countdown-label" style="font-variant-numeric:tabular-nums; color:#fef08a;">Off</span>
+                        </h4>
+                        <div class="inline-inputs">
+                            <button type="button" id="sleep-start-3h-btn" class="pill-btn active">Start 3 Hours</button>
+                            <label for="sleep-custom-mins" style="color:var(--cream);">Mins:</label>
+                            <input type="number" id="sleep-custom-mins" min="1" max="720" step="1" value="180" style="width:76px;">
+                            <button type="button" id="sleep-set-custom-btn" class="pill-btn">Set</button>
+                            <button type="button" id="sleep-cancel-btn" class="pill-btn" hidden>Cancel</button>
+                        </div>
                     </div>
 
                     <!-- Gradual-Volume Alarm Drawer -->
@@ -1735,18 +2096,9 @@
                         </div>
                     </div>
 
+                    <!-- Parametric EQ Screen -->
                     <div class="dsp-panel" id="dsp-panel" hidden>
-                        <div class="dsp-row">
-                            <label for="crossfade-slider">Crossfade: <span id="crossfade-val">2.0s</span></label>
-                            <input type="range" id="crossfade-slider" min="0" max="8" step="0.5" value="2">
-                        </div>
-
-                        <div class="dsp-row">
-                            <label for="device-profile-select">Device Profile</label>
-                            <select id="device-profile-select" aria-label="Audio output device profile"></select>
-                        </div>
-
-                        <div class="dsp-row">
+                        <div class="dsp-row eq-section-row">
                             <label for="eq-preset-select">Parametric EQ</label>
                             <select id="eq-preset-select" aria-label="Parametric EQ preset">
                                 <option value="custom">Custom</option>
@@ -1758,7 +2110,7 @@
                             </select>
                         </div>
 
-                        <div class="eq-grid" id="eq-grid">
+                        <div class="eq-grid eq-section-row" id="eq-grid">
                             <div class="eq-band">
                                 <span>60Hz</span>
                                 <input type="range" data-band="0" min="-12" max="12" step="0.5" value="0">
@@ -1788,6 +2140,16 @@
                     </div>
 
                     <div class="playlist-tools">
+                        <div class="playlist-manager-row">
+                            <select id="music-playlist-select" class="playlist-select" aria-label="Select music playlist"></select>
+                            <button type="button" id="music-new-playlist-btn" class="pill-btn" title="Create new music playlist">
+                                <i class="fa-solid fa-plus"></i> New
+                            </button>
+                            <button type="button" id="music-rename-playlist-btn" class="pill-btn" title="Rename active music playlist">
+                                <i class="fa-solid fa-pen"></i> Rename
+                            </button>
+                        </div>
+
                         <div class="search-sort-row">
                             <input
                                 type="search"
@@ -1820,22 +2182,23 @@
                     <input type="file" id="cover-input" accept="image/*" hidden>
                 </div>
 
+                <!-- Permanent Per-Song Lyrics Panel (Paste, Save, Edit & Clear) -->
                 <aside class="lyrics-panel" id="lyrics-panel">
                     <div class="lyrics-header">
                         <h3>Lyrics</h3>
                         <div class="lyrics-actions">
-                            <button type="button" id="transcribe-btn" title="Auto-transcribe audio">Transcribe</button>
-                            <button type="button" id="edit-lyrics-btn" title="Edit lyrics">Edit</button>
+                            <button type="button" id="edit-lyrics-btn" title="Paste or edit lyrics">Edit</button>
+                            <button type="button" id="clear-lyrics-btn" title="Clear lyrics for this song">Clear</button>
                         </div>
                     </div>
 
                     <div class="lyrics-display" id="lyrics-display"></div>
 
-                    <div class="lyrics-editor" id="lyrics-editor" hidden>
-                        <p class="lyrics-hint">Use <code>[00:15] Line here</code> for timed lyrics or plain lines.</p>
-                        <textarea id="lyrics-textarea" rows="8" placeholder="Paste or type lyrics here..."></textarea>
+                    <div class="lyrics-editor" id="lyrics-editor">
+                        <p class="lyrics-hint">Paste lyrics below for this song (supports <code>[00:15] Line</code> or plain lines), then tap Save. Saved lyrics stay per song.</p>
+                        <textarea id="lyrics-textarea" rows="8" placeholder="Paste or type lyrics for this song..."></textarea>
                         <div class="lyrics-editor-actions">
-                            <button type="button" id="save-lyrics-btn">Save</button>
+                            <button type="button" id="save-lyrics-btn">Save Lyrics</button>
                             <button type="button" id="cancel-lyrics-btn">Cancel</button>
                         </div>
                     </div>
@@ -1867,10 +2230,8 @@
                         <span>No Video Loaded</span>
                     </div>
 
-                    <!-- Transparent Gesture Layer sitting on top of Video without hiding it -->
                     <div class="video-gesture-layer" id="video-gesture-layer" aria-label="Video gestures"></div>
 
-                    <!-- Big Center Gesture Indicator -->
                     <div class="gesture-hud" id="gesture-hud" aria-live="polite">
                         <i class="fa-solid fa-sun" id="gesture-hud-icon"></i>
                         <span class="gesture-hud-value" id="gesture-hud-value">100%</span>
@@ -1899,13 +2260,29 @@
                 </div>
 
                 <div class="player-controls">
+                    <button type="button" id="video-shuffle-btn" class="fa-solid fa-shuffle" title="Shuffle"></button>
                     <button type="button" id="video-prev-btn" class="fa-solid fa-backward" title="Previous"></button>
                     <button type="button" id="video-play-btn" class="fa-solid fa-play" title="Play / Pause"></button>
                     <button type="button" id="video-next-btn" class="fa-solid fa-forward" title="Next"></button>
+                    <button type="button" id="video-repeat-btn" class="fa-solid fa-repeat" title="Repeat: Off">
+                        <span id="video-repeat-badge" class="repeat-one-dot" hidden>1</span>
+                    </button>
                     <button type="button" id="overlay-pip-btn" class="fa-solid fa-up-right-from-square" title="Floating mini video box"></button>
                     <button type="button" id="mute-btn" class="fa-solid fa-volume-high" title="Mute / Unmute"></button>
                     <button type="button" id="fullscreen-btn" class="fa-solid fa-expand" title="Fullscreen"></button>
                     <button type="button" id="video-upload-btn" class="fa-solid fa-folder-open" title="Add videos (MP4, MKV, WebM, MOV, AVI...)"></button>
+                </div>
+
+                <div class="playlist-tools" style="border-top:none; padding-top:4px;">
+                    <div class="playlist-manager-row">
+                        <select id="video-playlist-select" class="playlist-select" aria-label="Select video playlist"></select>
+                        <button type="button" id="video-new-playlist-btn" class="pill-btn" title="Create new video playlist">
+                            <i class="fa-solid fa-plus"></i> New
+                        </button>
+                        <button type="button" id="video-rename-playlist-btn" class="pill-btn" title="Rename active video playlist">
+                            <i class="fa-solid fa-pen"></i> Rename
+                        </button>
+                    </div>
                 </div>
 
                 <div class="playlist-container">
@@ -1921,6 +2298,124 @@
                 >
             </div>
         </section>
+
+        <!-- SETTINGS SECTION -->
+        <section id="view-settings" class="view-panel">
+            <div class="settings-card">
+                <div class="settings-header">
+                    <h2><i class="fa-solid fa-gear"></i> Settings</h2>
+                </div>
+
+                <div class="settings-section" id="settings-general-section">
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <span class="settings-item-title">Dark Mode</span>
+                            <span class="settings-item-desc">
+                                Switch V-Player between vibrant theme colors and True Black (#000000) dark mode across all screens.
+                            </span>
+                            <span id="dark-mode-status" class="settings-status-pill">Status: OFF</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Dark Mode ON/OFF">
+                            <input type="checkbox" id="dark-mode-switch">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <span class="settings-item-title">Lockscreen Overlay</span>
+                            <span class="settings-item-desc">
+                                Show V-Player's lockscreen overlay when you leave the app or lock your phone so you can control playback without unlocking. Off by default.
+                            </span>
+                            <span id="lockscreen-permission-status" class="settings-status-pill">Status: OFF (System lockscreen controls active)</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Lockscreen Overlay ON/OFF">
+                            <input type="checkbox" id="lockscreen-overlay-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <span class="settings-item-title">Force Update</span>
+                            <span class="settings-item-desc">
+                                Check for a new version by clearing cached app files and reloading V-Player immediately.
+                            </span>
+                        </div>
+                        <button type="button" id="force-update-btn" class="settings-action-btn" title="Force update app">
+                            <i class="fa-solid fa-rotate"></i>
+                            <span>Force Update</span>
+                        </button>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <span class="settings-item-title">What's New</span>
+                            <span class="settings-item-desc">
+                                View release notes, recent updates, and changelog details for V-Player.
+                            </span>
+                        </div>
+                        <button type="button" id="settings-whats-new-btn" class="settings-action-btn" title="View What's New and changelog">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <span>What's New</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lockscreen Overlay Permission Prompt -->
+    <div id="lockscreen-permission-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="lockscreen-perm-title" hidden>
+        <div class="permission-card">
+            <h3 id="lockscreen-perm-title">
+                <i class="fa-solid fa-lock"></i>
+                <span>Allow Lockscreen Overlay Permission?</span>
+            </h3>
+            <p>
+                <strong>Why this permission is needed:</strong> Lockscreen Overlay needs permission to display V-Player's playback controls above your lockscreen/background session so you can play, pause, skip tracks, toggle Shuffle/Repeat, and see track updates without unlocking your phone.
+            </p>
+            <div class="permission-actions">
+                <button type="button" id="deny-lockscreen-perm" class="btn-deny">Keep OFF</button>
+                <button type="button" id="grant-lockscreen-perm" class="btn-allow">Allow &amp; Turn ON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal Lockscreen Overlay -->
+    <div id="lockscreen-overlay" class="lockscreen-overlay" role="dialog" aria-modal="true" aria-label="V-Player Lockscreen Controls" hidden>
+        <img id="lockscreen-cover" class="lockscreen-cover" src="" alt="Album Cover">
+        <p id="lockscreen-title" class="lockscreen-title">No Song Selected</p>
+        <div class="lockscreen-controls">
+            <button type="button" id="lockscreen-shuffle-btn" class="fa-solid fa-shuffle" title="Shuffle"></button>
+            <button type="button" id="lockscreen-prev-btn" class="fa-solid fa-backward" title="Previous"></button>
+            <button type="button" id="lockscreen-play-btn" class="lockscreen-play-btn fa-solid fa-play" title="Play / Pause"></button>
+            <button type="button" id="lockscreen-next-btn" class="fa-solid fa-forward" title="Next"></button>
+            <button type="button" id="lockscreen-repeat-btn" class="fa-solid fa-repeat" title="Repeat: Off">
+                <span id="lockscreen-repeat-badge" class="repeat-one-dot" hidden>1</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Playlist Create / Rename Prompt Modal -->
+    <div id="playlist-name-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="playlist-name-title" hidden>
+        <div class="permission-card">
+            <h3 id="playlist-name-title">
+                <i class="fa-solid fa-list-ul"></i>
+                <span id="playlist-name-heading">New Playlist</span>
+            </h3>
+            <p id="playlist-name-desc">Enter a name for your playlist:</p>
+            <input
+                type="text"
+                id="playlist-name-input"
+                placeholder="Playlist name..."
+                style="width:100%; padding:9px 12px; border-radius:999px; border:1px solid var(--cream); background:rgba(0,0,0,0.4); color:#fff; font-size:0.9rem; outline:none;"
+            >
+            <div class="permission-actions">
+                <button type="button" id="cancel-playlist-name-btn" class="btn-deny">Cancel</button>
+                <button type="button" id="confirm-playlist-name-btn" class="btn-allow">Save</button>
+            </div>
+        </div>
     </div>
 
     <!-- App Update & Bug Fixes Modal -->
@@ -1928,7 +2423,7 @@
         <div class="permission-card">
             <h3 id="update-notes-title">
                 <i class="fa-solid fa-sparkles"></i>
-                <span id="update-notes-heading">V-Player Updated to v8.0</span>
+                <span id="update-notes-heading">V-Player Updated to v9.0</span>
             </h3>
             <p>Here are the latest updates and bug fixes in V-Player:</p>
             <div id="update-notes-body" class="changelog-scroll"></div>
@@ -2000,31 +2495,23 @@
     </a>
 
     <script>
-        const CURRENT_APP_VERSION = "8.0";
+        const CURRENT_APP_VERSION = "9.0";
         const VERSION_CHANGELOG = [
             {
-                version: "8.0",
-                title: "v8.0 — Dark Mode & Guaranteed Update Popup",
+                version: "9.0.7",
+                title: "v9.0.7 — What's New Moved to Settings",
                 items: [
-                    "Added a Dark Mode toggle on the main screen that persists across sessions and turns dark surfaces true black (#000000) with grey highlights and text across all screens.",
-                    "Ensured the update and bug fix modal always pops up when opening a new app version."
+                    "Moved What's New into Settings alongside Dark Mode, Lockscreen Overlay, and Force Update.",
+                    "Removed What's New from the Music Player screen to keep playback controls focused."
                 ]
             },
             {
-                version: "7.0.2",
-                title: "v7.0.2 — Update & Bug Fix Popup",
+                version: "9.0.6",
+                title: "v9.0.6 — Permanent Lyrics, Surround Sound & Clean EQ",
                 items: [
-                    "Added an automatic update popup on app launch showing previous updates and bug fixes.",
-                    "Added a What's New button in the Music drawer so you can reopen release notes anytime."
-                ]
-            },
-            {
-                version: "7.0.1",
-                title: "v7.0.1 — Gesture Video Fix & Playlist Removal",
-                items: [
-                    "Fixed black video screen bug so video frames stay visible above the transparent gesture layer.",
-                    "Added a delete/trash button on playlist items with a confirmation prompt that removes items from the playlist only without deleting device files.",
-                    "Removed Listen Together code, buttons, and screens from the music player."
+                    "Saved lyrics permanently per song in dedicated storage so they stay intact across track changes, restarts, and updates.",
+                    "Removed Crossfade from the entire app.",
+                    "Added Surround Sound to the Music Player controls while keeping full compatibility with EQ and Bass."
                 ]
             }
         ];
@@ -2049,9 +2536,7 @@
 
         (function initPWA() {
             const forceBtn = document.getElementById("force-update-btn");
-            const drawerForceBtn = document.getElementById("drawer-force-update");
             if (forceBtn) forceBtn.addEventListener("click", forceAppUpdate);
-            if (drawerForceBtn) drawerForceBtn.addEventListener("click", forceAppUpdate);
 
             if ("serviceWorker" in navigator) {
                 window.addEventListener("load", () => {
@@ -2101,14 +2586,15 @@
             }
         })();
 
-        // --- 2. Primary IndexedDB Database (Songs, Videos & Settings) ---
+        // --- 2. Primary IndexedDB Database (Songs, Videos, Permanent Lyrics & Settings) ---
         const MediaDB = (() => {
             const DB_NAME = "VPlayerMediaDB";
-            const DB_VERSION = 2;
+            const DB_VERSION = 4;
             const STORES = {
                 SONGS: "songs",
                 VIDEOS: "videos",
-                SETTINGS: "settings"
+                SETTINGS: "settings",
+                LYRICS: "lyricsStore"
             };
 
             let dbPromise = null;
@@ -2127,6 +2613,9 @@
                         }
                         if (!db.objectStoreNames.contains(STORES.SETTINGS)) {
                             db.createObjectStore(STORES.SETTINGS);
+                        }
+                        if (!db.objectStoreNames.contains(STORES.LYRICS)) {
+                            db.createObjectStore(STORES.LYRICS, { keyPath: "lyricsKey" });
                         }
                     };
                     req.onsuccess = () => resolve(req.result);
@@ -2157,6 +2646,16 @@
                 });
             }
 
+            async function putLyricEntry(entry) {
+                const db = await open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(STORES.LYRICS, "readwrite");
+                    tx.objectStore(STORES.LYRICS).put(entry);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => reject(tx.error);
+                });
+            }
+
             async function getSetting(key, fallback = null) {
                 const db = await open();
                 return new Promise((resolve) => {
@@ -2177,7 +2676,122 @@
                 });
             }
 
-            return { STORES, getAll, replaceAll, getSetting, setSetting };
+            return { STORES, getAll, replaceAll, putLyricEntry, getSetting, setSetting };
+        })();
+
+        // --- Permanent Per-Song Lyrics Vault (IndexedDB + localStorage Fallback) ---
+        const LyricsVault = (() => {
+            const LS_PREFIX = "vplayer_permanent_lyrics_v1:";
+            const cacheByKey = new Map();
+
+            function normalizeTitle(title = "") {
+                return String(title).trim().toLowerCase().replace(/\s+/g, " ");
+            }
+
+            function buildSongLyricsKey(track) {
+                if (!track) return "";
+                if (track.lyricsKey) return String(track.lyricsKey);
+                const normTitle = normalizeTitle(track.title || "");
+                if (track.embedUrl) return `web:${encodeURIComponent(track.embedUrl)}::${normTitle}`;
+                if (track.audioUrl) return `url:${encodeURIComponent(track.audioUrl)}::${normTitle}`;
+                if (track.fileBlob instanceof Blob) {
+                    return `blob:${track.fileBlob.size}:${track.fileBlob.type || "audio"}::${normTitle}`;
+                }
+                if (track.id) return `id:${track.id}::${normTitle}`;
+                return `title:${normTitle}`;
+            }
+
+            function readLocalBackup(lyricsKey) {
+                try {
+                    const raw = localStorage.getItem(LS_PREFIX + lyricsKey);
+                    if (!raw) return null;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed.text === "string") return parsed;
+                } catch {}
+                return null;
+            }
+
+            function writeLocalBackup(lyricsKey, text, title = "") {
+                try {
+                    if (!text || !text.trim()) {
+                        localStorage.removeItem(LS_PREFIX + lyricsKey);
+                        return;
+                    }
+                    localStorage.setItem(
+                        LS_PREFIX + lyricsKey,
+                        JSON.stringify({ lyricsKey, text, title, updatedAt: Date.now() })
+                    );
+                } catch {}
+            }
+
+            async function loadAllIntoMemory() {
+                cacheByKey.clear();
+                try {
+                    const rows = await MediaDB.getAll(MediaDB.STORES.LYRICS);
+                    rows.forEach((row) => {
+                        if (row && row.lyricsKey && typeof row.text === "string") {
+                            cacheByKey.set(row.lyricsKey, row.text);
+                        }
+                    });
+                } catch {}
+
+                try {
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        if (k && k.startsWith(LS_PREFIX)) {
+                            const lyricsKey = k.slice(LS_PREFIX.length);
+                            const backup = readLocalBackup(lyricsKey);
+                            if (backup && !cacheByKey.has(lyricsKey)) {
+                                cacheByKey.set(lyricsKey, backup.text);
+                            }
+                        }
+                    }
+                } catch {}
+            }
+
+            function getLyricsForTrack(track) {
+                if (!track) return "";
+                const key = buildSongLyricsKey(track);
+                if (key && cacheByKey.has(key)) {
+                    return cacheByKey.get(key) || "";
+                }
+                if (key) {
+                    const backup = readLocalBackup(key);
+                    if (backup) {
+                        cacheByKey.set(key, backup.text);
+                        return backup.text;
+                    }
+                }
+                return typeof track.lyrics === "string" ? track.lyrics : "";
+            }
+
+            async function saveLyricsForTrack(track, text) {
+                if (!track) return "";
+                const key = buildSongLyricsKey(track);
+                track.lyricsKey = key;
+                const cleanText = typeof text === "string" ? text : "";
+                track.lyrics = cleanText;
+
+                if (cleanText.trim()) {
+                    cacheByKey.set(key, cleanText);
+                } else {
+                    cacheByKey.delete(key);
+                }
+
+                writeLocalBackup(key, cleanText, track.title || "");
+                try {
+                    await MediaDB.putLyricEntry({
+                        lyricsKey: key,
+                        trackId: track.id || "",
+                        title: track.title || "",
+                        text: cleanText,
+                        updatedAt: Date.now()
+                    });
+                } catch {}
+                return cleanText;
+            }
+
+            return { buildSongLyricsKey, loadAllIntoMemory, getLyricsForTrack, saveLyricsForTrack };
         })();
 
         function isMobileDevice() {
@@ -2194,45 +2808,33 @@
                 carModeBtn.hidden = !mobileOnly;
             }
 
-            const darkModeBtn = document.getElementById("dark-mode-toggle-btn");
-            const drawerDarkModeBtn = document.getElementById("drawer-dark-mode-btn");
+            const darkModeSwitch = document.getElementById("dark-mode-switch");
+            const darkModeStatus = document.getElementById("dark-mode-status");
             let darkModeEnabled = false;
 
             function applyDarkMode(enabled, persist = true) {
                 darkModeEnabled = Boolean(enabled);
                 document.body.classList.toggle("dark-mode-active", darkModeEnabled);
-                if (darkModeBtn) {
-                    darkModeBtn.classList.toggle("active", darkModeEnabled);
-                    const icon = darkModeBtn.querySelector("i");
-                    if (icon) {
-                        icon.className = darkModeEnabled ? "fa-solid fa-sun" : "fa-solid fa-moon";
-                    }
-                    const label = darkModeBtn.querySelector("span");
-                    if (label) {
-                        label.textContent = darkModeEnabled ? "Dark: ON" : "Dark Mode";
-                    }
+                if (darkModeSwitch) {
+                    darkModeSwitch.checked = darkModeEnabled;
                 }
-                if (drawerDarkModeBtn) {
-                    drawerDarkModeBtn.classList.toggle("active", darkModeEnabled);
-                    drawerDarkModeBtn.innerHTML = `<i class="fa-solid ${darkModeEnabled ? "fa-sun" : "fa-moon"}"></i> Dark Mode: ${darkModeEnabled ? "On" : "Off"}`;
+                if (darkModeStatus) {
+                    darkModeStatus.textContent = darkModeEnabled ? "Status: ON (True Black active)" : "Status: OFF";
                 }
                 if (persist) {
                     MediaDB.setSetting("darkModeEnabled", darkModeEnabled).catch(() => {});
                 }
             }
 
-            function toggleDarkMode() {
-                applyDarkMode(!darkModeEnabled, true);
-            }
-
-            darkModeBtn?.addEventListener("click", toggleDarkMode);
-            drawerDarkModeBtn?.addEventListener("click", toggleDarkMode);
+            darkModeSwitch?.addEventListener("change", () => {
+                applyDarkMode(Boolean(darkModeSwitch.checked), true);
+            });
 
             const updateNotesModal = document.getElementById("update-notes-modal");
             const updateNotesHeading = document.getElementById("update-notes-heading");
             const updateNotesBody = document.getElementById("update-notes-body");
             const dismissUpdateNotesBtn = document.getElementById("dismiss-update-notes-btn");
-            const whatsNewBtn = document.getElementById("whats-new-btn");
+            const settingsWhatsNewBtn = document.getElementById("settings-whats-new-btn");
 
             function renderUpdateNotes(previousVersion = null) {
                 if (!updateNotesBody) return;
@@ -2274,15 +2876,59 @@
                 await MediaDB.setSetting("lastSeenAppVersion", CURRENT_APP_VERSION);
             });
 
-            whatsNewBtn?.addEventListener("click", () => {
+            settingsWhatsNewBtn?.addEventListener("click", () => {
                 openUpdateNotesModal(null);
+            });
+
+            // --- Playlist Create / Rename Modal ---
+            const playlistNameModal = document.getElementById("playlist-name-modal");
+            const playlistNameHeading = document.getElementById("playlist-name-heading");
+            const playlistNameDesc = document.getElementById("playlist-name-desc");
+            const playlistNameInput = document.getElementById("playlist-name-input");
+            const cancelPlaylistNameBtn = document.getElementById("cancel-playlist-name-btn");
+            const confirmPlaylistNameBtn = document.getElementById("confirm-playlist-name-btn");
+            let pendingPlaylistNameSave = null;
+
+            function openPlaylistNameModal({ title, description, initialValue = "", onSave }) {
+                pendingPlaylistNameSave = onSave;
+                if (playlistNameHeading) playlistNameHeading.textContent = title;
+                if (playlistNameDesc) playlistNameDesc.textContent = description;
+                if (playlistNameInput) playlistNameInput.value = initialValue;
+                if (playlistNameModal) {
+                    playlistNameModal.hidden = false;
+                    setTimeout(() => playlistNameInput?.focus(), 20);
+                }
+            }
+
+            function closePlaylistNameModal() {
+                pendingPlaylistNameSave = null;
+                if (playlistNameModal) playlistNameModal.hidden = true;
+            }
+
+            cancelPlaylistNameBtn?.addEventListener("click", closePlaylistNameModal);
+            confirmPlaylistNameBtn?.addEventListener("click", async () => {
+                const rawName = (playlistNameInput?.value || "").trim();
+                const saveFn = pendingPlaylistNameSave;
+                closePlaylistNameModal();
+                if (rawName && typeof saveFn === "function") {
+                    await saveFn(rawName);
+                }
+            });
+            playlistNameInput?.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    confirmPlaylistNameBtn?.click();
+                } else if (e.key === "Escape") {
+                    closePlaylistNameModal();
+                }
             });
 
             const sidebarCheckbox = document.getElementById("sidebar-active");
             const viewButtons = document.querySelectorAll("[data-view]");
             const panels = {
                 music: document.getElementById("view-music"),
-                video: document.getElementById("view-video")
+                video: document.getElementById("view-video"),
+                settings: document.getElementById("view-settings")
             };
 
             const videoEl = document.getElementById("video-player");
@@ -2373,6 +3019,80 @@
                 miniVideoBox.hidden = true;
             });
 
+            // --- Settings & Lockscreen Overlay State (OFF by default) ---
+            let lockscreenOverlayEnabled = false;
+            let lockscreenPermissionGranted = false;
+
+            const lockscreenToggleInput = document.getElementById("lockscreen-overlay-toggle");
+            const lockscreenStatusLabel = document.getElementById("lockscreen-permission-status");
+            const lockscreenPermModal = document.getElementById("lockscreen-permission-modal");
+            const grantLockscreenPermBtn = document.getElementById("grant-lockscreen-perm");
+            const denyLockscreenPermBtn = document.getElementById("deny-lockscreen-perm");
+
+            const lockscreenOverlayEl = document.getElementById("lockscreen-overlay");
+            const lockscreenCoverEl = document.getElementById("lockscreen-cover");
+            const lockscreenTitleEl = document.getElementById("lockscreen-title");
+            const lockscreenPlayBtn = document.getElementById("lockscreen-play-btn");
+            const lockscreenPrevBtn = document.getElementById("lockscreen-prev-btn");
+            const lockscreenNextBtn = document.getElementById("lockscreen-next-btn");
+            const lockscreenShuffleBtn = document.getElementById("lockscreen-shuffle-btn");
+            const lockscreenRepeatBtn = document.getElementById("lockscreen-repeat-btn");
+            const lockscreenRepeatBadge = document.getElementById("lockscreen-repeat-badge");
+
+            function syncLockscreenSettingsUI() {
+                if (lockscreenToggleInput) {
+                    lockscreenToggleInput.checked = Boolean(lockscreenOverlayEnabled);
+                }
+                if (lockscreenStatusLabel) {
+                    if (!lockscreenOverlayEnabled) {
+                        lockscreenStatusLabel.textContent = "Status: OFF (System lockscreen controls active)";
+                    } else if (!lockscreenPermissionGranted) {
+                        lockscreenStatusLabel.textContent = "Status: ON (Awaiting lockscreen permission)";
+                    } else {
+                        lockscreenStatusLabel.textContent = "Status: ON (Lockscreen overlay active when locked/background)";
+                    }
+                }
+                if (!lockscreenOverlayEnabled && lockscreenOverlayEl) {
+                    lockscreenOverlayEl.hidden = true;
+                }
+            }
+
+            async function setLockscreenOverlayEnabled(enabled, persist = true) {
+                lockscreenOverlayEnabled = Boolean(enabled);
+                syncLockscreenSettingsUI();
+                if (persist) {
+                    await MediaDB.setSetting("lockscreenOverlayEnabled", lockscreenOverlayEnabled).catch(() => {});
+                }
+                updateLockscreenOverlayVisibilityAndContent();
+            }
+
+            lockscreenToggleInput?.addEventListener("change", async () => {
+                const wantsOn = Boolean(lockscreenToggleInput.checked);
+                if (!wantsOn) {
+                    await setLockscreenOverlayEnabled(false, true);
+                    return;
+                }
+                if (lockscreenPermissionGranted) {
+                    await setLockscreenOverlayEnabled(true, true);
+                } else {
+                    lockscreenToggleInput.checked = false;
+                    if (lockscreenPermModal) lockscreenPermModal.hidden = false;
+                }
+            });
+
+            grantLockscreenPermBtn?.addEventListener("click", async () => {
+                lockscreenPermissionGranted = true;
+                await MediaDB.setSetting("lockscreenPermissionGranted", true).catch(() => {});
+                if (lockscreenPermModal) lockscreenPermModal.hidden = true;
+                await setLockscreenOverlayEnabled(true, true);
+            });
+
+            denyLockscreenPermBtn?.addEventListener("click", async () => {
+                lockscreenPermissionGranted = false;
+                if (lockscreenPermModal) lockscreenPermModal.hidden = true;
+                await setLockscreenOverlayEnabled(false, true);
+            });
+
             function switchView(viewName) {
                 const previousView = document.querySelector(".view-panel.active")?.id;
                 const target = panels[viewName] ? viewName : "music";
@@ -2402,27 +3122,17 @@
                 btn.addEventListener("click", () => switchView(btn.dataset.view));
             });
 
-            document.addEventListener("visibilitychange", () => {
-                if (
-                    document.visibilityState === "hidden" &&
-                    videoEl &&
-                    videoEl.src &&
-                    !videoEl.paused &&
-                    overlayPermission === "granted"
-                ) {
-                    triggerFloatingVideoBox();
-                }
-            });
-
-            // --- Web Audio DSP Engine: Crossfade + 5-Band EQ + 80% Limiter ---
-            const deckA = document.getElementById("audio-deck-a");
-            const deckB = document.getElementById("audio-deck-b");
-            let activeDeck = deckA;
-            let standbyDeck = deckB;
+            // --- Web Audio DSP Engine: Surround Sound + 5-Band EQ + 80% Limiter ---
+            const audioDeck = document.getElementById("audio-deck-a");
 
             let audioCtx = null;
-            let deckAGain = null;
-            let deckBGain = null;
+            let deckGain = null;
+            let surroundDryGain = null;
+            let surroundWetGain = null;
+            let surroundDelayL = null;
+            let surroundDelayR = null;
+            let surroundFeedbackL = null;
+            let surroundFeedbackR = null;
             let eqFilters = [];
             let limiterNode = null;
             let masterGainNode = null;
@@ -2437,9 +3147,7 @@
                 club: [5.5, 2.5, -1.5, 2.5, 4.5]
             };
 
-            let crossfadeSeconds = 2.0;
-            let isCrossfading = false;
-            let crossfadeRaf = null;
+            let musicSurroundEnabled = false;
             let isAdvancingTrack = false;
 
             let currentVolumePct = 80;
@@ -2451,36 +3159,92 @@
             const volumeModal = document.getElementById("volume-permission-modal");
             const grantVolBtn = document.getElementById("grant-vol-perm");
             const denyVolBtn = document.getElementById("deny-vol-perm");
+            const musicSurroundBtn = document.getElementById("music-surround-btn");
 
-            let currentDeviceId = "default-speaker";
-            let deviceProfiles = {
-                "default-speaker": { name: "Built-in Speaker", preset: "flat", gains: [0, 0, 0, 0, 0] },
-                "headphones": { name: "Headphones / Earbuds", preset: "bass", gains: [6.5, 4, 0, -1, 1] },
-                "bluetooth": { name: "Bluetooth / Car Audio", preset: "club", gains: [5.5, 2.5, -1.5, 2.5, 4.5] }
-            };
+            let eqPresetState = "flat";
+            let eqGainsState = [0, 0, 0, 0, 0];
+
+            function applyMusicSurroundToAudioGraph() {
+                if (!audioCtx || !surroundDryGain || !surroundWetGain) return;
+                const now = audioCtx.currentTime;
+                if (musicSurroundEnabled) {
+                    surroundDryGain.gain.setTargetAtTime(0.82, now, 0.03);
+                    surroundWetGain.gain.setTargetAtTime(0.45, now, 0.03);
+                } else {
+                    surroundDryGain.gain.setTargetAtTime(1.0, now, 0.03);
+                    surroundWetGain.gain.setTargetAtTime(0.0, now, 0.03);
+                }
+            }
+
+            function syncMusicSurroundUI() {
+                if (musicSurroundBtn) {
+                    musicSurroundBtn.classList.toggle("active-toggle", musicSurroundEnabled);
+                    musicSurroundBtn.title = musicSurroundEnabled ? "Surround Sound: On" : "Surround Sound: Off";
+                }
+                applyMusicSurroundToAudioGraph();
+            }
+
+            musicSurroundBtn?.addEventListener("click", async () => {
+                ensureAudioEngine();
+                musicSurroundEnabled = !musicSurroundEnabled;
+                syncMusicSurroundUI();
+                await MediaDB.setSetting("musicSurroundEnabled", musicSurroundEnabled);
+            });
 
             function ensureAudioEngine() {
                 if (audioCtx) {
-                    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+                    if (audioCtx.state === "suspended") {
+                        audioCtx.resume().catch(() => {});
+                    }
                     return;
                 }
                 const Ctx = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new Ctx();
 
-                const srcA = audioCtx.createMediaElementSource(deckA);
-                const srcB = audioCtx.createMediaElementSource(deckB);
+                const srcDeck = audioCtx.createMediaElementSource(audioDeck);
+                deckGain = audioCtx.createGain();
+                deckGain.gain.value = 1;
 
-                deckAGain = audioCtx.createGain();
-                deckBGain = audioCtx.createGain();
-                deckAGain.gain.value = 1;
-                deckBGain.gain.value = 0;
+                const splitter = audioCtx.createChannelSplitter(2);
+                const merger = audioCtx.createChannelMerger(2);
+
+                surroundDryGain = audioCtx.createGain();
+                surroundWetGain = audioCtx.createGain();
+
+                surroundDelayL = audioCtx.createDelay(0.1);
+                surroundDelayR = audioCtx.createDelay(0.1);
+                surroundDelayL.delayTime.value = 0.014;
+                surroundDelayR.delayTime.value = 0.021;
+
+                surroundFeedbackL = audioCtx.createGain();
+                surroundFeedbackR = audioCtx.createGain();
+                surroundFeedbackL.gain.value = 0.18;
+                surroundFeedbackR.gain.value = 0.18;
+
+                splitter.connect(surroundDryGain, 0);
+                surroundDryGain.connect(merger, 0, 0);
+                splitter.connect(surroundDryGain, 1);
+                surroundDryGain.connect(merger, 0, 1);
+
+                splitter.connect(surroundDelayL, 0);
+                splitter.connect(surroundDelayR, 1);
+
+                surroundDelayL.connect(surroundFeedbackL);
+                surroundFeedbackL.connect(surroundDelayL);
+                surroundDelayR.connect(surroundFeedbackR);
+                surroundFeedbackR.connect(surroundDelayR);
+
+                surroundDelayL.connect(surroundWetGain);
+                surroundDelayR.connect(surroundWetGain);
+                surroundWetGain.connect(merger, 0, 0);
+                surroundWetGain.connect(merger, 0, 1);
 
                 eqFilters = EQ_FREQS.map((freq, i) => {
                     const filter = audioCtx.createBiquadFilter();
                     filter.type = i === 0 ? "lowshelf" : i === EQ_FREQS.length - 1 ? "highshelf" : "peaking";
                     filter.frequency.value = freq;
                     filter.Q.value = 1.2;
-                    filter.gain.value = 0;
+                    filter.gain.value = eqGainsState[i] || 0;
                     return filter;
                 });
 
@@ -2496,10 +3260,9 @@
                 analyserNode.fftSize = 128;
                 analyserNode.smoothingTimeConstant = 0.82;
 
-                srcA.connect(deckAGain);
-                srcB.connect(deckBGain);
-                deckAGain.connect(eqFilters[0]);
-                deckBGain.connect(eqFilters[0]);
+                srcDeck.connect(deckGain);
+                deckGain.connect(splitter);
+                merger.connect(eqFilters[0]);
 
                 for (let i = 0; i < eqFilters.length - 1; i++) {
                     eqFilters[i].connect(eqFilters[i + 1]);
@@ -2510,8 +3273,9 @@
                 masterGainNode.connect(analyserNode);
                 analyserNode.connect(audioCtx.destination);
 
+                applyMusicSurroundToAudioGraph();
                 applyVolumeGain(currentVolumePct);
-                applyProfileToEQ(currentDeviceId);
+                applyEQStateToUIAndFilters();
             }
 
             function applyVolumeGain(pct) {
@@ -2527,8 +3291,7 @@
                 if (limiterNode && audioCtx) {
                     limiterNode.threshold.setTargetAtTime(effectivePct > 80 ? -1.0 : -5.0, audioCtx.currentTime, 0.02);
                 }
-                deckA.volume = 1;
-                deckB.volume = 1;
+                audioDeck.volume = 1;
             }
 
             volumeSlider.addEventListener("input", () => {
@@ -2565,6 +3328,7 @@
 
             function drawVisualizer() {
                 requestAnimationFrame(drawVisualizer);
+                if (document.visibilityState !== "visible") return;
                 const w = visualizerCanvas.width;
                 const h = visualizerCanvas.height;
                 visCtx.clearRect(0, 0, w, h);
@@ -2573,7 +3337,7 @@
                 const gap = 3;
                 const barWidth = (w - gap * (barCount - 1)) / barCount;
 
-                if (analyserNode && !activeDeck.paused) {
+                if (analyserNode && !audioDeck.paused) {
                     const data = new Uint8Array(analyserNode.frequencyBinCount);
                     analyserNode.getByteFrequencyData(data);
                     for (let i = 0; i < barCount; i++) {
@@ -2610,38 +3374,19 @@
 
             const dspToggleBtn = document.getElementById("dsp-toggle-btn");
             const dspPanel = document.getElementById("dsp-panel");
-            const crossfadeSlider = document.getElementById("crossfade-slider");
-            const crossfadeVal = document.getElementById("crossfade-val");
-            const deviceProfileSelect = document.getElementById("device-profile-select");
             const eqPresetSelect = document.getElementById("eq-preset-select");
             const eqBandInputs = document.querySelectorAll("#eq-grid input[data-band]");
 
-            dspToggleBtn.addEventListener("click", () => {
-                dspPanel.hidden = !dspPanel.hidden;
-                dspToggleBtn.classList.toggle("active-toggle", !dspPanel.hidden);
+            dspToggleBtn?.addEventListener("click", () => {
+                if (!dspPanel) return;
+                const willShow = dspPanel.hidden;
+                dspPanel.hidden = !willShow;
+                dspToggleBtn.classList.toggle("active-toggle", willShow);
             });
 
-            crossfadeSlider.addEventListener("input", () => {
-                crossfadeSeconds = parseFloat(crossfadeSlider.value);
-                crossfadeVal.textContent = `${crossfadeSeconds.toFixed(1)}s`;
-                MediaDB.setSetting("crossfadeSeconds", crossfadeSeconds);
-            });
-
-            function renderDeviceProfileOptions() {
-                deviceProfileSelect.innerHTML = "";
-                Object.entries(deviceProfiles).forEach(([id, prof]) => {
-                    const opt = document.createElement("option");
-                    opt.value = id;
-                    opt.textContent = prof.name;
-                    if (id === currentDeviceId) opt.selected = true;
-                    deviceProfileSelect.appendChild(opt);
-                });
-            }
-
-            function applyProfileToEQ(profileId) {
-                const prof = deviceProfiles[profileId] || deviceProfiles["default-speaker"];
-                eqPresetSelect.value = prof.preset || "custom";
-                prof.gains.forEach((g, idx) => {
+            function applyEQStateToUIAndFilters() {
+                if (eqPresetSelect) eqPresetSelect.value = eqPresetState || "flat";
+                eqGainsState.forEach((g, idx) => {
                     const input = document.querySelector(`#eq-grid input[data-band="${idx}"]`);
                     const label = document.getElementById(`eq-val-${idx}`);
                     if (input) input.value = g;
@@ -2663,60 +3408,16 @@
                 }
             }
 
-            async function detectConnectedAudioDevices() {
-                if (!mobileOnly) return;
-                try {
-                    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
-                    const devices = await navigator.mediaDevices.enumerateDevices();
-                    const outputs = devices.filter((d) => d.kind === "audiooutput" && d.deviceId);
-                    let carDetected = false;
-                    outputs.forEach((out) => {
-                        if (!deviceProfiles[out.deviceId]) {
-                            const label = out.label || `Output (${out.deviceId.slice(0, 6)})`;
-                            const isCar = /car|auto|sync|uconnect|android auto|carplay|ford|toyota|vw|bmw/i.test(label);
-                            const isBtOrPhones = /headphone|airpods|buds|bluetooth|headset/i.test(label);
-                            if (isCar) carDetected = true;
-                            deviceProfiles[out.deviceId] = {
-                                name: label,
-                                preset: isCar || isBtOrPhones ? "bass" : "flat",
-                                gains: isCar || isBtOrPhones ? [...EQ_PRESETS.bass] : [...EQ_PRESETS.flat]
-                            };
-                        }
-                    });
-                    renderDeviceProfileOptions();
-                    if (carDetected) {
-                        setCarMode(true);
-                        const carStatus = document.getElementById("car-auto-status");
-                        if (carStatus) carStatus.textContent = "Car audio detected — Portrait Car Mode active";
-                    }
-                } catch {}
-            }
-
-            if (mobileOnly) {
-                navigator.mediaDevices?.addEventListener?.("devicechange", detectConnectedAudioDevices);
-            }
-
-            deviceProfileSelect.addEventListener("change", async () => {
-                currentDeviceId = deviceProfileSelect.value;
-                applyProfileToEQ(currentDeviceId);
-                const label = deviceProfiles[currentDeviceId]?.name || "";
-                if (mobileOnly && /car|auto|sync|ford|toyota|vw|bmw/i.test(label)) {
-                    setCarMode(true);
-                }
-                await MediaDB.setSetting("currentDeviceId", currentDeviceId);
-                await MediaDB.setSetting("deviceProfiles", deviceProfiles);
-            });
-
             eqPresetSelect.addEventListener("change", async () => {
                 ensureAudioEngine();
                 const preset = eqPresetSelect.value;
-                const prof = deviceProfiles[currentDeviceId];
-                prof.preset = preset;
+                eqPresetState = preset;
                 if (EQ_PRESETS[preset]) {
-                    prof.gains = [...EQ_PRESETS[preset]];
+                    eqGainsState = [...EQ_PRESETS[preset]];
                 }
-                applyProfileToEQ(currentDeviceId);
-                await MediaDB.setSetting("deviceProfiles", deviceProfiles);
+                applyEQStateToUIAndFilters();
+                await MediaDB.setSetting("eqPresetState", eqPresetState);
+                await MediaDB.setSetting("eqGainsState", eqGainsState);
             });
 
             eqBandInputs.forEach((slider) => {
@@ -2724,16 +3425,17 @@
                     ensureAudioEngine();
                     const idx = parseInt(slider.dataset.band, 10);
                     const val = parseFloat(slider.value);
-                    const prof = deviceProfiles[currentDeviceId];
-                    prof.gains[idx] = val;
-                    prof.preset = "custom";
-                    applyProfileToEQ(currentDeviceId);
-                    await MediaDB.setSetting("deviceProfiles", deviceProfiles);
+                    eqGainsState[idx] = val;
+                    eqPresetState = "custom";
+                    applyEQStateToUIAndFilters();
+                    await MediaDB.setSetting("eqPresetState", eqPresetState);
+                    await MediaDB.setSetting("eqGainsState", eqGainsState);
                 });
             });
 
             // --- Feature Drawers Toggle Helpers ---
             const drawers = {
+                sleep: document.getElementById("sleep-drawer"),
                 alarm: document.getElementById("alarm-drawer"),
                 car: document.getElementById("car-drawer")
             };
@@ -2745,6 +3447,9 @@
                 });
             }
 
+            document.getElementById("sleep-drawer-btn")?.addEventListener("click", () => {
+                toggleFeatureDrawer("sleep");
+            });
             document.getElementById("alarm-drawer-btn")?.addEventListener("click", () => {
                 populateAlarmSongOptions();
                 toggleFeatureDrawer("alarm");
@@ -2759,7 +3464,137 @@
                 setCarMode(!document.body.classList.contains("car-mode-active"));
             });
 
-            // --- Music Library State (IndexedDB Backed) ---
+            // --- 3-Hour Sleep Timer (Music Player) ---
+            const THREE_HOURS_SECONDS = 3 * 60 * 60;
+            const sleepCountdownLabel = document.getElementById("sleep-countdown-label");
+            const sleepPillLabel = document.getElementById("sleep-pill-label");
+            const sleepCustomMinsInput = document.getElementById("sleep-custom-mins");
+            const sleepCancelBtn = document.getElementById("sleep-cancel-btn");
+            let sleepEndTimestamp = null;
+            let sleepTimerInterval = null;
+
+            function formatHms(totalSec) {
+                const safe = Math.max(0, Math.floor(totalSec));
+                const hrs = Math.floor(safe / 3600);
+                const mins = Math.floor((safe % 3600) / 60);
+                const secs = safe % 60;
+                return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+            }
+
+            function stopSleepTimer(completed = false) {
+                sleepEndTimestamp = null;
+                if (sleepTimerInterval) {
+                    clearInterval(sleepTimerInterval);
+                    sleepTimerInterval = null;
+                }
+                if (sleepCancelBtn) sleepCancelBtn.hidden = true;
+                if (sleepPillLabel) sleepPillLabel.textContent = "Sleep (3h)";
+                if (sleepCountdownLabel) {
+                    sleepCountdownLabel.textContent = completed ? "Stopped for sleep" : "Off";
+                }
+            }
+
+            function startSleepTimerSeconds(durationSec) {
+                stopSleepTimer(false);
+                const cleanSec = Math.max(10, Math.floor(durationSec));
+                sleepEndTimestamp = Date.now() + cleanSec * 1000;
+                if (sleepCancelBtn) sleepCancelBtn.hidden = false;
+
+                const tick = () => {
+                    if (!sleepEndTimestamp) return;
+                    const remSec = Math.ceil((sleepEndTimestamp - Date.now()) / 1000);
+                    if (remSec <= 0) {
+                        userPaused = true;
+                        audioDeck.pause();
+                        setMusicPlayingState(false);
+                        stopAlarmRamp();
+                        stopSleepTimer(true);
+                        return;
+                    }
+                    const formatted = formatHms(remSec);
+                    if (sleepCountdownLabel) sleepCountdownLabel.textContent = formatted;
+                    if (sleepPillLabel) sleepPillLabel.textContent = `Sleep ${formatted}`;
+                };
+
+                tick();
+                sleepTimerInterval = setInterval(tick, 1000);
+            }
+
+            document.getElementById("sleep-start-3h-btn")?.addEventListener("click", () => {
+                startSleepTimerSeconds(THREE_HOURS_SECONDS);
+            });
+
+            document.getElementById("sleep-set-custom-btn")?.addEventListener("click", () => {
+                const mins = Math.max(1, Math.min(720, parseFloat(sleepCustomMinsInput?.value || "180") || 180));
+                startSleepTimerSeconds(mins * 60);
+            });
+
+            sleepCancelBtn?.addEventListener("click", () => stopSleepTimer(false));
+
+            // --- Shuffle & Repeat (Off -> All -> One) State ---
+            let musicShuffle = false;
+            let musicRepeatMode = 0;
+            let videoShuffle = false;
+            let videoRepeatMode = 0;
+
+            const musicShuffleBtn = document.getElementById("music-shuffle-btn");
+            const musicRepeatBtn = document.getElementById("music-repeat-btn");
+            const musicRepeatBadge = document.getElementById("music-repeat-badge");
+
+            const videoShuffleBtn = document.getElementById("video-shuffle-btn");
+            const videoRepeatBtn = document.getElementById("video-repeat-btn");
+            const videoRepeatBadge = document.getElementById("video-repeat-badge");
+
+            function syncRepeatButtonUI(btn, badge, mode) {
+                if (!btn) return;
+                if (mode === 0) {
+                    btn.classList.remove("active-toggle");
+                    btn.title = "Repeat: Off";
+                    if (badge) badge.hidden = true;
+                } else if (mode === 1) {
+                    btn.classList.add("active-toggle");
+                    btn.title = "Repeat: All";
+                    if (badge) badge.hidden = true;
+                } else {
+                    btn.classList.add("active-toggle");
+                    btn.title = "Repeat: One";
+                    if (badge) badge.hidden = false;
+                }
+            }
+
+            function syncShuffleAndRepeatUI() {
+                musicShuffleBtn?.classList.toggle("active-toggle", musicShuffle);
+                videoShuffleBtn?.classList.toggle("active-toggle", videoShuffle);
+                syncRepeatButtonUI(musicRepeatBtn, musicRepeatBadge, musicRepeatMode);
+                syncRepeatButtonUI(videoRepeatBtn, videoRepeatBadge, videoRepeatMode);
+                updateLockscreenOverlayContent();
+            }
+
+            musicShuffleBtn?.addEventListener("click", async () => {
+                musicShuffle = !musicShuffle;
+                syncShuffleAndRepeatUI();
+                await MediaDB.setSetting("musicShuffle", musicShuffle);
+            });
+
+            musicRepeatBtn?.addEventListener("click", async () => {
+                musicRepeatMode = (musicRepeatMode + 1) % 3;
+                syncShuffleAndRepeatUI();
+                await MediaDB.setSetting("musicRepeatMode", musicRepeatMode);
+            });
+
+            videoShuffleBtn?.addEventListener("click", async () => {
+                videoShuffle = !videoShuffle;
+                syncShuffleAndRepeatUI();
+                await MediaDB.setSetting("videoShuffle", videoShuffle);
+            });
+
+            videoRepeatBtn?.addEventListener("click", async () => {
+                videoRepeatMode = (videoRepeatMode + 1) % 3;
+                syncShuffleAndRepeatUI();
+                await MediaDB.setSetting("videoRepeatMode", videoRepeatMode);
+            });
+
+            // --- Music Library & Custom Playlists State (IndexedDB Backed) ---
             const DEFAULT_COVER =
                 "data:image/svg+xml;utf8," +
                 encodeURIComponent(
@@ -2781,16 +3616,19 @@
                     </svg>`
                 );
 
+            let musicPlaylists = [{ id: "default-music", name: "My Music" }];
+            let activeMusicPlaylistId = "default-music";
+            let allMusicTracks = [];
             let musicPlaylist = [];
             let currentTrackId = null;
             let searchQuery = "";
             let favouritesOnly = false;
             let sortAscending = true;
             let parsedLines = [];
-            let transcriber = null;
-            let isTranscribing = false;
             let userPaused = false;
+            let isSongLoading = false;
 
+            const songLoadingOverlay = document.getElementById("song-loading-overlay");
             const trackInfo = document.getElementById("track-info");
             const coverDisplay = document.getElementById("song-cover");
             const titleDisplay = document.getElementById("song-title");
@@ -2799,12 +3637,15 @@
             const musicNextBtn = document.getElementById("music-next-btn");
             const musicUploadBtn = document.getElementById("music-upload-btn");
             const coverUploadBtn = document.getElementById("cover-upload-btn");
-            const lyricsToggleBtn = document.getElementById("lyrics-toggle-btn");
             const musicFileInput = document.getElementById("music-file-input");
             const coverInput = document.getElementById("cover-input");
             const musicProgressBar = document.getElementById("music-progress-bar");
             const musicPlaylistList = document.getElementById("music-playlist-list");
             const trackCountLabel = document.getElementById("track-count-label");
+
+            const musicPlaylistSelect = document.getElementById("music-playlist-select");
+            const musicNewPlaylistBtn = document.getElementById("music-new-playlist-btn");
+            const musicRenamePlaylistBtn = document.getElementById("music-rename-playlist-btn");
 
             const playlistSearchInput = document.getElementById("playlist-search-input");
             const sortTitleBtn = document.getElementById("sort-title-btn");
@@ -2817,14 +3658,154 @@
             const webEmbedWrapper = document.getElementById("web-embed-wrapper");
             const webIframe = document.getElementById("web-iframe");
 
-            const lyricsPanel = document.getElementById("lyrics-panel");
             const lyricsDisplay = document.getElementById("lyrics-display");
             const lyricsEditor = document.getElementById("lyrics-editor");
             const lyricsTextarea = document.getElementById("lyrics-textarea");
-            const transcribeBtn = document.getElementById("transcribe-btn");
             const editLyricsBtn = document.getElementById("edit-lyrics-btn");
+            const clearLyricsBtn = document.getElementById("clear-lyrics-btn");
             const saveLyricsBtn = document.getElementById("save-lyrics-btn");
             const cancelLyricsBtn = document.getElementById("cancel-lyrics-btn");
+
+            function isBackgroundSession() {
+                return document.visibilityState === "hidden" || (typeof document.hasFocus === "function" && !document.hasFocus());
+            }
+
+            function hasActiveMusicSession() {
+                const track = getCurrentTrack();
+                if (!track) return false;
+                if (!track.isWebLink && audioDeck && audioDeck.src) return true;
+                return Boolean(track.isWebLink && track.embedUrl);
+            }
+
+            function updateLockscreenOverlayContent() {
+                const track = getCurrentTrack();
+                if (lockscreenCoverEl) {
+                    lockscreenCoverEl.src = (track && track.cover) ? track.cover : DEFAULT_COVER;
+                }
+                if (lockscreenTitleEl) {
+                    lockscreenTitleEl.textContent = (track && track.title) ? track.title : "No Song Selected";
+                }
+                const isPlaying = Boolean(track && !track.isWebLink && audioDeck && !audioDeck.paused && !userPaused);
+                if (lockscreenPlayBtn) {
+                    lockscreenPlayBtn.classList.toggle("fa-pause", isPlaying);
+                    lockscreenPlayBtn.classList.toggle("fa-play", !isPlaying);
+                }
+                lockscreenShuffleBtn?.classList.toggle("active-toggle", musicShuffle);
+                syncRepeatButtonUI(lockscreenRepeatBtn, lockscreenRepeatBadge, musicRepeatMode);
+            }
+
+            function updateLockscreenOverlayVisibilityAndContent() {
+                updateLockscreenOverlayContent();
+                if (!lockscreenOverlayEl) return;
+                const shouldShow = Boolean(
+                    lockscreenOverlayEnabled &&
+                    lockscreenPermissionGranted &&
+                    isBackgroundSession() &&
+                    hasActiveMusicSession()
+                );
+                lockscreenOverlayEl.hidden = !shouldShow;
+            }
+
+            lockscreenPlayBtn?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleMusicPlay();
+                updateLockscreenOverlayContent();
+            });
+            lockscreenPrevBtn?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                prevMusicTrack();
+                updateLockscreenOverlayContent();
+            });
+            lockscreenNextBtn?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                nextMusicTrack(false);
+                updateLockscreenOverlayContent();
+            });
+            lockscreenShuffleBtn?.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                musicShuffle = !musicShuffle;
+                syncShuffleAndRepeatUI();
+                await MediaDB.setSetting("musicShuffle", musicShuffle);
+            });
+            lockscreenRepeatBtn?.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                musicRepeatMode = (musicRepeatMode + 1) % 3;
+                syncShuffleAndRepeatUI();
+                await MediaDB.setSetting("musicRepeatMode", musicRepeatMode);
+            });
+
+            function setSongLoadingState(loading) {
+                isSongLoading = Boolean(loading);
+                if (songLoadingOverlay) {
+                    songLoadingOverlay.hidden = !isSongLoading;
+                }
+                if (!isBackgroundSession()) {
+                    renderMusicPlaylist();
+                }
+            }
+
+            function syncActiveMusicPlaylistView() {
+                musicPlaylist = allMusicTracks.filter((t) => (t.playlistId || "default-music") === activeMusicPlaylistId);
+            }
+
+            function renderMusicPlaylistSelector() {
+                if (!musicPlaylistSelect) return;
+                musicPlaylistSelect.innerHTML = "";
+                musicPlaylists.forEach((pl) => {
+                    const opt = document.createElement("option");
+                    opt.value = pl.id;
+                    opt.textContent = pl.name;
+                    if (pl.id === activeMusicPlaylistId) opt.selected = true;
+                    musicPlaylistSelect.appendChild(opt);
+                });
+            }
+
+            musicPlaylistSelect?.addEventListener("change", async () => {
+                activeMusicPlaylistId = musicPlaylistSelect.value || "default-music";
+                await MediaDB.setSetting("activeMusicPlaylistId", activeMusicPlaylistId);
+                syncActiveMusicPlaylistView();
+                populateAlarmSongOptions();
+                if (musicPlaylist.length > 0) {
+                    loadMusicTrackById(musicPlaylist[0].id, null, false);
+                } else {
+                    currentTrackId = null;
+                    loadEmptyMusicState();
+                }
+            });
+
+            musicNewPlaylistBtn?.addEventListener("click", () => {
+                openPlaylistNameModal({
+                    title: "New Music Playlist",
+                    description: "Enter a name for your new music playlist:",
+                    initialValue: "",
+                    onSave: async (name) => {
+                        const newPl = { id: `mpl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, name };
+                        musicPlaylists.push(newPl);
+                        activeMusicPlaylistId = newPl.id;
+                        await MediaDB.setSetting("musicPlaylists", musicPlaylists);
+                        await MediaDB.setSetting("activeMusicPlaylistId", activeMusicPlaylistId);
+                        renderMusicPlaylistSelector();
+                        syncActiveMusicPlaylistView();
+                        currentTrackId = null;
+                        loadEmptyMusicState();
+                    }
+                });
+            });
+
+            musicRenamePlaylistBtn?.addEventListener("click", () => {
+                const currentPl = musicPlaylists.find((p) => p.id === activeMusicPlaylistId) || musicPlaylists[0];
+                if (!currentPl) return;
+                openPlaylistNameModal({
+                    title: "Rename Music Playlist",
+                    description: "Enter a new name for this music playlist:",
+                    initialValue: currentPl.name,
+                    onSave: async (newName) => {
+                        currentPl.name = newName;
+                        await MediaDB.setSetting("musicPlaylists", musicPlaylists);
+                        renderMusicPlaylistSelector();
+                    }
+                });
+            });
 
             // --- Gradual-Volume Wake-Up Alarm ---
             let alarmConfig = { enabled: false, time: "07:00", songId: "", rampSec: 30, firedToday: "" };
@@ -2869,10 +3850,10 @@
 
                 const targetSongId = alarmConfig.songId || currentTrackId;
                 if (targetSongId) {
-                    loadMusicTrackById(targetSongId, null, true, false);
+                    loadMusicTrackById(targetSongId, null, true);
                 } else {
                     ensureAudioEngine();
-                    activeDeck.play().catch(() => {});
+                    audioDeck.play().catch(() => {});
                 }
 
                 ensureAudioEngine();
@@ -2912,7 +3893,8 @@
             });
 
             alarmStopBtn?.addEventListener("click", () => {
-                activeDeck.pause();
+                userPaused = true;
+                audioDeck.pause();
                 setMusicPlayingState(false);
                 stopAlarmRamp();
             });
@@ -2945,23 +3927,26 @@
             }
 
             async function persistSongsToIndexedDB() {
-                const records = musicPlaylist.map((t) => ({
+                const records = allMusicTracks.map((t) => ({
                     id: t.id,
+                    playlistId: t.playlistId || "default-music",
+                    lyricsKey: LyricsVault.buildSongLyricsKey(t),
                     title: t.title,
                     embedUrl: t.embedUrl || "",
                     audioUrl: t.audioUrl || "",
                     fileBlob: t.fileBlob || null,
                     coverBlob: t.coverBlob || null,
                     cover: !t.cover || t.cover.startsWith("blob:") ? (t.isWebLink ? WEB_COVER : DEFAULT_COVER) : t.cover,
-                    lyrics: t.lyrics || "",
+                    lyrics: LyricsVault.getLyricsForTrack(t),
                     favorite: Boolean(t.favorite),
                     isWebLink: Boolean(t.isWebLink)
                 }));
                 await MediaDB.replaceAll(MediaDB.STORES.SONGS, records);
+                syncActiveMusicPlaylistView();
             }
 
             function hydrateSongRecord(rec) {
-                const track = { ...rec };
+                const track = { ...rec, playlistId: rec.playlistId || "default-music" };
                 if (track.fileBlob instanceof Blob) {
                     track.file = URL.createObjectURL(track.fileBlob);
                 } else if (track.audioUrl) {
@@ -2974,6 +3959,16 @@
                     track.cover = URL.createObjectURL(track.coverBlob);
                 } else if (!track.cover) {
                     track.cover = track.isWebLink ? WEB_COVER : DEFAULT_COVER;
+                }
+
+                track.lyricsKey = LyricsVault.buildSongLyricsKey(track);
+                const permanentLyrics = LyricsVault.getLyricsForTrack(track);
+                if (permanentLyrics) {
+                    track.lyrics = permanentLyrics;
+                } else if (typeof track.lyrics === "string" && track.lyrics.trim()) {
+                    LyricsVault.saveLyricsForTrack(track, track.lyrics);
+                } else {
+                    track.lyrics = "";
                 }
                 return track;
             }
@@ -2993,22 +3988,54 @@
                 } catch {}
             }
 
-            function updateMediaSessionPosition() {
+            function updateMediaSessionPosition(deck = audioDeck) {
                 if (
                     "mediaSession" in navigator &&
                     typeof navigator.mediaSession.setPositionState === "function" &&
-                    !isNaN(activeDeck.duration) &&
-                    isFinite(activeDeck.duration) &&
-                    activeDeck.duration > 0
+                    deck &&
+                    !isNaN(deck.duration) &&
+                    isFinite(deck.duration) &&
+                    deck.duration > 0
                 ) {
                     try {
                         navigator.mediaSession.setPositionState({
-                            duration: activeDeck.duration,
-                            playbackRate: activeDeck.playbackRate || 1,
-                            position: Math.min(activeDeck.currentTime, activeDeck.duration)
+                            duration: deck.duration,
+                            playbackRate: deck.playbackRate || 1,
+                            position: Math.min(Math.max(0, deck.currentTime), deck.duration)
                         });
                     } catch {}
                 }
+            }
+
+            function forceKeepPlayingDeck(deck, retries = 4) {
+                if (!deck || !deck.src || userPaused) return;
+                ensureAudioEngine();
+                const attemptPlay = (left) => {
+                    if (userPaused || !deck.src) return;
+                    const p = deck.play();
+                    if (p && typeof p.then === "function") {
+                        p.then(() => {
+                            setMusicPlayingState(true);
+                            setSongLoadingState(false);
+                            updateMediaSessionPosition(deck);
+                            updateLockscreenOverlayContent();
+                        }).catch(() => {
+                            if (left > 0 && !userPaused) {
+                                setTimeout(() => {
+                                    ensureAudioEngine();
+                                    attemptPlay(left - 1);
+                                }, 160);
+                            } else {
+                                setSongLoadingState(false);
+                            }
+                        });
+                    } else {
+                        setMusicPlayingState(!deck.paused);
+                        setSongLoadingState(false);
+                        updateLockscreenOverlayContent();
+                    }
+                };
+                attemptPlay(retries);
             }
 
             if ("mediaSession" in navigator) {
@@ -3017,32 +4044,58 @@
                     const track = getCurrentTrack();
                     if (track && !track.isWebLink) {
                         ensureAudioEngine();
-                        activeDeck.play().catch(() => {});
+                        forceKeepPlayingDeck(audioDeck, 3);
                         setMusicPlayingState(true);
+                        updateLockscreenOverlayContent();
                     }
                 });
                 navigator.mediaSession.setActionHandler("pause", () => {
                     userPaused = true;
-                    activeDeck.pause();
-                    standbyDeck.pause();
+                    audioDeck.pause();
                     setMusicPlayingState(false);
+                    updateLockscreenOverlayContent();
                 });
-                navigator.mediaSession.setActionHandler("previoustrack", () => prevMusicTrack());
-                navigator.mediaSession.setActionHandler("nexttrack", () => nextMusicTrack(false));
+                navigator.mediaSession.setActionHandler("previoustrack", () => {
+                    userPaused = false;
+                    prevMusicTrack();
+                });
+                navigator.mediaSession.setActionHandler("nexttrack", () => {
+                    userPaused = false;
+                    nextMusicTrack(false);
+                });
+            }
+
+            function resumeBackgroundAudioIfNeeded() {
+                const track = getCurrentTrack();
+                if (!track || track.isWebLink || userPaused || !audioDeck.src) return;
+                ensureAudioEngine();
+                if (audioDeck.paused && !audioDeck.ended) {
+                    forceKeepPlayingDeck(audioDeck, 3);
+                }
             }
 
             document.addEventListener("visibilitychange", () => {
-                const track = getCurrentTrack();
                 if (
-                    document.visibilityState === "hidden" &&
-                    track &&
-                    !track.isWebLink &&
-                    !userPaused &&
-                    activeDeck.src &&
-                    activeDeck.paused
+                    videoEl &&
+                    videoEl.src &&
+                    !videoEl.paused &&
+                    overlayPermission === "granted" &&
+                    document.visibilityState === "hidden"
                 ) {
-                    activeDeck.play().catch(() => {});
+                    triggerFloatingVideoBox();
                 }
+                resumeBackgroundAudioIfNeeded();
+                updateLockscreenOverlayVisibilityAndContent();
+            });
+
+            window.addEventListener("pagehide", () => {
+                resumeBackgroundAudioIfNeeded();
+                updateLockscreenOverlayVisibilityAndContent();
+            });
+
+            window.addEventListener("focus", () => {
+                resumeBackgroundAudioIfNeeded();
+                updateLockscreenOverlayVisibilityAndContent();
             });
 
             function parseWebMediaUrl(rawUrl) {
@@ -3130,6 +4183,7 @@
                 }
                 const newTrack = hydrateSongRecord({
                     id: `song-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    playlistId: activeMusicPlaylistId,
                     title: parsed.title,
                     embedUrl: parsed.isEmbed ? parsed.embedUrl : "",
                     audioUrl: parsed.isEmbed ? "" : parsed.audioUrl,
@@ -3138,12 +4192,12 @@
                     favorite: false,
                     isWebLink: parsed.isEmbed
                 });
-                musicPlaylist.push(newTrack);
+                allMusicTracks.push(newTrack);
                 currentTrackId = newTrack.id;
                 webUrlInput.value = "";
                 await persistSongsToIndexedDB();
                 showWebStatus("Saved link from the web to IndexedDB!");
-                loadMusicTrackById(newTrack.id, null, !parsed.isEmbed, false);
+                loadMusicTrackById(newTrack.id, null, !parsed.isEmbed);
             }
 
             webEmbedBtn.addEventListener("click", () => handleWebAdd(webUrlInput.value));
@@ -3180,10 +4234,12 @@
             });
 
             sortTitleBtn.addEventListener("click", async () => {
-                musicPlaylist.sort((a, b) => {
+                const sortedActive = [...musicPlaylist].sort((a, b) => {
                     const cmp = a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
                     return sortAscending ? cmp : -cmp;
                 });
+                const otherTracks = allMusicTracks.filter((t) => (t.playlistId || "default-music") !== activeMusicPlaylistId);
+                allMusicTracks = [...otherTracks, ...sortedActive];
                 sortAscending = !sortAscending;
                 const icon = sortTitleBtn.querySelector("i");
                 if (icon) {
@@ -3192,90 +4248,6 @@
                 await persistSongsToIndexedDB();
                 renderMusicPlaylist();
             });
-
-            function formatTimestamp(seconds) {
-                const safeSec = Math.max(0, Math.floor(seconds || 0));
-                const mins = String(Math.floor(safeSec / 60)).padStart(2, "0");
-                const secs = String(safeSec % 60).padStart(2, "0");
-                return `[${mins}:${secs}]`;
-            }
-
-            async function decodeAudioTo16kMono(audioUrl) {
-                const response = await fetch(audioUrl);
-                if (!response.ok) throw new Error(`Could not fetch audio (${response.status})`);
-                const arrayBuffer = await response.arrayBuffer();
-                const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const decodedBuffer = await tempCtx.decodeAudioData(arrayBuffer);
-                await tempCtx.close();
-
-                const targetSampleRate = 16000;
-                const lengthInSamples = Math.ceil(decodedBuffer.duration * targetSampleRate);
-                const offlineCtx = new OfflineAudioContext(1, Math.max(1, lengthInSamples), targetSampleRate);
-                const source = offlineCtx.createBufferSource();
-                source.buffer = decodedBuffer;
-                source.connect(offlineCtx.destination);
-                source.start(0);
-                const renderedBuffer = await offlineCtx.startRendering();
-                return renderedBuffer.getChannelData(0);
-            }
-
-            async function getTranscriber() {
-                if (!transcriber) {
-                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Loading speech model...</p>`;
-                    const { pipeline } = await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2");
-                    transcriber = await pipeline("automatic-speech-recognition", "Xenova/whisper-tiny.en");
-                }
-                return transcriber;
-            }
-
-            async function transcribeCurrentTrack() {
-                const track = getCurrentTrack();
-                if (isTranscribing || !track) return;
-                if (track.isWebLink) {
-                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Auto-transcription works on audio files. Tap Edit for links from the web.</p>`;
-                    return;
-                }
-                isTranscribing = true;
-                transcribeBtn.disabled = true;
-                editLyricsBtn.disabled = true;
-                transcribeBtn.textContent = "Transcribing...";
-                lyricsEditor.hidden = true;
-                lyricsDisplay.hidden = false;
-
-                try {
-                    const asr = await getTranscriber();
-                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Decoding audio and transcribing...</p>`;
-                    const audioData = await decodeAudioTo16kMono(track.file);
-                    const output = await asr(audioData, {
-                        chunk_length_s: 30,
-                        stride_length_s: 5,
-                        return_timestamps: true
-                    });
-                    let formattedLyrics = "";
-                    if (Array.isArray(output.chunks) && output.chunks.length > 0) {
-                        formattedLyrics = output.chunks
-                            .map((chunk) => {
-                                const startSec = Array.isArray(chunk.timestamp) ? chunk.timestamp[0] : 0;
-                                const text = (chunk.text || "").trim();
-                                return text ? `${formatTimestamp(startSec)} ${text}` : "";
-                            })
-                            .filter(Boolean)
-                            .join("\n");
-                    } else if (output.text) {
-                        formattedLyrics = output.text.trim();
-                    }
-                    track.lyrics = formattedLyrics || "No clear speech detected.";
-                    await persistSongsToIndexedDB();
-                    renderLyrics(track.lyrics);
-                } catch {
-                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Transcription failed. Tap Edit to paste lyrics manually.</p>`;
-                } finally {
-                    isTranscribing = false;
-                    transcribeBtn.disabled = false;
-                    editLyricsBtn.disabled = false;
-                    transcribeBtn.textContent = "Transcribe";
-                }
-            }
 
             function parseLyrics(rawText) {
                 if (!rawText || !rawText.trim()) return [];
@@ -3292,17 +4264,25 @@
                 });
             }
 
-            function renderLyrics(rawText) {
+            function renderLyricsForTrack(track) {
+                const rawText = track ? LyricsVault.getLyricsForTrack(track) : "";
                 parsedLines = parseLyrics(rawText);
                 lyricsDisplay.innerHTML = "";
-                if (!getCurrentTrack()) {
-                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Load a song or paste a link from the web to view or edit lyrics.</p>`;
+
+                if (!track) {
+                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">Select or add a song to paste and save its lyrics permanently.</p>`;
+                    lyricsTextarea.value = "";
+                    lyricsEditor.hidden = false;
                     return;
                 }
+
                 if (parsedLines.length === 0) {
-                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">No lyrics yet for this track. Tap Transcribe or Edit.</p>`;
+                    lyricsDisplay.innerHTML = `<p class="lyrics-empty">No saved lyrics for this song yet. Paste lyrics below and tap Save Lyrics.</p>`;
+                    lyricsTextarea.value = "";
+                    lyricsEditor.hidden = false;
                     return;
                 }
+
                 parsedLines.forEach((lineObj, idx) => {
                     const p = document.createElement("p");
                     p.className = "lyric-line";
@@ -3311,14 +4291,17 @@
                     if (lineObj.time !== null) {
                         p.style.cursor = "pointer";
                         p.addEventListener("click", () => {
-                            if (!isNaN(activeDeck.duration)) activeDeck.currentTime = lineObj.time;
+                            if (!isNaN(audioDeck.duration)) audioDeck.currentTime = lineObj.time;
                         });
                     }
                     lyricsDisplay.appendChild(p);
                 });
+                lyricsTextarea.value = rawText;
+                lyricsEditor.hidden = true;
             }
 
             function syncLyricsToTime(currentTime) {
+                if (isBackgroundSession()) return;
                 const lineElements = lyricsDisplay.querySelectorAll(".lyric-line");
                 if (!lineElements.length || !parsedLines.some((l) => l.time !== null)) return;
                 let activeIndex = -1;
@@ -3330,29 +4313,32 @@
                 lineElements.forEach((el, i) => {
                     const isActive = i === activeIndex;
                     el.classList.toggle("active", isActive);
-                    if (isActive && document.visibilityState === "visible") {
+                    if (isActive) {
                         el.scrollIntoView({ behavior: "smooth", block: "nearest" });
                     }
                 });
             }
 
             function setMusicPlayingState(playing) {
-                musicPlayBtn.classList.toggle("fa-pause", playing);
-                musicPlayBtn.classList.toggle("fa-play", !playing);
+                const effectivePlaying = Boolean(playing) && !userPaused;
+                musicPlayBtn.classList.toggle("fa-pause", effectivePlaying);
+                musicPlayBtn.classList.toggle("fa-play", !effectivePlaying);
                 if ("mediaSession" in navigator) {
-                    navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+                    navigator.mediaSession.playbackState = effectivePlaying ? "playing" : (userPaused ? "paused" : "playing");
                 }
+                updateLockscreenOverlayContent();
             }
 
             async function removeSongFromPlaylist(trackId) {
-                const idx = musicPlaylist.findIndex((t) => t.id === trackId);
+                const idx = allMusicTracks.findIndex((t) => t.id === trackId);
                 if (idx === -1) return;
-                const removed = musicPlaylist[idx];
+                const removed = allMusicTracks[idx];
                 if (removed.file && removed.file.startsWith("blob:")) URL.revokeObjectURL(removed.file);
                 if (removed.cover && removed.cover.startsWith("blob:")) URL.revokeObjectURL(removed.cover);
 
+                const activeIdx = musicPlaylist.findIndex((t) => t.id === trackId);
                 const wasCurrent = currentTrackId === trackId;
-                musicPlaylist.splice(idx, 1);
+                allMusicTracks.splice(idx, 1);
                 await persistSongsToIndexedDB();
                 populateAlarmSongOptions();
 
@@ -3360,21 +4346,22 @@
                     currentTrackId = null;
                     loadEmptyMusicState();
                 } else if (wasCurrent) {
-                    const nextTrack = musicPlaylist[Math.min(idx, musicPlaylist.length - 1)];
-                    loadMusicTrackById(nextTrack.id, null, !activeDeck.paused, false);
+                    const nextTrack = musicPlaylist[Math.max(0, Math.min(activeIdx, musicPlaylist.length - 1))];
+                    loadMusicTrackById(nextTrack.id, null, !audioDeck.paused);
                 } else {
                     renderMusicPlaylist();
                 }
             }
 
             function renderMusicPlaylist() {
+                if (isBackgroundSession()) return;
                 musicPlaylistList.innerHTML = "";
                 const visible = getVisibleTracks();
                 trackCountLabel.textContent = `${visible.length} song${visible.length === 1 ? "" : "s"}`;
 
                 if (visible.length === 0) {
                     const msg = musicPlaylist.length === 0
-                        ? "No songs in IndexedDB. Paste a link from the web or tap the folder icon."
+                        ? "No songs in this playlist. Paste a link from the web or tap the folder icon."
                         : "No matching songs found.";
                     musicPlaylistList.innerHTML = `<li class="playlist-item"><span class="track-label">${msg}</span></li>`;
                     return;
@@ -3382,7 +4369,8 @@
 
                 visible.forEach((track) => {
                     const li = document.createElement("li");
-                    li.className = "playlist-item" + (track.id === currentTrackId ? " active" : "");
+                    const isCurrent = track.id === currentTrackId;
+                    li.className = "playlist-item" + (isCurrent ? " active" : "");
 
                     const thumb = document.createElement("img");
                     thumb.src = track.cover || DEFAULT_COVER;
@@ -3391,6 +4379,19 @@
                     const name = document.createElement("span");
                     name.className = "track-label";
                     name.textContent = track.title;
+
+                    li.appendChild(thumb);
+                    li.appendChild(name);
+
+                    if (isCurrent && isSongLoading) {
+                        const spin = document.createElement("span");
+                        spin.className = "loading-spinner sm";
+                        const loadTag = document.createElement("span");
+                        loadTag.className = "track-loading-tag";
+                        loadTag.textContent = "Loading";
+                        li.appendChild(spin);
+                        li.appendChild(loadTag);
+                    }
 
                     const favBtn = document.createElement("button");
                     favBtn.type = "button";
@@ -3412,8 +4413,6 @@
                         promptPlaylistRemoval("Remove this song from playlist?", () => removeSongFromPlaylist(track.id));
                     });
 
-                    li.appendChild(thumb);
-                    li.appendChild(name);
                     li.appendChild(favBtn);
                     li.appendChild(delBtn);
 
@@ -3422,66 +4421,25 @@
                             if (!track.isWebLink) toggleMusicPlay();
                             return;
                         }
-                        loadMusicTrackById(track.id, "next", true, crossfadeSeconds > 0);
+                        loadMusicTrackById(track.id, "next", true);
                     });
 
                     musicPlaylistList.appendChild(li);
                 });
             }
 
-            function cancelCrossfade() {
-                if (crossfadeRaf) {
-                    cancelAnimationFrame(crossfadeRaf);
-                    crossfadeRaf = null;
-                }
-                isCrossfading = false;
-            }
-
             function releaseTrackAdvanceLock() {
                 setTimeout(() => {
                     isAdvancingTrack = false;
-                }, 250);
-            }
-
-            function startCrossfadeTransition(nextTrack) {
-                ensureAudioEngine();
-                cancelCrossfade();
-
-                const oldDeck = activeDeck;
-                const newDeck = standbyDeck;
-                const oldGain = oldDeck === deckA ? deckAGain : deckBGain;
-                const newGain = newDeck === deckA ? deckAGain : deckBGain;
-
-                oldDeck.pause();
-                oldDeck.removeAttribute("src");
-                oldDeck.load();
-
-                newDeck.src = nextTrack.file;
-                newDeck.currentTime = 0;
-                newGain.gain.setValueAtTime(1, audioCtx.currentTime);
-                if (oldGain && audioCtx) oldGain.gain.setValueAtTime(0, audioCtx.currentTime);
-
-                activeDeck = newDeck;
-                standbyDeck = oldDeck;
-
-                userPaused = false;
-                newDeck.play().then(() => {
-                    setMusicPlayingState(true);
-                    releaseTrackAdvanceLock();
-                }).catch(() => {
-                    setMusicPlayingState(false);
-                    releaseTrackAdvanceLock();
-                });
+                }, 220);
             }
 
             function loadEmptyMusicState() {
-                cancelCrossfade();
+                setSongLoadingState(false);
                 isAdvancingTrack = false;
                 userPaused = false;
-                deckA.pause();
-                deckB.pause();
-                deckA.removeAttribute("src");
-                deckB.removeAttribute("src");
+                audioDeck.pause();
+                audioDeck.removeAttribute("src");
                 webIframe.src = "";
                 webEmbedWrapper.hidden = true;
                 trackInfo.hidden = false;
@@ -3490,11 +4448,12 @@
                 coverDisplay.src = DEFAULT_COVER;
                 musicProgressBar.value = 0;
                 setMusicPlayingState(false);
-                renderLyrics("");
+                renderLyricsForTrack(null);
                 renderMusicPlaylist();
+                updateLockscreenOverlayVisibilityAndContent();
             }
 
-            function loadMusicTrackById(trackId, direction = null, autoPlay = false, useCrossfade = false) {
+            function loadMusicTrackById(trackId, direction = null, autoPlay = false) {
                 const track = musicPlaylist.find((t) => t.id === trackId) || musicPlaylist[0];
                 if (!track) {
                     currentTrackId = null;
@@ -3502,18 +4461,20 @@
                     return;
                 }
                 currentTrackId = track.id;
-                lyricsEditor.hidden = true;
-                lyricsDisplay.hidden = false;
+                track.lyricsKey = LyricsVault.buildSongLyricsKey(track);
+                track.lyrics = LyricsVault.getLyricsForTrack(track);
+
+                if (autoPlay) {
+                    userPaused = false;
+                }
 
                 const updateContent = () => {
                     updateMediaSessionMetadata(track);
                     if (track.isWebLink) {
-                        cancelCrossfade();
+                        setSongLoadingState(false);
                         isAdvancingTrack = false;
-                        deckA.pause();
-                        deckB.pause();
-                        deckA.removeAttribute("src");
-                        deckB.removeAttribute("src");
+                        audioDeck.pause();
+                        audioDeck.removeAttribute("src");
                         setMusicPlayingState(false);
                         trackInfo.hidden = true;
                         musicProgressBar.hidden = true;
@@ -3527,41 +4488,23 @@
                         titleDisplay.textContent = track.title;
                         coverDisplay.src = track.cover || DEFAULT_COVER;
                         musicProgressBar.value = 0;
+                        setSongLoadingState(true);
 
-                        if (useCrossfade && autoPlay && !activeDeck.paused && crossfadeSeconds > 0 && musicPlaylist.length > 1) {
-                            startCrossfadeTransition(track);
-                        } else {
-                            cancelCrossfade();
-                            standbyDeck.pause();
-                            standbyDeck.removeAttribute("src");
-                            if (deckAGain && deckBGain && audioCtx) {
-                                deckAGain.gain.setValueAtTime(activeDeck === deckA ? 1 : 0, audioCtx.currentTime);
-                                deckBGain.gain.setValueAtTime(activeDeck === deckB ? 1 : 0, audioCtx.currentTime);
-                            }
-                            activeDeck.src = track.file;
-                            activeDeck.currentTime = 0;
-                            if (autoPlay) {
-                                ensureAudioEngine();
-                                userPaused = false;
-                                activeDeck.play()
-                                    .then(() => {
-                                        setMusicPlayingState(true);
-                                        releaseTrackAdvanceLock();
-                                    })
-                                    .catch(() => {
-                                        setMusicPlayingState(false);
-                                        releaseTrackAdvanceLock();
-                                    });
-                            } else {
-                                releaseTrackAdvanceLock();
-                            }
+                        audioDeck.src = track.file;
+                        audioDeck.currentTime = 0;
+                        audioDeck.load();
+                        if (autoPlay && !userPaused) {
+                            setMusicPlayingState(true);
+                            forceKeepPlayingDeck(audioDeck, 4);
                         }
+                        releaseTrackAdvanceLock();
                     }
-                    renderLyrics(track.lyrics);
+                    renderLyricsForTrack(track);
                     renderMusicPlaylist();
+                    updateLockscreenOverlayVisibilityAndContent();
                 };
 
-                if (!direction || track.isWebLink || document.visibilityState !== "visible") {
+                if (!direction || track.isWebLink || isBackgroundSession()) {
                     updateContent();
                     return;
                 }
@@ -3578,45 +4521,76 @@
                     void trackInfo.offsetWidth;
                     trackInfo.classList.remove("no-transition");
                     trackInfo.classList.remove(inClass);
-                }, 200);
+                }, 180);
+            }
+
+            function pickNextTrackFromPool(pool, currentIdx, isAutoAdvance) {
+                if (pool.length === 0) return null;
+                if (isAutoAdvance && musicRepeatMode === 2) {
+                    return pool[currentIdx >= 0 ? currentIdx : 0];
+                }
+                if (pool.length === 1) {
+                    if (!isAutoAdvance || musicRepeatMode === 1) return pool[0];
+                    return null;
+                }
+                if (musicShuffle) {
+                    const candidates = pool.filter((_, idx) => idx !== currentIdx);
+                    const pickPool = candidates.length > 0 ? candidates : pool;
+                    return pickPool[Math.floor(Math.random() * pickPool.length)];
+                }
+                if (currentIdx >= 0 && currentIdx + 1 >= pool.length && isAutoAdvance && musicRepeatMode === 0) {
+                    return null;
+                }
+                const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % pool.length : 0;
+                return pool[nextIdx];
             }
 
             function toggleMusicPlay() {
                 const track = getCurrentTrack();
-                if (!track || track.isWebLink || !activeDeck.src) return;
+                if (!track || track.isWebLink || !audioDeck.src) return;
                 ensureAudioEngine();
-                if (activeDeck.paused) {
+                if (audioDeck.paused) {
                     userPaused = false;
-                    activeDeck.play()
-                        .then(() => setMusicPlayingState(true))
-                        .catch(() => setMusicPlayingState(false));
+                    if (audioDeck.readyState < 3) setSongLoadingState(true);
+                    forceKeepPlayingDeck(audioDeck, 3);
                 } else {
                     userPaused = true;
-                    cancelCrossfade();
-                    activeDeck.pause();
-                    standbyDeck.pause();
+                    setSongLoadingState(false);
+                    audioDeck.pause();
                     setMusicPlayingState(false);
                 }
             }
 
-            function nextMusicTrack(useCrossfade = true) {
+            function nextMusicTrack(isAutoAdvance = false) {
                 if (isAdvancingTrack) return;
                 const list = getVisibleTracks();
                 const pool = list.length > 0 ? list : musicPlaylist;
                 if (pool.length === 0) return;
 
                 isAdvancingTrack = true;
-                if (pool.length === 1) {
-                    activeDeck.currentTime = 0;
-                    activeDeck.play().then(() => setMusicPlayingState(true)).catch(() => {});
+                userPaused = false;
+                ensureAudioEngine();
+
+                const idx = pool.findIndex((t) => t.id === currentTrackId);
+                const next = pickNextTrackFromPool(pool, idx, isAutoAdvance);
+
+                if (!next) {
+                    userPaused = true;
+                    setSongLoadingState(false);
+                    setMusicPlayingState(false);
                     releaseTrackAdvanceLock();
                     return;
                 }
 
-                const idx = pool.findIndex((t) => t.id === currentTrackId);
-                const nextIdx = idx >= 0 ? (idx + 1) % pool.length : 0;
-                const next = pool[nextIdx];
-                loadMusicTrackById(next.id, "next", true, useCrossfade);
+                if (next.id === currentTrackId && (pool.length === 1 || musicRepeatMode === 2)) {
+                    audioDeck.currentTime = 0;
+                    setMusicPlayingState(true);
+                    forceKeepPlayingDeck(audioDeck, 4);
+                    releaseTrackAdvanceLock();
+                    return;
+                }
+
+                loadMusicTrackById(next.id, isBackgroundSession() ? null : "next", true);
             }
 
             function prevMusicTrack() {
@@ -3626,60 +4600,112 @@
                 if (pool.length === 0) return;
 
                 isAdvancingTrack = true;
+                userPaused = false;
+                ensureAudioEngine();
+
                 const idx = pool.findIndex((t) => t.id === currentTrackId);
-                const prevIdx = idx >= 0 ? (idx - 1 + pool.length) % pool.length : 0;
-                const prev = pool[prevIdx];
-                loadMusicTrackById(prev.id, "prev", true, crossfadeSeconds > 0);
+                if (pool.length === 1) {
+                    audioDeck.currentTime = 0;
+                    setMusicPlayingState(true);
+                    forceKeepPlayingDeck(audioDeck, 4);
+                    releaseTrackAdvanceLock();
+                    return;
+                }
+
+                let prev;
+                if (musicShuffle) {
+                    const candidates = pool.filter((_, i) => i !== idx);
+                    const pickPool = candidates.length > 0 ? candidates : pool;
+                    prev = pickPool[Math.floor(Math.random() * pickPool.length)];
+                } else {
+                    const prevIdx = idx >= 0 ? (idx - 1 + pool.length) % pool.length : 0;
+                    prev = pool[prevIdx];
+                }
+                loadMusicTrackById(prev.id, isBackgroundSession() ? null : "prev", true);
             }
 
-            [deckA, deckB].forEach((deck) => {
-                deck.addEventListener("loadedmetadata", () => {
-                    if (deck === activeDeck) updateMediaSessionPosition();
-                });
-                deck.addEventListener("timeupdate", () => {
-                    if (deck !== activeDeck) return;
-                    if (!isNaN(deck.duration) && deck.duration > 0) {
-                        musicProgressBar.value = (deck.currentTime / deck.duration) * 100;
-                    }
-                    syncLyricsToTime(deck.currentTime);
-                });
-                deck.addEventListener("ended", () => {
-                    if (deck === activeDeck && !isCrossfading && !isAdvancingTrack) {
-                        nextMusicTrack(false);
-                    }
-                });
+            audioDeck.addEventListener("loadstart", () => setSongLoadingState(true));
+            audioDeck.addEventListener("waiting", () => setSongLoadingState(true));
+            audioDeck.addEventListener("seeking", () => setSongLoadingState(true));
+            audioDeck.addEventListener("canplay", () => {
+                setSongLoadingState(false);
+                if (!userPaused && audioDeck.paused) {
+                    forceKeepPlayingDeck(audioDeck, 2);
+                }
             });
-
-            musicProgressBar.addEventListener("input", () => {
-                if (!isNaN(activeDeck.duration) && activeDeck.duration > 0) {
-                    activeDeck.currentTime = (musicProgressBar.value / 100) * activeDeck.duration;
-                    updateMediaSessionPosition();
+            audioDeck.addEventListener("playing", () => {
+                setSongLoadingState(false);
+                setMusicPlayingState(true);
+                updateMediaSessionPosition(audioDeck);
+            });
+            audioDeck.addEventListener("pause", () => {
+                if (!userPaused && !audioDeck.ended && audioDeck.src) {
+                    setTimeout(() => {
+                        if (!userPaused && audioDeck.paused && !audioDeck.ended && audioDeck.src) {
+                            forceKeepPlayingDeck(audioDeck, 2);
+                        }
+                    }, 120);
+                }
+            });
+            audioDeck.addEventListener("error", () => {
+                setSongLoadingState(false);
+                if (!userPaused) {
+                    setTimeout(() => nextMusicTrack(true), 250);
+                }
+            });
+            audioDeck.addEventListener("loadedmetadata", () => updateMediaSessionPosition(audioDeck));
+            audioDeck.addEventListener("timeupdate", () => {
+                if (!isNaN(audioDeck.duration) && audioDeck.duration > 0 && !isBackgroundSession()) {
+                    musicProgressBar.value = (audioDeck.currentTime / audioDeck.duration) * 100;
+                }
+                syncLyricsToTime(audioDeck.currentTime);
+            });
+            audioDeck.addEventListener("ended", () => {
+                if (!isAdvancingTrack && !userPaused) {
+                    nextMusicTrack(true);
                 }
             });
 
-            transcribeBtn.addEventListener("click", transcribeCurrentTrack);
-            lyricsToggleBtn.addEventListener("click", () => lyricsPanel.classList.toggle("hidden"));
+            musicProgressBar.addEventListener("input", () => {
+                if (!isNaN(audioDeck.duration) && audioDeck.duration > 0) {
+                    audioDeck.currentTime = (musicProgressBar.value / 100) * audioDeck.duration;
+                    updateMediaSessionPosition(audioDeck);
+                }
+            });
+
             editLyricsBtn.addEventListener("click", () => {
                 const track = getCurrentTrack();
                 if (!track) return;
-                lyricsTextarea.value = track.lyrics || "";
-                lyricsDisplay.hidden = true;
+                lyricsTextarea.value = LyricsVault.getLyricsForTrack(track);
                 lyricsEditor.hidden = false;
                 lyricsTextarea.focus();
             });
+
+            clearLyricsBtn.addEventListener("click", async () => {
+                const track = getCurrentTrack();
+                if (!track) return;
+                await LyricsVault.saveLyricsForTrack(track, "");
+                lyricsTextarea.value = "";
+                await persistSongsToIndexedDB();
+                renderLyricsForTrack(track);
+            });
+
             saveLyricsBtn.addEventListener("click", async () => {
                 const track = getCurrentTrack();
                 if (!track) return;
-                track.lyrics = lyricsTextarea.value;
-                lyricsEditor.hidden = true;
-                lyricsDisplay.hidden = false;
+                await LyricsVault.saveLyricsForTrack(track, lyricsTextarea.value);
                 await persistSongsToIndexedDB();
-                renderLyrics(track.lyrics);
-                syncLyricsToTime(activeDeck.currentTime);
+                renderLyricsForTrack(track);
+                syncLyricsToTime(audioDeck.currentTime);
             });
+
             cancelLyricsBtn.addEventListener("click", () => {
-                lyricsEditor.hidden = true;
-                lyricsDisplay.hidden = false;
+                const track = getCurrentTrack();
+                const saved = track ? LyricsVault.getLyricsForTrack(track) : "";
+                lyricsTextarea.value = saved;
+                if (saved && saved.trim()) {
+                    lyricsEditor.hidden = true;
+                }
             });
 
             musicUploadBtn.addEventListener("click", () => musicFileInput.click());
@@ -3690,6 +4716,7 @@
                 files.forEach((file) => {
                     const track = hydrateSongRecord({
                         id: `song-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                        playlistId: activeMusicPlaylistId,
                         title: file.name.replace(/\.[^/.]+$/, ""),
                         fileBlob: file,
                         cover: DEFAULT_COVER,
@@ -3698,10 +4725,11 @@
                         isWebLink: false
                     });
                     if (!firstNewId) firstNewId = track.id;
-                    musicPlaylist.push(track);
+                    allMusicTracks.push(track);
                 });
                 await persistSongsToIndexedDB();
-                if (firstNewId) loadMusicTrackById(firstNewId, "next", true, false);
+                populateAlarmSongOptions();
+                if (firstNewId) loadMusicTrackById(firstNewId, "next", true);
                 musicFileInput.value = "";
             });
 
@@ -3722,16 +4750,20 @@
                 track.cover = URL.createObjectURL(file);
                 coverDisplay.src = track.cover;
                 updateMediaSessionMetadata(track);
+                updateLockscreenOverlayContent();
                 await persistSongsToIndexedDB();
                 renderMusicPlaylist();
                 coverInput.value = "";
             });
 
             musicPlayBtn.addEventListener("click", toggleMusicPlay);
-            musicNextBtn.addEventListener("click", () => nextMusicTrack(crossfadeSeconds > 0));
+            musicNextBtn.addEventListener("click", () => nextMusicTrack(false));
             musicPrevBtn.addEventListener("click", prevMusicTrack);
 
-            // --- Video Player State (IndexedDB + Anti-Freeze + Overlay Box + Screen Gestures) ---
+            // --- Video Player State (IndexedDB + Custom Playlists + Shuffle/Repeat + Anti-Freeze + Gestures) ---
+            let videoPlaylists = [{ id: "default-video", name: "My Videos" }];
+            let activeVideoPlaylistId = "default-video";
+            let allVideoTracks = [];
             let videoPlaylist = [];
             let currentVideoIndex = 0;
             let isSeeking = false;
@@ -3743,6 +4775,68 @@
             let videoNormaliserNode = null;
             let surroundEnabled = false;
             let normaliseEnabled = true;
+
+            const videoPlaylistSelect = document.getElementById("video-playlist-select");
+            const videoNewPlaylistBtn = document.getElementById("video-new-playlist-btn");
+            const videoRenamePlaylistBtn = document.getElementById("video-rename-playlist-btn");
+
+            function syncActiveVideoPlaylistView() {
+                videoPlaylist = allVideoTracks.filter((v) => (v.playlistId || "default-video") === activeVideoPlaylistId);
+            }
+
+            function renderVideoPlaylistSelector() {
+                if (!videoPlaylistSelect) return;
+                videoPlaylistSelect.innerHTML = "";
+                videoPlaylists.forEach((pl) => {
+                    const opt = document.createElement("option");
+                    opt.value = pl.id;
+                    opt.textContent = pl.name;
+                    if (pl.id === activeVideoPlaylistId) opt.selected = true;
+                    videoPlaylistSelect.appendChild(opt);
+                });
+            }
+
+            videoPlaylistSelect?.addEventListener("change", async () => {
+                activeVideoPlaylistId = videoPlaylistSelect.value || "default-video";
+                await MediaDB.setSetting("activeVideoPlaylistId", activeVideoPlaylistId);
+                syncActiveVideoPlaylistView();
+                currentVideoIndex = 0;
+                loadVideoTrack(0, false);
+            });
+
+            videoNewPlaylistBtn?.addEventListener("click", () => {
+                openPlaylistNameModal({
+                    title: "New Video Playlist",
+                    description: "Enter a name for your new video playlist:",
+                    initialValue: "",
+                    onSave: async (name) => {
+                        const newPl = { id: `vpl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, name };
+                        videoPlaylists.push(newPl);
+                        activeVideoPlaylistId = newPl.id;
+                        await MediaDB.setSetting("videoPlaylists", videoPlaylists);
+                        await MediaDB.setSetting("activeVideoPlaylistId", activeVideoPlaylistId);
+                        renderVideoPlaylistSelector();
+                        syncActiveVideoPlaylistView();
+                        currentVideoIndex = 0;
+                        loadVideoTrack(0, false);
+                    }
+                });
+            });
+
+            videoRenamePlaylistBtn?.addEventListener("click", () => {
+                const currentPl = videoPlaylists.find((p) => p.id === activeVideoPlaylistId) || videoPlaylists[0];
+                if (!currentPl) return;
+                openPlaylistNameModal({
+                    title: "Rename Video Playlist",
+                    description: "Enter a new name for this video playlist:",
+                    initialValue: currentPl.name,
+                    onSave: async (newName) => {
+                        currentPl.name = newName;
+                        await MediaDB.setSetting("videoPlaylists", videoPlaylists);
+                        renderVideoPlaylistSelector();
+                    }
+                });
+            });
 
             const hwAccelBadge = document.getElementById("hw-accel-badge");
             (async function checkHardwareAcceleration() {
@@ -3863,7 +4957,6 @@
             const FS_HIDE_DELAY_MS = 3000;
             let fsHideTimer = null;
 
-            // --- Screen Gestures & Big Center HUD (Brightness, Volume, Seek, Double-Tap, Pinch, Single Tap) ---
             const gestureHud = document.getElementById("gesture-hud");
             const gestureHudIcon = document.getElementById("gesture-hud-icon");
             const gestureHudValue = document.getElementById("gesture-hud-value");
@@ -4121,17 +5214,20 @@
             });
 
             async function persistVideosToIndexedDB() {
-                const records = videoPlaylist.map((v) => ({
+                const records = allVideoTracks.map((v) => ({
                     id: v.id,
+                    playlistId: v.playlistId || "default-video",
                     title: v.title,
                     fileBlob: v.fileBlob || null
                 }));
                 await MediaDB.replaceAll(MediaDB.STORES.VIDEOS, records);
+                syncActiveVideoPlaylistView();
             }
 
             function hydrateVideoRecord(rec) {
                 return {
                     id: rec.id,
+                    playlistId: rec.playlistId || "default-video",
                     title: rec.title,
                     fileBlob: rec.fileBlob || null,
                     file: rec.fileBlob instanceof Blob ? URL.createObjectURL(rec.fileBlob) : ""
@@ -4170,11 +5266,15 @@
 
             async function removeVideoFromPlaylist(index) {
                 if (index < 0 || index >= videoPlaylist.length) return;
-                const removed = videoPlaylist[index];
+                const targetTrack = videoPlaylist[index];
+                const globalIdx = allVideoTracks.findIndex((v) => v.id === targetTrack.id);
+                if (globalIdx === -1) return;
+
+                const removed = allVideoTracks[globalIdx];
                 if (removed?.file && removed.file.startsWith("blob:")) URL.revokeObjectURL(removed.file);
 
                 const wasCurrent = index === currentVideoIndex;
-                videoPlaylist.splice(index, 1);
+                allVideoTracks.splice(globalIdx, 1);
                 await persistVideosToIndexedDB();
 
                 if (videoPlaylist.length === 0) {
@@ -4192,7 +5292,7 @@
             function renderVideoPlaylist() {
                 videoPlaylistList.innerHTML = "";
                 if (videoPlaylist.length === 0) {
-                    videoPlaylistList.innerHTML = `<li class="playlist-item"><span class="track-label">No videos in IndexedDB. Tap the folder icon to add videos.</span></li>`;
+                    videoPlaylistList.innerHTML = `<li class="playlist-item"><span class="track-label">No videos in this playlist. Tap the folder icon to add videos.</span></li>`;
                     return;
                 }
                 videoPlaylist.forEach((item, idx) => {
@@ -4279,15 +5379,56 @@
                 }
             }
 
-            function nextVideoTrack() {
+            function pickVideoNextIndex(isAutoAdvance) {
+                if (videoPlaylist.length === 0) return -1;
+                if (isAutoAdvance && videoRepeatMode === 2) {
+                    return currentVideoIndex;
+                }
+                if (videoPlaylist.length === 1) {
+                    if (!isAutoAdvance || videoRepeatMode === 1) return 0;
+                    return -1;
+                }
+                if (videoShuffle) {
+                    const candidates = videoPlaylist.map((_, idx) => idx).filter((idx) => idx !== currentVideoIndex);
+                    const pool = candidates.length > 0 ? candidates : videoPlaylist.map((_, idx) => idx);
+                    return pool[Math.floor(Math.random() * pool.length)];
+                }
+                if (currentVideoIndex + 1 >= videoPlaylist.length && isAutoAdvance && videoRepeatMode === 0) {
+                    return -1;
+                }
+                return (currentVideoIndex + 1) % videoPlaylist.length;
+            }
+
+            function nextVideoTrack(isAutoAdvance = false) {
                 if (videoPlaylist.length === 0) return;
-                currentVideoIndex = (currentVideoIndex + 1) % videoPlaylist.length;
+                const nextIdx = pickVideoNextIndex(isAutoAdvance);
+                if (nextIdx < 0) {
+                    setVideoPlayingState(false);
+                    return;
+                }
+                currentVideoIndex = nextIdx;
+                if (videoPlaylist.length === 1 && videoRepeatMode === 2) {
+                    video.currentTime = 0;
+                    playVideoSafe();
+                    return;
+                }
                 loadVideoTrack(currentVideoIndex, true);
             }
 
             function prevVideoTrack() {
                 if (videoPlaylist.length === 0) return;
-                currentVideoIndex = (currentVideoIndex - 1 + videoPlaylist.length) % videoPlaylist.length;
+                if (videoPlaylist.length === 1) {
+                    video.currentTime = 0;
+                    playVideoSafe();
+                    return;
+                }
+                if (videoShuffle) {
+                    const candidates = videoPlaylist.map((_, idx) => idx).filter((idx) => idx !== currentVideoIndex);
+                    const pool = candidates.length > 0 ? candidates : videoPlaylist.map((_, idx) => idx);
+                    currentVideoIndex = pool[Math.floor(Math.random() * pool.length)];
+                } else {
+                    currentVideoIndex = (currentVideoIndex - 1 + videoPlaylist.length) % videoPlaylist.length;
+                }
                 loadVideoTrack(currentVideoIndex, true);
             }
 
@@ -4365,7 +5506,7 @@
                 setFullscreenControlsVisible(true);
             });
             fsNextBtn?.addEventListener("click", () => {
-                nextVideoTrack();
+                nextVideoTrack(false);
                 setFullscreenControlsVisible(true);
             });
             fsMuteBtn?.addEventListener("click", () => {
@@ -4392,11 +5533,11 @@
                     toggleVideoPlay();
                 }
             });
-            videoNextBtn.addEventListener("click", nextVideoTrack);
+            videoNextBtn.addEventListener("click", () => nextVideoTrack(false));
             videoPrevBtn.addEventListener("click", prevVideoTrack);
             video.addEventListener("ended", () => {
                 clearStallTimer();
-                nextVideoTrack();
+                nextVideoTrack(true);
             });
             video.addEventListener("play", () => setVideoPlayingState(true));
             video.addEventListener("pause", () => setVideoPlayingState(false));
@@ -4454,14 +5595,18 @@
                 const files = Array.from(event.target.files || []);
                 if (files.length === 0) return;
 
-                while (videoPlaylist.length > 0) {
-                    const old = videoPlaylist.pop();
-                    if (old?.file?.startsWith("blob:")) URL.revokeObjectURL(old.file);
-                }
+                allVideoTracks = allVideoTracks.filter((v) => {
+                    if ((v.playlistId || "default-video") === activeVideoPlaylistId) {
+                        if (v?.file?.startsWith("blob:")) URL.revokeObjectURL(v.file);
+                        return false;
+                    }
+                    return true;
+                });
 
                 files.forEach((file) => {
-                    videoPlaylist.push(hydrateVideoRecord({
+                    allVideoTracks.push(hydrateVideoRecord({
                         id: `vid-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                        playlistId: activeVideoPlaylistId,
                         title: file.name.replace(/\.[^/.]+$/, ""),
                         fileBlob: file
                     }));
@@ -4507,13 +5652,51 @@
 
             // --- Hydrate Entire App State from IndexedDB on Launch ---
             (async function bootstrapFromIndexedDB() {
+                await LyricsVault.loadAllIntoMemory();
+
                 const savedDarkMode = Boolean(await MediaDB.getSetting("darkModeEnabled", false));
                 applyDarkMode(savedDarkMode, false);
+
+                lockscreenPermissionGranted = Boolean(await MediaDB.getSetting("lockscreenPermissionGranted", false));
+                lockscreenOverlayEnabled = Boolean(await MediaDB.getSetting("lockscreenOverlayEnabled", false));
+                if (lockscreenOverlayEnabled && !lockscreenPermissionGranted) {
+                    lockscreenOverlayEnabled = false;
+                }
+                syncLockscreenSettingsUI();
 
                 const lastSeenVersion = await MediaDB.getSetting("lastSeenAppVersion", null);
                 if (lastSeenVersion !== CURRENT_APP_VERSION) {
                     openUpdateNotesModal(lastSeenVersion);
                 }
+
+                musicShuffle = Boolean(await MediaDB.getSetting("musicShuffle", false));
+                const savedMusicRepeat = await MediaDB.getSetting("musicRepeatMode", 0);
+                musicRepeatMode = typeof savedMusicRepeat === "number" ? savedMusicRepeat : 0;
+
+                videoShuffle = Boolean(await MediaDB.getSetting("videoShuffle", false));
+                const savedVideoRepeat = await MediaDB.getSetting("videoRepeatMode", 0);
+                videoRepeatMode = typeof savedVideoRepeat === "number" ? savedVideoRepeat : 0;
+                syncShuffleAndRepeatUI();
+
+                const savedMusicPlaylists = await MediaDB.getSetting("musicPlaylists", null);
+                if (Array.isArray(savedMusicPlaylists) && savedMusicPlaylists.length > 0) {
+                    musicPlaylists = savedMusicPlaylists;
+                }
+                const savedActiveMusicPl = await MediaDB.getSetting("activeMusicPlaylistId", musicPlaylists[0].id);
+                activeMusicPlaylistId = musicPlaylists.some((p) => p.id === savedActiveMusicPl)
+                    ? savedActiveMusicPl
+                    : musicPlaylists[0].id;
+                renderMusicPlaylistSelector();
+
+                const savedVideoPlaylists = await MediaDB.getSetting("videoPlaylists", null);
+                if (Array.isArray(savedVideoPlaylists) && savedVideoPlaylists.length > 0) {
+                    videoPlaylists = savedVideoPlaylists;
+                }
+                const savedActiveVideoPl = await MediaDB.getSetting("activeVideoPlaylistId", videoPlaylists[0].id);
+                activeVideoPlaylistId = videoPlaylists.some((p) => p.id === savedActiveVideoPl)
+                    ? savedActiveVideoPl
+                    : videoPlaylists[0].id;
+                renderVideoPlaylistSelector();
 
                 const savedOverlayPerm = await MediaDB.getSetting("overlayPermission", "prompt");
                 if (savedOverlayPerm === "granted" || savedOverlayPerm === "denied") {
@@ -4533,6 +5716,9 @@
                 surroundEnabled = Boolean(await MediaDB.getSetting("videoSurround", false));
                 surroundToggleBtn?.classList.toggle("active", surroundEnabled);
 
+                musicSurroundEnabled = Boolean(await MediaDB.getSetting("musicSurroundEnabled", false));
+                syncMusicSurroundUI();
+
                 const savedNorm = await MediaDB.getSetting("videoNormalise", true);
                 normaliseEnabled = typeof savedNorm === "boolean" ? savedNorm : true;
                 normaliseToggleBtn?.classList.toggle("active", normaliseEnabled);
@@ -4541,32 +5727,27 @@
                 const savedVol = await MediaDB.getSetting("volumePct", 80);
                 applyVolumeGain(typeof savedVol === "number" ? savedVol : 80);
 
-                const savedCrossfade = await MediaDB.getSetting("crossfadeSeconds", 2.0);
-                crossfadeSeconds = typeof savedCrossfade === "number" ? savedCrossfade : 2.0;
-                crossfadeSlider.value = crossfadeSeconds;
-                crossfadeVal.textContent = `${crossfadeSeconds.toFixed(1)}s`;
-
-                const savedProfiles = await MediaDB.getSetting("deviceProfiles", null);
-                if (savedProfiles && typeof savedProfiles === "object") {
-                    deviceProfiles = { ...deviceProfiles, ...savedProfiles };
+                const savedPreset = await MediaDB.getSetting("eqPresetState", "flat");
+                const savedGains = await MediaDB.getSetting("eqGainsState", null);
+                if (typeof savedPreset === "string") eqPresetState = savedPreset;
+                if (Array.isArray(savedGains) && savedGains.length === 5) {
+                    eqGainsState = savedGains.map((v) => Number(v) || 0);
                 }
-                const savedDevId = await MediaDB.getSetting("currentDeviceId", "default-speaker");
-                if (deviceProfiles[savedDevId]) currentDeviceId = savedDevId;
-                renderDeviceProfileOptions();
-                applyProfileToEQ(currentDeviceId);
-                detectConnectedAudioDevices();
+                applyEQStateToUIAndFilters();
 
                 const storedSongs = await MediaDB.getAll(MediaDB.STORES.SONGS);
-                musicPlaylist = storedSongs.map(hydrateSongRecord);
+                allMusicTracks = storedSongs.map(hydrateSongRecord);
+                syncActiveMusicPlaylistView();
                 populateAlarmSongOptions();
                 if (musicPlaylist.length > 0) {
-                    loadMusicTrackById(musicPlaylist[0].id, null, false, false);
+                    loadMusicTrackById(musicPlaylist[0].id, null, false);
                 } else {
                     loadEmptyMusicState();
                 }
 
                 const storedVideos = await MediaDB.getAll(MediaDB.STORES.VIDEOS);
-                videoPlaylist = storedVideos.map(hydrateVideoRecord).filter((v) => v.file);
+                allVideoTracks = storedVideos.map(hydrateVideoRecord).filter((v) => v.file);
+                syncActiveVideoPlaylistView();
                 currentVideoIndex = 0;
                 loadVideoTrack(0, false);
             })();
