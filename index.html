@@ -199,13 +199,13 @@
         .permission-modal {
             position: fixed;
             inset: 0;
-            background: rgba(16, 8, 47, 0.8);
+            background: rgba(16, 8, 47, 0.82);
             backdrop-filter: blur(6px);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
-            z-index: 70;
+            z-index: 95;
         }
 
         .permission-modal[hidden] {
@@ -441,11 +441,12 @@
             background: #2b1055;
         }
 
-        /* Lockscreen Overlay */
+        /* Lockscreen Overlay (Light Mode & Dark Mode Supported) */
         .lockscreen-overlay {
             position: fixed;
             inset: 0;
-            background: #090314;
+            background: linear-gradient(160deg, #3b0764 0%, #5b147a 55%, #2b1055 100%);
+            color: #ffffff;
             z-index: 90;
             display: flex;
             flex-direction: column;
@@ -459,13 +460,26 @@
             display: none;
         }
 
+        .lockscreen-badge {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid var(--cream);
+            color: var(--cream);
+        }
+
         .lockscreen-cover {
-            width: 190px;
-            height: 190px;
+            width: 196px;
+            height: 196px;
             border-radius: 1.5rem;
             object-fit: cover;
             border: 3px solid var(--cream);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            background: #2b1055;
         }
 
         .lockscreen-title {
@@ -473,7 +487,7 @@
             font-weight: 800;
             color: #ffffff;
             text-align: center;
-            max-width: 90%;
+            max-width: 92%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -489,11 +503,11 @@
 
         .lockscreen-controls button {
             position: relative;
-            width: 52px;
-            height: 52px;
+            width: 54px;
+            height: 54px;
             border-radius: 999px;
             border: 2px solid var(--cream);
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.16);
             color: #ffffff;
             font-size: 1.15rem;
             cursor: pointer;
@@ -503,9 +517,9 @@
         }
 
         .lockscreen-controls button.lockscreen-play-btn {
-            width: 64px;
-            height: 64px;
-            font-size: 1.4rem;
+            width: 66px;
+            height: 66px;
+            font-size: 1.45rem;
             background: var(--cream);
             color: #2b1055;
         }
@@ -1743,7 +1757,8 @@
         body.dark-mode-active .inline-inputs select,
         body.dark-mode-active .dsp-row select,
         body.dark-mode-active .hw-badge,
-        body.dark-mode-active .ios-install-banner button {
+        body.dark-mode-active .ios-install-banner button,
+        body.dark-mode-active .lockscreen-badge {
             background: #000000;
             color: #b8b8b8;
             border-color: #6e6e6e;
@@ -1809,6 +1824,7 @@
         body.dark-mode-active span,
         body.dark-mode-active label,
         body.dark-mode-active #video-title,
+        body.dark-mode-active #lockscreen-title,
         body.dark-mode-active .lyric-line,
         body.dark-mode-active .lyrics-empty,
         body.dark-mode-active .lyrics-hint {
@@ -2325,9 +2341,9 @@
                         <div class="settings-item-info">
                             <span class="settings-item-title">Lockscreen Overlay</span>
                             <span class="settings-item-desc">
-                                Show V-Player's lockscreen overlay when you leave the app or lock your phone so you can control playback without unlocking. Off by default.
+                                Requires "Display over other apps" / "Draw over lockscreen" permission to display playback controls and song updates on the lockscreen without unlocking.
                             </span>
-                            <span id="lockscreen-permission-status" class="settings-status-pill">Status: OFF (System lockscreen controls active)</span>
+                            <span id="lockscreen-permission-status" class="settings-status-pill">Status: OFF (Permission not granted)</span>
                         </div>
                         <label class="toggle-switch" aria-label="Lockscreen Overlay ON/OFF">
                             <input type="checkbox" id="lockscreen-overlay-toggle">
@@ -2365,25 +2381,26 @@
         </section>
     </div>
 
-    <!-- Lockscreen Overlay Permission Prompt -->
+    <!-- Lockscreen Overlay Permission Prompt ("Display over other apps" / "Draw over lockscreen") -->
     <div id="lockscreen-permission-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="lockscreen-perm-title" hidden>
         <div class="permission-card">
             <h3 id="lockscreen-perm-title">
                 <i class="fa-solid fa-lock"></i>
-                <span>Allow Lockscreen Overlay Permission?</span>
+                <span>Allow "Display over other apps" / "Draw over lockscreen"?</span>
             </h3>
             <p>
-                <strong>Why this permission is needed:</strong> Lockscreen Overlay needs permission to display V-Player's playback controls above your lockscreen/background session so you can play, pause, skip tracks, toggle Shuffle/Repeat, and see track updates without unlocking your phone.
+                <strong>Why this permission is required:</strong> V-Player needs "Display over other apps" / "Draw over lockscreen" permission so the Lockscreen Overlay can draw over your lockscreen and background session with the song cover, song title, Play/Pause, Next, Previous, Shuffle, and Repeat controls—without unlocking your phone.
             </p>
             <div class="permission-actions">
                 <button type="button" id="deny-lockscreen-perm" class="btn-deny">Keep OFF</button>
-                <button type="button" id="grant-lockscreen-perm" class="btn-allow">Allow &amp; Turn ON</button>
+                <button type="button" id="grant-lockscreen-perm" class="btn-allow">Grant Permission &amp; Turn ON</button>
             </div>
         </div>
     </div>
 
-    <!-- Minimal Lockscreen Overlay -->
-    <div id="lockscreen-overlay" class="lockscreen-overlay" role="dialog" aria-modal="true" aria-label="V-Player Lockscreen Controls" hidden>
+    <!-- Lockscreen Overlay -->
+    <div id="lockscreen-overlay" class="lockscreen-overlay" role="dialog" aria-modal="false" aria-label="V-Player Lockscreen Controls" hidden>
+        <span class="lockscreen-badge"><i class="fa-solid fa-lock"></i> Lockscreen Overlay</span>
         <img id="lockscreen-cover" class="lockscreen-cover" src="" alt="Album Cover">
         <p id="lockscreen-title" class="lockscreen-title">No Song Selected</p>
         <div class="lockscreen-controls">
@@ -2498,20 +2515,20 @@
         const CURRENT_APP_VERSION = "9.0";
         const VERSION_CHANGELOG = [
             {
+                version: "9.0.8",
+                title: "v9.0.8 — Lockscreen Overlay Reliability & Controls Fix",
+                items: [
+                    "Fixed Lockscreen Overlay so it appears when leaving the app or locking the phone, showing song cover, title, Play/Pause, Next, Previous, Shuffle, and Repeat.",
+                    "Enabled live lockscreen controls for Play/Pause, Next, Previous, Shuffle, and Repeat without unlocking.",
+                    "Ensured song changes update cover and title smoothly without pausing playback, and added full Light Mode + Dark Mode support."
+                ]
+            },
+            {
                 version: "9.0.7",
                 title: "v9.0.7 — What's New Moved to Settings",
                 items: [
                     "Moved What's New into Settings alongside Dark Mode, Lockscreen Overlay, and Force Update.",
                     "Removed What's New from the Music Player screen to keep playback controls focused."
-                ]
-            },
-            {
-                version: "9.0.6",
-                title: "v9.0.6 — Permanent Lyrics, Surround Sound & Clean EQ",
-                items: [
-                    "Saved lyrics permanently per song in dedicated storage so they stay intact across track changes, restarts, and updates.",
-                    "Removed Crossfade from the entire app.",
-                    "Added Surround Sound to the Music Player controls while keeping full compatibility with EQ and Bass."
                 ]
             }
         ];
@@ -2819,11 +2836,12 @@
                     darkModeSwitch.checked = darkModeEnabled;
                 }
                 if (darkModeStatus) {
-                    darkModeStatus.textContent = darkModeEnabled ? "Status: ON (True Black active)" : "Status: OFF";
+                    darkModeStatus.textContent = darkModeEnabled ? "Status: ON (True Black active)" : "Status: OFF (Light / Theme mode)";
                 }
                 if (persist) {
                     MediaDB.setSetting("darkModeEnabled", darkModeEnabled).catch(() => {});
                 }
+                updateLockscreenOverlayContent();
             }
 
             darkModeSwitch?.addEventListener("change", () => {
@@ -3041,24 +3059,24 @@
 
             function syncLockscreenSettingsUI() {
                 if (lockscreenToggleInput) {
-                    lockscreenToggleInput.checked = Boolean(lockscreenOverlayEnabled);
+                    lockscreenToggleInput.checked = Boolean(lockscreenOverlayEnabled && lockscreenPermissionGranted);
                 }
                 if (lockscreenStatusLabel) {
-                    if (!lockscreenOverlayEnabled) {
-                        lockscreenStatusLabel.textContent = "Status: OFF (System lockscreen controls active)";
-                    } else if (!lockscreenPermissionGranted) {
-                        lockscreenStatusLabel.textContent = "Status: ON (Awaiting lockscreen permission)";
+                    if (!lockscreenPermissionGranted) {
+                        lockscreenStatusLabel.textContent = "Status: OFF (Display over other apps / lockscreen permission needed)";
+                    } else if (!lockscreenOverlayEnabled) {
+                        lockscreenStatusLabel.textContent = "Status: OFF (Permission granted)";
                     } else {
-                        lockscreenStatusLabel.textContent = "Status: ON (Lockscreen overlay active when locked/background)";
+                        lockscreenStatusLabel.textContent = "Status: ON (Lockscreen overlay active when locked / backgrounded)";
                     }
                 }
-                if (!lockscreenOverlayEnabled && lockscreenOverlayEl) {
+                if ((!lockscreenOverlayEnabled || !lockscreenPermissionGranted) && lockscreenOverlayEl) {
                     lockscreenOverlayEl.hidden = true;
                 }
             }
 
             async function setLockscreenOverlayEnabled(enabled, persist = true) {
-                lockscreenOverlayEnabled = Boolean(enabled);
+                lockscreenOverlayEnabled = Boolean(enabled) && Boolean(lockscreenPermissionGranted);
                 syncLockscreenSettingsUI();
                 if (persist) {
                     await MediaDB.setSetting("lockscreenOverlayEnabled", lockscreenOverlayEnabled).catch(() => {});
@@ -3089,6 +3107,7 @@
 
             denyLockscreenPermBtn?.addEventListener("click", async () => {
                 lockscreenPermissionGranted = false;
+                await MediaDB.setSetting("lockscreenPermissionGranted", false).catch(() => {});
                 if (lockscreenPermModal) lockscreenPermModal.hidden = true;
                 await setLockscreenOverlayEnabled(false, true);
             });
@@ -3667,7 +3686,9 @@
             const cancelLyricsBtn = document.getElementById("cancel-lyrics-btn");
 
             function isBackgroundSession() {
-                return document.visibilityState === "hidden" || (typeof document.hasFocus === "function" && !document.hasFocus());
+                const hiddenByVisibility = document.visibilityState === "hidden";
+                const hiddenByFocus = typeof document.hasFocus === "function" && !document.hasFocus();
+                return hiddenByVisibility || hiddenByFocus;
             }
 
             function hasActiveMusicSession() {
@@ -3679,11 +3700,14 @@
 
             function updateLockscreenOverlayContent() {
                 const track = getCurrentTrack();
-                if (lockscreenCoverEl) {
-                    lockscreenCoverEl.src = (track && track.cover) ? track.cover : DEFAULT_COVER;
+                const coverSrc = (track && track.cover) ? track.cover : DEFAULT_COVER;
+                const trackTitle = (track && track.title) ? track.title : "No Song Selected";
+
+                if (lockscreenCoverEl && lockscreenCoverEl.src !== coverSrc) {
+                    lockscreenCoverEl.src = coverSrc;
                 }
                 if (lockscreenTitleEl) {
-                    lockscreenTitleEl.textContent = (track && track.title) ? track.title : "No Song Selected";
+                    lockscreenTitleEl.textContent = trackTitle;
                 }
                 const isPlaying = Boolean(track && !track.isWebLink && audioDeck && !audioDeck.paused && !userPaused);
                 if (lockscreenPlayBtn) {
@@ -3707,27 +3731,32 @@
             }
 
             lockscreenPlayBtn?.addEventListener("click", (e) => {
+                e.preventDefault();
                 e.stopPropagation();
                 toggleMusicPlay();
                 updateLockscreenOverlayContent();
             });
             lockscreenPrevBtn?.addEventListener("click", (e) => {
+                e.preventDefault();
                 e.stopPropagation();
                 prevMusicTrack();
                 updateLockscreenOverlayContent();
             });
             lockscreenNextBtn?.addEventListener("click", (e) => {
+                e.preventDefault();
                 e.stopPropagation();
                 nextMusicTrack(false);
                 updateLockscreenOverlayContent();
             });
             lockscreenShuffleBtn?.addEventListener("click", async (e) => {
+                e.preventDefault();
                 e.stopPropagation();
                 musicShuffle = !musicShuffle;
                 syncShuffleAndRepeatUI();
                 await MediaDB.setSetting("musicShuffle", musicShuffle);
             });
             lockscreenRepeatBtn?.addEventListener("click", async (e) => {
+                e.preventDefault();
                 e.stopPropagation();
                 musicRepeatMode = (musicRepeatMode + 1) % 3;
                 syncShuffleAndRepeatUI();
@@ -4074,7 +4103,7 @@
                 }
             }
 
-            document.addEventListener("visibilitychange", () => {
+            function handleBackgroundOrLockState() {
                 if (
                     videoEl &&
                     videoEl.src &&
@@ -4086,14 +4115,18 @@
                 }
                 resumeBackgroundAudioIfNeeded();
                 updateLockscreenOverlayVisibilityAndContent();
-            });
+            }
 
-            window.addEventListener("pagehide", () => {
+            document.addEventListener("visibilitychange", handleBackgroundOrLockState);
+            window.addEventListener("blur", () => {
+                setTimeout(handleBackgroundOrLockState, 60);
+            });
+            window.addEventListener("pagehide", handleBackgroundOrLockState);
+            window.addEventListener("focus", () => {
                 resumeBackgroundAudioIfNeeded();
                 updateLockscreenOverlayVisibilityAndContent();
             });
-
-            window.addEventListener("focus", () => {
+            window.addEventListener("pageshow", () => {
                 resumeBackgroundAudioIfNeeded();
                 updateLockscreenOverlayVisibilityAndContent();
             });
@@ -4489,6 +4522,7 @@
                         coverDisplay.src = track.cover || DEFAULT_COVER;
                         musicProgressBar.value = 0;
                         setSongLoadingState(true);
+                        updateLockscreenOverlayContent();
 
                         audioDeck.src = track.file;
                         audioDeck.currentTime = 0;
