@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>V-Player App v10.0</title>
+    <title>V-Player App v11.0</title>
 
     <!-- PWA & Mobile App Meta Tags -->
     <meta name="theme-color" content="#5b147a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="V-Player v10.0">
+    <meta name="apple-mobile-web-app-title" content="V-Player v11.0">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./icon-192.png">
 
@@ -70,7 +70,7 @@
             to { transform: rotate(360deg); }
         }
 
-        /* First-Time Profile Setup Screen */
+        /* First-Time Profile Setup & Firebase Auth Screen */
         .welcome-screen {
             position: fixed;
             inset: 0;
@@ -91,8 +91,8 @@
 
         .welcome-card {
             width: 100%;
-            max-width: 440px;
-            background: rgba(26, 9, 54, 0.94);
+            max-width: 450px;
+            background: rgba(26, 9, 54, 0.95);
             backdrop-filter: blur(14px);
             border: 3px solid var(--cream);
             border-radius: 1.75rem;
@@ -102,7 +102,7 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 12px;
+            gap: 11px;
         }
 
         .welcome-badge {
@@ -120,29 +120,85 @@
         }
 
         .welcome-title {
-            font-size: clamp(1.45rem, 5.5vw, 1.8rem);
+            font-size: clamp(1.4rem, 5.2vw, 1.75rem);
             font-weight: 900;
             color: var(--cream);
             line-height: 1.2;
         }
 
         .welcome-prompt {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: #ffffff;
             line-height: 1.35;
+        }
+
+        .auth-mode-tabs {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.34);
+            padding: 5px;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 222, 179, 0.45);
+        }
+
+        .auth-tab-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            background: transparent;
+            color: #ffffff;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .auth-tab-btn.active {
+            background: var(--cream);
+            color: #2b1055;
+        }
+
+        .auth-error-banner {
+            width: 100%;
+            background: rgba(220, 38, 38, 0.24);
+            border: 1.5px solid #fca5a5;
+            color: #fecaca;
+            border-radius: 0.9rem;
+            padding: 8px 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-align: left;
+            line-height: 1.35;
+        }
+
+        .auth-error-banner[hidden] {
+            display: none;
+        }
+
+        .auth-form-stack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .auth-form-stack[hidden] {
+            display: none;
         }
 
         .setup-field {
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
             text-align: left;
         }
 
         .setup-label {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 800;
             color: var(--cream);
         }
@@ -154,19 +210,19 @@
             background: rgba(0, 0, 0, 0.3);
             border: 1px solid rgba(245, 222, 179, 0.45);
             border-radius: 1.1rem;
-            padding: 10px 12px;
+            padding: 9px 11px;
         }
 
         .avatar-circle-preview {
-            width: 58px;
-            height: 58px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
             border: 2px solid var(--cream);
             background: rgba(91, 20, 122, 0.85);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.7rem;
+            font-size: 1.65rem;
             overflow: hidden;
             flex-shrink: 0;
         }
@@ -193,13 +249,13 @@
         }
 
         .avatar-emoji-btn {
-            width: 30px;
-            height: 30px;
+            width: 29px;
+            height: 29px;
             border-radius: 50%;
             border: 1px solid rgba(245, 222, 179, 0.5);
             background: rgba(255, 255, 255, 0.12);
             color: #fff;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -220,7 +276,7 @@
             border: 2px solid var(--cream);
             background: rgba(0, 0, 0, 0.42);
             color: #ffffff;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: 600;
             outline: none;
         }
@@ -251,12 +307,13 @@
         .welcome-actions {
             width: 100%;
             display: flex;
-            gap: 10px;
+            flex-direction: column;
+            gap: 8px;
             margin-top: 4px;
         }
 
         .welcome-primary-btn {
-            flex: 1.4;
+            width: 100%;
             background: linear-gradient(135deg, #f5deb3, #ffd166);
             color: #2b1055;
             border: none;
@@ -272,14 +329,19 @@
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
         }
 
+        .welcome-primary-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
         .welcome-skip-btn {
-            flex: 1;
+            width: 100%;
             background: rgba(255, 255, 255, 0.14);
             color: #ffffff;
             border: 1.5px solid var(--cream);
             border-radius: 999px;
-            padding: 11px 16px;
-            font-size: 0.9rem;
+            padding: 10px 16px;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -405,36 +467,18 @@
         }
 
         @keyframes splashLetterIn {
-            0% {
-                opacity: 0;
-                transform: translateY(14px) scale(0.92);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         @keyframes splashVersionIn {
-            0% {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes splashPulseBar {
-            0%, 100% {
-                transform: scaleY(0.35);
-                opacity: 0.65;
-            }
-            50% {
-                transform: scaleY(1.85);
-                opacity: 1;
-            }
+            0%, 100% { transform: scaleY(0.35); opacity: 0.65; }
+            50% { transform: scaleY(1.85); opacity: 1; }
         }
 
         body.dark-mode-active .welcome-screen {
@@ -454,12 +498,14 @@
         body.dark-mode-active .welcome-skip-btn,
         body.dark-mode-active .avatar-picker-row,
         body.dark-mode-active .avatar-circle-preview,
-        body.dark-mode-active .avatar-emoji-btn {
+        body.dark-mode-active .avatar-emoji-btn,
+        body.dark-mode-active .auth-mode-tabs {
             background: #000000;
             color: #b8b8b8;
             border-color: #6e6e6e;
         }
 
+        body.dark-mode-active .auth-tab-btn.active,
         body.dark-mode-active .avatar-emoji-btn.selected,
         body.dark-mode-active .avatar-emoji-btn:hover {
             background: #8c8c8c;
@@ -662,6 +708,7 @@
             justify-content: center;
             padding: 16px;
             z-index: 95;
+            overflow-y: auto;
         }
 
         .permission-modal[hidden] {
@@ -670,7 +717,7 @@
 
         .permission-card {
             width: 100%;
-            max-width: 420px;
+            max-width: 450px;
             background: #2b1055;
             border: 3px solid var(--cream);
             border-radius: 1.5rem;
@@ -679,6 +726,8 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+            max-height: 88dvh;
+            overflow-y: auto;
         }
 
         .permission-card h3 {
@@ -756,6 +805,25 @@
             cursor: pointer;
         }
 
+        .btn-danger {
+            background: rgba(220, 38, 38, 0.26);
+            color: #fecaca;
+            border: 1px solid #fca5a5;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
         /* My Profile View */
         .profile-card {
             width: 100%;
@@ -771,7 +839,7 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 14px;
+            gap: 13px;
         }
 
         .profile-hero-circle {
@@ -801,11 +869,32 @@
             color: var(--cream);
         }
 
+        .profile-username-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(245, 222, 179, 0.14);
+            border: 1px solid rgba(245, 222, 179, 0.55);
+            color: var(--cream);
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
         .profile-bio-text {
             max-width: 440px;
             font-size: 0.92rem;
             line-height: 1.45;
             color: rgba(255, 255, 255, 0.92);
+        }
+
+        .profile-action-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         .profile-stats-grid {
@@ -873,6 +962,109 @@
             color: #fff;
             font-size: 0.82rem;
             font-weight: 700;
+        }
+
+        /* Discover / Search Users Results */
+        .discover-results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 45vh;
+            overflow-y: auto;
+        }
+
+        .discover-user-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 1rem;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(245, 222, 179, 0.5);
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            color: #fff;
+        }
+
+        .discover-user-row:hover {
+            background: rgba(245, 222, 179, 0.2);
+        }
+
+        .discover-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--cream);
+            background: rgba(91, 20, 122, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .discover-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .discover-user-meta {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .discover-display-name {
+            font-weight: 800;
+            font-size: 0.94rem;
+            color: var(--cream);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .discover-handle {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .public-user-section {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(245, 222, 179, 0.45);
+            border-radius: 1rem;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            text-align: left;
+        }
+
+        .public-user-section h4 {
+            font-size: 0.88rem;
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .public-songs-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .public-songs-list li {
+            font-size: 0.84rem;
+            padding: 5px 9px;
+            border-radius: 0.65rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
         }
 
         /* Settings View */
@@ -2235,6 +2427,11 @@
         body.dark-mode-active .profile-playlists-box,
         body.dark-mode-active .profile-playlist-chip,
         body.dark-mode-active .profile-hero-circle,
+        body.dark-mode-active .profile-username-badge,
+        body.dark-mode-active .discover-user-row,
+        body.dark-mode-active .discover-avatar,
+        body.dark-mode-active .public-user-section,
+        body.dark-mode-active .public-songs-list li,
         body.dark-mode-active .header-profile-btn,
         body.dark-mode-active .settings-item,
         body.dark-mode-active .changelog-entry,
@@ -2327,7 +2524,9 @@
         body.dark-mode-active .volume-badge,
         body.dark-mode-active .progress-row,
         body.dark-mode-active .profile-name-heading,
-        body.dark-mode-active .profile-stat-value {
+        body.dark-mode-active .profile-stat-value,
+        body.dark-mode-active .discover-display-name,
+        body.dark-mode-active .public-user-section h4 {
             color: #c4c4c4;
         }
 
@@ -2420,77 +2619,149 @@
     </style>
 </head>
 <body>
-    <!-- First-Time Local Profile Setup Screen -->
+    <!-- Firebase Auth (Sign Up / Login) & Guest Mode Screen -->
     <div id="welcome-setup-screen" class="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-setup-title" hidden>
         <div class="welcome-card">
             <span class="welcome-badge">
                 <i class="fa-solid fa-compact-disc"></i>
-                <span>V-PLAYER v10.0</span>
+                <span>V-PLAYER v11.0</span>
             </span>
-            <h1 id="welcome-setup-title" class="welcome-title">Welcome to V-Player!</h1>
-            <p class="welcome-prompt">Set up your local profile — no account or login needed.</p>
+            <h1 id="welcome-setup-title" class="welcome-title">Welcome to V-Player</h1>
+            <p class="welcome-prompt">Create a real account to sync your profile & discover listeners, or continue as a Guest.</p>
 
-            <div class="setup-field">
-                <label for="welcome-name-input" class="setup-label">What should we call you?</label>
-                <input
-                    type="text"
-                    id="welcome-name-input"
-                    class="welcome-input"
-                    maxlength="40"
-                    placeholder="Display name (e.g. Vuyi)..."
-                    autocomplete="given-name"
-                >
+            <div class="auth-mode-tabs" role="tablist" aria-label="Account options">
+                <button type="button" id="tab-signup-btn" class="auth-tab-btn active" role="tab" aria-selected="true">Sign Up</button>
+                <button type="button" id="tab-login-btn" class="auth-tab-btn" role="tab" aria-selected="false">Login</button>
             </div>
 
-            <div class="setup-field">
-                <span class="setup-label">Choose a profile picture</span>
-                <div class="avatar-picker-row">
-                    <div id="setup-avatar-preview" class="avatar-circle-preview" aria-hidden="true">🎧</div>
-                    <div class="avatar-picker-controls">
-                        <button type="button" id="setup-upload-photo-btn" class="pill-btn">
-                            <i class="fa-solid fa-image"></i>
-                            <span>Upload Photo</span>
-                        </button>
-                        <div class="avatar-emoji-strip" id="setup-emoji-strip" aria-label="Choose avatar emoji">
-                            <button type="button" class="avatar-emoji-btn selected" data-emoji="🎧">🎧</button>
-                            <button type="button" class="avatar-emoji-btn" data-emoji="🎶">🎶</button>
-                            <button type="button" class="avatar-emoji-btn" data-emoji="🔥">🔥</button>
-                            <button type="button" class="avatar-emoji-btn" data-emoji="💜">💜</button>
-                            <button type="button" class="avatar-emoji-btn" data-emoji="🌟">🌟</button>
-                            <button type="button" class="avatar-emoji-btn" data-emoji="😎">😎</button>
+            <div id="auth-error-banner" class="auth-error-banner" role="alert" hidden></div>
+
+            <!-- SIGN UP FORM -->
+            <form id="signup-form" class="auth-form-stack" novalidate>
+                <div class="setup-field">
+                    <label for="signup-username-input" class="setup-label">Username (unique)</label>
+                    <input
+                        type="text"
+                        id="signup-username-input"
+                        class="welcome-input"
+                        maxlength="24"
+                        placeholder="e.g. vuyi_beats"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="setup-field">
+                    <label for="signup-displayname-input" class="setup-label">Display Name</label>
+                    <input
+                        type="text"
+                        id="signup-displayname-input"
+                        class="welcome-input"
+                        maxlength="40"
+                        placeholder="e.g. Vuyi"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="setup-field">
+                    <label for="signup-email-input" class="setup-label">Email (private)</label>
+                    <input
+                        type="email"
+                        id="signup-email-input"
+                        class="welcome-input"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="setup-field">
+                    <label for="signup-password-input" class="setup-label">Password (min 6 characters)</label>
+                    <input
+                        type="password"
+                        id="signup-password-input"
+                        class="welcome-input"
+                        placeholder="Create password..."
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="setup-field">
+                    <span class="setup-label">Profile Picture (optional)</span>
+                    <div class="avatar-picker-row">
+                        <div id="setup-avatar-preview" class="avatar-circle-preview" aria-hidden="true">🎧</div>
+                        <div class="avatar-picker-controls">
+                            <button type="button" id="setup-upload-photo-btn" class="pill-btn">
+                                <i class="fa-solid fa-image"></i>
+                                <span>Upload Photo</span>
+                            </button>
+                            <div class="avatar-emoji-strip" id="setup-emoji-strip" aria-label="Choose avatar emoji">
+                                <button type="button" class="avatar-emoji-btn selected" data-emoji="🎧">🎧</button>
+                                <button type="button" class="avatar-emoji-btn" data-emoji="🎶">🎶</button>
+                                <button type="button" class="avatar-emoji-btn" data-emoji="🔥">🔥</button>
+                                <button type="button" class="avatar-emoji-btn" data-emoji="💜">💜</button>
+                                <button type="button" class="avatar-emoji-btn" data-emoji="🌟">🌟</button>
+                                <button type="button" class="avatar-emoji-btn" data-emoji="😎">😎</button>
+                            </div>
                         </div>
                     </div>
+                    <input type="file" id="setup-photo-file-input" accept="image/*" hidden>
                 </div>
-                <input type="file" id="setup-photo-file-input" accept="image/*" hidden>
-            </div>
 
-            <div class="setup-field">
-                <label for="welcome-bio-input" class="setup-label">Tell us about you (optional)</label>
-                <textarea
-                    id="welcome-bio-input"
-                    class="welcome-textarea"
-                    rows="2"
-                    maxlength="140"
-                    placeholder='e.g. "I love Amapiano"'
-                ></textarea>
-            </div>
+                <div class="welcome-actions">
+                    <button type="submit" id="signup-submit-btn" class="welcome-primary-btn">
+                        <span>Create Account</span>
+                        <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </div>
+            </form>
 
-            <div class="welcome-actions">
-                <button type="button" id="welcome-skip-btn" class="welcome-skip-btn">Skip</button>
-                <button type="button" id="welcome-continue-btn" class="welcome-primary-btn">
-                    <span>Continue</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
-            </div>
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="auth-form-stack" hidden novalidate>
+                <div class="setup-field">
+                    <label for="login-email-input" class="setup-label">Email</label>
+                    <input
+                        type="email"
+                        id="login-email-input"
+                        class="welcome-input"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="setup-field">
+                    <label for="login-password-input" class="setup-label">Password</label>
+                    <input
+                        type="password"
+                        id="login-password-input"
+                        class="welcome-input"
+                        placeholder="Enter password..."
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="welcome-actions">
+                    <button type="submit" id="login-submit-btn" class="welcome-primary-btn">
+                        <span>Login</span>
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                    </button>
+                </div>
+            </form>
+
+            <button type="button" id="welcome-skip-btn" class="welcome-skip-btn">Continue as Guest</button>
         </div>
     </div>
 
     <!-- Opening Animation / Splash Screen -->
-    <div id="splash-screen" class="splash-screen" role="status" aria-live="polite" aria-label="Opening V-Player v10.0">
+    <div id="splash-screen" class="splash-screen" role="status" aria-live="polite" aria-label="Opening V-Player v11.0">
         <div class="splash-center">
             <div id="splash-title" class="splash-title" aria-label="V-PLAYER"></div>
             <div id="splash-welcome-text" class="splash-welcome-text" hidden></div>
-            <div class="splash-version">v10.0</div>
+            <div class="splash-version">v11.0</div>
         </div>
         <div class="splash-visualizer" aria-hidden="true">
             <span class="splash-bar" style="--b:0;"></span>
@@ -2509,7 +2780,7 @@
             <button type="button" class="brand-btn" data-view="music">
                 <i class="fa-solid fa-compact-disc"></i>
                 <span>V-PLAYER</span>
-                <span class="version-tag">v10.0</span>
+                <span class="version-tag">v11.0</span>
             </button>
 
             <div class="nav-right">
@@ -2779,7 +3050,7 @@
                     <input type="file" id="cover-input" accept="image/*" hidden>
                 </div>
 
-                <!-- Permanent Per-Song Lyrics Panel (Paste, Save, Edit & Clear) -->
+                <!-- Permanent Per-Song Lyrics Panel -->
                 <aside class="lyrics-panel" id="lyrics-panel">
                     <div class="lyrics-header">
                         <h3>Lyrics</h3>
@@ -2901,12 +3172,23 @@
             <div class="profile-card">
                 <div id="profile-hero-circle" class="profile-hero-circle" aria-hidden="true">🎧</div>
                 <h2 id="profile-display-name" class="profile-name-heading">Guest</h2>
+                <span id="profile-username-badge" class="profile-username-badge">Guest Mode</span>
                 <p id="profile-bio-display" class="profile-bio-text">No bio set yet.</p>
 
-                <button type="button" id="edit-profile-btn" class="settings-action-btn">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <span>Edit Profile</span>
-                </button>
+                <div class="profile-action-row">
+                    <button type="button" id="edit-profile-btn" class="settings-action-btn">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Edit Profile</span>
+                    </button>
+                    <button type="button" id="discover-users-btn" class="settings-action-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search Users / Discover</span>
+                    </button>
+                    <button type="button" id="profile-auth-action-btn" class="settings-action-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Sign Up / Login</span>
+                    </button>
+                </div>
 
                 <div class="profile-stats-grid">
                     <div class="profile-stat-box">
@@ -2940,27 +3222,27 @@
                 <div class="settings-section" id="settings-general-section">
                     <div class="settings-item">
                         <div class="settings-item-info">
-                            <span class="settings-item-title">My Profile</span>
+                            <span id="settings-account-title" class="settings-item-title">Account: Guest Mode</span>
                             <span id="settings-profile-summary" class="settings-item-desc">
-                                View stats, playlists, picture, and bio.
+                                Sign in to sync your profile & public playlists to Firebase.
                             </span>
                         </div>
-                        <button type="button" id="open-profile-view-btn" class="settings-action-btn">
-                            <i class="fa-solid fa-user"></i>
-                            <span>My Profile</span>
+                        <button type="button" id="settings-auth-btn" class="settings-action-btn">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>Sign Up / Login</span>
                         </button>
                     </div>
 
                     <div class="settings-item">
                         <div class="settings-item-info">
-                            <span id="settings-your-name-label" class="settings-item-title">Your Name: Guest</span>
+                            <span class="settings-item-title">My Profile</span>
                             <span class="settings-item-desc">
-                                Personalize your V-Player opening screen greeting anytime.
+                                View stats, playlists, picture, bio, and discover other users.
                             </span>
                         </div>
-                        <button type="button" id="change-name-btn" class="settings-action-btn" title="Change your name">
-                            <i class="fa-solid fa-user-pen"></i>
-                            <span>Change Name</span>
+                        <button type="button" id="open-profile-view-btn" class="settings-action-btn">
+                            <i class="fa-solid fa-user"></i>
+                            <span>My Profile</span>
                         </button>
                     </div>
 
@@ -3036,7 +3318,7 @@
         </section>
     </div>
 
-    <!-- Edit Profile Modal -->
+    <!-- Edit Profile Modal (Includes Privacy Toggle: Make Playlists Public) -->
     <div id="edit-profile-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title" hidden>
         <div class="permission-card">
             <h3 id="edit-profile-title">
@@ -3088,9 +3370,75 @@
                 ></textarea>
             </div>
 
+            <div class="settings-item" style="padding:10px 12px;">
+                <div class="settings-item-info">
+                    <span class="settings-item-title" style="font-size:0.9rem;">Make Playlists Public</span>
+                    <span class="settings-item-desc" style="font-size:0.78rem;">
+                        When ON, other users can see your playlists & favourite songs. Private playlists stay hidden when OFF.
+                    </span>
+                </div>
+                <label class="toggle-switch" aria-label="Make Playlists Public ON/OFF">
+                    <input type="checkbox" id="edit-public-playlists-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
             <div class="permission-actions">
                 <button type="button" id="cancel-edit-profile-btn" class="btn-deny">Cancel</button>
                 <button type="button" id="save-edit-profile-btn" class="btn-allow">Save Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Users / Discover Modal -->
+    <div id="discover-users-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="discover-modal-title" hidden>
+        <div class="permission-card">
+            <h3 id="discover-modal-title">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Discover V-Player Users</span>
+            </h3>
+            <div class="inline-inputs">
+                <input
+                    type="search"
+                    id="discover-search-input"
+                    placeholder="Search by @username or display name..."
+                    style="flex:1; padding:9px 13px; border-radius:999px; border:1px solid var(--cream); background:rgba(0,0,0,0.42); color:#fff; font-size:0.9rem; outline:none;"
+                >
+                <button type="button" id="discover-search-submit-btn" class="btn-allow">Search</button>
+            </div>
+            <p id="discover-status-text" style="font-size:0.82rem; color:var(--cream);">Type a username or display name to search.</p>
+            <div id="discover-results-list" class="discover-results-list"></div>
+            <div class="permission-actions">
+                <button type="button" id="close-discover-modal-btn" class="btn-deny">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Another User's Public Profile Modal -->
+    <div id="other-user-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="other-user-name" hidden>
+        <div class="permission-card" style="text-align:center; align-items:center;">
+            <div id="other-user-avatar" class="profile-hero-circle" style="width:86px; height:86px; font-size:2.4rem;">🎧</div>
+            <h3 id="other-user-name" style="justify-content:center; font-size:1.25rem;">User</h3>
+            <span id="other-user-handle" class="profile-username-badge">@user</span>
+            <p id="other-user-bio" class="profile-bio-text">No bio yet.</p>
+
+            <button type="button" id="other-user-follow-btn" class="btn-allow">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Follow</span>
+            </button>
+
+            <div class="public-user-section" style="width:100%;">
+                <h4><i class="fa-solid fa-list-ul"></i> Public Playlists</h4>
+                <div id="other-user-playlists" class="profile-playlist-chips"></div>
+            </div>
+
+            <div class="public-user-section" style="width:100%;">
+                <h4><i class="fa-solid fa-heart" style="color:#ff4d6d;"></i> Public Favourite Songs</h4>
+                <ul id="other-user-songs" class="public-songs-list"></ul>
+            </div>
+
+            <div class="permission-actions" style="width:100%;">
+                <button type="button" id="close-other-user-btn" class="btn-deny">Back</button>
             </div>
         </div>
     </div>
@@ -3121,7 +3469,7 @@
         <div class="permission-card">
             <h3 id="update-notes-title">
                 <i class="fa-solid fa-sparkles"></i>
-                <span id="update-notes-heading">V-Player Updated to v10.0</span>
+                <span id="update-notes-heading">V-Player Updated to v11.0</span>
             </h3>
             <p>Here are the latest updates and bug fixes in V-Player:</p>
             <div id="update-notes-body" class="changelog-scroll"></div>
@@ -3192,16 +3540,59 @@
         <span class="material-symbols-outlined">arrow_upward</span>
     </a>
 
-    <script>
-        const CURRENT_APP_VERSION = "10.0";
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            runTransaction,
+            collection,
+            getDocs,
+            query,
+            limit,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAoC2ZvqAHPIgA4LghgqTBmY3MnH_eKznI",
+            authDomain: "v-player-ca98c.firebaseapp.com",
+            projectId: "v-player-ca98c",
+            storageBucket: "v-player-ca98c.firebasestorage.app",
+            messagingSenderId: "66700371765",
+            appId: "1:66700371765:web:ba25688d4ab742009d4e7c",
+            measurementId: "G-W4R3CEEJR6"
+        };
+
+        const firebaseApp = initializeApp(firebaseConfig);
+        const firebaseAuth = getAuth(firebaseApp);
+        const firestoreDb = getFirestore(firebaseApp);
+
+        const CURRENT_APP_VERSION = "11.0";
         const VERSION_CHANGELOG = [
+            {
+                version: "11.0",
+                title: "v11.0 — Real User Accounts (Firebase Auth & Firestore) + Discover Users",
+                items: [
+                    "Added Firebase Authentication (Sign Up with unique Username, Display Name, Email, Password, optional Profile Pic; Login; Logout; and Continue as Guest).",
+                    "Migrated existing Local Profile names (such as Vuyi) as the default Display Name during Sign Up while keeping all local songs and playlists safe.",
+                    "Added Firestore user profiles with privacy controls (Make Playlists Public ON/OFF) and Search Users / Discover to view other users' public profiles, playlists, and favourite songs."
+                ]
+            },
             {
                 version: "10.0",
                 title: "v10.0 — Local Profile System, My Profile Page & Personalized Splash",
                 items: [
-                    "Added first-time local profile setup (Display Name, Profile Picture upload or emoji avatar, optional Bio, Continue and Skip) with no login or backend required.",
-                    "Added My Profile page with large circular picture, display name, bio, live stats (songs, playlists, total play time), playlist chips, and Edit Profile.",
-                    "Added a header profile avatar button and updated the opening splash screen to greet \"Welcome, [Name]!\" or \"Welcome!\"."
+                    "Added local profile setup, My Profile stats page, header profile avatar button, and personalized welcome splash greeting."
                 ]
             }
         ];
@@ -3389,7 +3780,7 @@
             return { STORES, getAll, replaceAll, putLyricEntry, getSetting, setSetting };
         })();
 
-        // --- Permanent Per-Song Lyrics Vault (IndexedDB + localStorage Fallback) ---
+        // --- Permanent Per-Song Lyrics Vault ---
         const LyricsVault = (() => {
             const LS_PREFIX = "vplayer_permanent_lyrics_v1:";
             const cacheByKey = new Map();
@@ -3504,13 +3895,22 @@
             return { buildSongLyricsKey, loadAllIntoMemory, getLyricsForTrack, saveLyricsForTrack };
         })();
 
-        // --- Local Profile Storage (localStorage + IndexedDB Backup) ---
+        // --- Local Profile Storage (Preserves Option A Migration Data) ---
         const LocalProfileStore = (() => {
             const LS_PROFILE_KEY = "vplayer_local_profile_v1";
             const LS_PLAY_TIME_KEY = "vplayer_total_play_seconds_v1";
 
             function sanitizeText(raw, maxLen = 40) {
                 return String(raw || "").trim().replace(/\s+/g, " ").slice(0, maxLen);
+            }
+
+            function sanitizeUsername(raw) {
+                return String(raw || "")
+                    .trim()
+                    .toLowerCase()
+                    .replace(/^@+/, "")
+                    .replace(/[^a-z0-9._]/g, "")
+                    .slice(0, 24);
             }
 
             function readLocalProfile() {
@@ -3548,10 +3948,14 @@
                 } catch {}
 
                 const profile = {
+                    uid: typeof parsed?.uid === "string" ? parsed.uid : "",
+                    username: sanitizeUsername(parsed?.username || ""),
                     name: sanitizeText(parsed?.name || "", 40),
                     bio: sanitizeText(parsed?.bio || "", 140),
                     avatarType: parsed?.avatarType === "image" && typeof parsed?.avatarData === "string" ? "image" : "emoji",
                     avatarData: typeof parsed?.avatarData === "string" && parsed.avatarData ? parsed.avatarData : "🎧",
+                    publicPlaylistsEnabled: Boolean(parsed?.publicPlaylistsEnabled),
+                    guestDismissedAuth: Boolean(parsed?.guestDismissedAuth),
                     setupCompleted: Boolean(parsed?.setupCompleted),
                     showWelcome: parsed?.showWelcome !== undefined ? Boolean(parsed.showWelcome) : true
                 };
@@ -3566,10 +3970,14 @@
 
             async function saveProfile(profile) {
                 const clean = {
+                    uid: typeof profile.uid === "string" ? profile.uid : "",
+                    username: sanitizeUsername(profile.username || ""),
                     name: sanitizeText(profile.name, 40),
                     bio: sanitizeText(profile.bio, 140),
                     avatarType: profile.avatarType === "image" && typeof profile.avatarData === "string" ? "image" : "emoji",
                     avatarData: typeof profile.avatarData === "string" && profile.avatarData ? profile.avatarData : "🎧",
+                    publicPlaylistsEnabled: Boolean(profile.publicPlaylistsEnabled),
+                    guestDismissedAuth: Boolean(profile.guestDismissedAuth),
                     setupCompleted: Boolean(profile.setupCompleted),
                     showWelcome: Boolean(profile.showWelcome)
                 };
@@ -3595,7 +4003,222 @@
                 return safeSec;
             }
 
-            return { sanitizeText, loadAll, saveProfile, savePlaySeconds };
+            return { sanitizeText, sanitizeUsername, loadAll, saveProfile, savePlaySeconds };
+        })();
+
+        // --- Firebase Auth & Firestore Cloud Profile Service ---
+        const FirebaseAccountService = (() => {
+            function mapFirebaseError(err) {
+                if (!navigator.onLine) {
+                    return "No internet - please check connection";
+                }
+                const code = String(err?.code || "");
+                const msg = String(err?.message || "").toLowerCase();
+                if (code === "USERNAME_TAKEN" || msg.includes("username already taken")) {
+                    return "Username already taken";
+                }
+                if (code === "auth/network-request-failed" || msg.includes("network-request-failed") || msg.includes("offline")) {
+                    return "No internet - please check connection";
+                }
+                if (code === "auth/wrong-password" || code === "auth/invalid-credential") {
+                    return "Wrong password";
+                }
+                if (code === "auth/user-not-found") {
+                    return "No account found with that email";
+                }
+                if (code === "auth/email-already-in-use") {
+                    return "Email is already registered";
+                }
+                if (code === "auth/weak-password") {
+                    return "Password must be at least 6 characters";
+                }
+                if (code === "auth/invalid-email") {
+                    return "Please enter a valid email address";
+                }
+                return err?.message || "Authentication error. Please try again.";
+            }
+
+            function buildPublicSyncPayload(profile, playlists, tracks) {
+                const isPublic = Boolean(profile.publicPlaylistsEnabled);
+                const publicPlaylists = isPublic
+                    ? playlists.map((pl) => {
+                        const songs = tracks
+                            .filter((t) => (t.playlistId || "default-music") === pl.id)
+                            .map((t) => ({
+                                title: t.title || "Untitled",
+                                favorite: Boolean(t.favorite)
+                            }));
+                        return {
+                            id: pl.id,
+                            name: pl.name,
+                            songCount: songs.length,
+                            songs
+                        };
+                    })
+                    : [];
+
+                const publicFavoriteSongs = isPublic
+                    ? tracks
+                        .filter((t) => Boolean(t.favorite))
+                        .map((t) => ({ title: t.title || "Untitled" }))
+                    : [];
+
+                return {
+                    uid: profile.uid,
+                    username: profile.username,
+                    usernameLower: profile.username.toLowerCase(),
+                    displayName: profile.name || profile.username,
+                    displayNameLower: (profile.name || profile.username).toLowerCase(),
+                    bio: profile.bio || "",
+                    avatarType: profile.avatarType || "emoji",
+                    profilePicUrl: profile.avatarData || "🎧",
+                    publicPlaylistsEnabled: isPublic,
+                    publicPlaylists,
+                    publicFavoriteSongs,
+                    updatedAt: serverTimestamp()
+                };
+            }
+
+            async function signUpWithUniqueUsername({
+                email,
+                password,
+                username,
+                displayName,
+                bio,
+                avatarType,
+                avatarData,
+                publicPlaylistsEnabled,
+                playlists,
+                tracks
+            }) {
+                if (!navigator.onLine) {
+                    throw new Error("No internet - please check connection");
+                }
+
+                const cleanUsername = LocalProfileStore.sanitizeUsername(username);
+                if (!cleanUsername || cleanUsername.length < 3) {
+                    throw new Error("Username must be at least 3 letters or numbers");
+                }
+
+                // Pre-check uniqueness before creating Auth user
+                const usernameRef = doc(firestoreDb, "usernames", cleanUsername);
+                const existingSnap = await getDoc(usernameRef);
+                if (existingSnap.exists()) {
+                    const err = new Error("Username already taken");
+                    err.code = "USERNAME_TAKEN";
+                    throw err;
+                }
+
+                const cred = await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
+                const user = cred.user;
+                const cleanDisplayName = LocalProfileStore.sanitizeText(displayName || cleanUsername, 40);
+
+                try {
+                    await updateProfile(user, { displayName: cleanDisplayName });
+                } catch {}
+
+                const profileObj = {
+                    uid: user.uid,
+                    username: cleanUsername,
+                    name: cleanDisplayName,
+                    bio: LocalProfileStore.sanitizeText(bio || "", 140),
+                    avatarType: avatarType === "image" ? "image" : "emoji",
+                    avatarData: avatarData || "🎧",
+                    publicPlaylistsEnabled: Boolean(publicPlaylistsEnabled)
+                };
+
+                const userDocRef = doc(firestoreDb, "users", user.uid);
+                const publicPayload = buildPublicSyncPayload(profileObj, playlists, tracks);
+
+                try {
+                    await runTransaction(firestoreDb, async (tx) => {
+                        const takenDoc = await tx.get(usernameRef);
+                        if (takenDoc.exists()) {
+                            const err = new Error("Username already taken");
+                            err.code = "USERNAME_TAKEN";
+                            throw err;
+                        }
+                        tx.set(usernameRef, {
+                            uid: user.uid,
+                            username: cleanUsername,
+                            createdAt: serverTimestamp()
+                        });
+                        tx.set(userDocRef, {
+                            ...publicPayload,
+                            createdAt: serverTimestamp()
+                        });
+                    });
+                } catch (txErr) {
+                    // Roll back Auth user if username race condition occurred
+                    try {
+                        await user.delete();
+                    } catch {}
+                    throw txErr;
+                }
+
+                return profileObj;
+            }
+
+            async function loginWithEmail(email, password) {
+                if (!navigator.onLine) {
+                    throw new Error("No internet - please check connection");
+                }
+                const cred = await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
+                return cred.user;
+            }
+
+            async function fetchUserProfile(uid) {
+                if (!uid) return null;
+                const snap = await getDoc(doc(firestoreDb, "users", uid));
+                return snap.exists() ? snap.data() : null;
+            }
+
+            async function syncCurrentUserToFirestore(profile, playlists, tracks) {
+                if (!profile?.uid || !navigator.onLine) return;
+                const userDocRef = doc(firestoreDb, "users", profile.uid);
+                const payload = buildPublicSyncPayload(profile, playlists, tracks);
+                await setDoc(userDocRef, payload, { merge: true });
+            }
+
+            async function searchUsers(searchTerm, currentUid = "") {
+                if (!navigator.onLine) {
+                    throw new Error("No internet - please check connection");
+                }
+                const qText = String(searchTerm || "").trim().toLowerCase().replace(/^@+/, "");
+                const usersQuery = query(collection(firestoreDb, "users"), limit(50));
+                const snap = await getDocs(usersQuery);
+                const results = [];
+                snap.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (!data) return;
+                    if (currentUid && (data.uid === currentUid || docSnap.id === currentUid)) return;
+                    const uname = String(data.usernameLower || data.username || "").toLowerCase();
+                    const dname = String(data.displayNameLower || data.displayName || "").toLowerCase();
+                    if (!qText || uname.includes(qText) || dname.includes(qText)) {
+                        results.push({
+                            uid: data.uid || docSnap.id,
+                            username: data.username || "user",
+                            displayName: data.displayName || data.username || "V-Player Listener",
+                            bio: data.bio || "",
+                            avatarType: data.avatarType || (String(data.profilePicUrl || "").startsWith("data:image/") ? "image" : "emoji"),
+                            profilePicUrl: data.profilePicUrl || "🎧",
+                            publicPlaylistsEnabled: Boolean(data.publicPlaylistsEnabled),
+                            publicPlaylists: Array.isArray(data.publicPlaylists) ? data.publicPlaylists : [],
+                            publicFavoriteSongs: Array.isArray(data.publicFavoriteSongs) ? data.publicFavoriteSongs : []
+                        });
+                    }
+                });
+                return results;
+            }
+
+            return {
+                mapFirebaseError,
+                signUpWithUniqueUsername,
+                loginWithEmail,
+                fetchUserProfile,
+                syncCurrentUserToFirestore,
+                searchUsers
+            };
         })();
 
         function isMobileDevice() {
@@ -3607,9 +4230,21 @@
         // --- 3. Core App Logic ---
         document.addEventListener("DOMContentLoaded", () => {
             const welcomeScreenEl = document.getElementById("welcome-setup-screen");
-            const welcomeNameInput = document.getElementById("welcome-name-input");
-            const welcomeBioInput = document.getElementById("welcome-bio-input");
-            const welcomeContinueBtn = document.getElementById("welcome-continue-btn");
+            const tabSignupBtn = document.getElementById("tab-signup-btn");
+            const tabLoginBtn = document.getElementById("tab-login-btn");
+            const authErrorBanner = document.getElementById("auth-error-banner");
+            const signupForm = document.getElementById("signup-form");
+            const signupUsernameInput = document.getElementById("signup-username-input");
+            const signupDisplaynameInput = document.getElementById("signup-displayname-input");
+            const signupEmailInput = document.getElementById("signup-email-input");
+            const signupPasswordInput = document.getElementById("signup-password-input");
+            const signupSubmitBtn = document.getElementById("signup-submit-btn");
+
+            const loginForm = document.getElementById("login-form");
+            const loginEmailInput = document.getElementById("login-email-input");
+            const loginPasswordInput = document.getElementById("login-password-input");
+            const loginSubmitBtn = document.getElementById("login-submit-btn");
+
             const welcomeSkipBtn = document.getElementById("welcome-skip-btn");
             const setupAvatarPreview = document.getElementById("setup-avatar-preview");
             const setupUploadPhotoBtn = document.getElementById("setup-upload-photo-btn");
@@ -3619,6 +4254,7 @@
             const editProfileModal = document.getElementById("edit-profile-modal");
             const editProfileNameInput = document.getElementById("edit-profile-name-input");
             const editProfileBioInput = document.getElementById("edit-profile-bio-input");
+            const editPublicPlaylistsToggle = document.getElementById("edit-public-playlists-toggle");
             const editAvatarPreview = document.getElementById("edit-avatar-preview");
             const editUploadPhotoBtn = document.getElementById("edit-upload-photo-btn");
             const editPhotoFileInput = document.getElementById("edit-photo-file-input");
@@ -3630,17 +4266,37 @@
             const headerProfileContent = document.getElementById("header-profile-content");
             const profileHeroCircle = document.getElementById("profile-hero-circle");
             const profileDisplayName = document.getElementById("profile-display-name");
+            const profileUsernameBadge = document.getElementById("profile-username-badge");
             const profileBioDisplay = document.getElementById("profile-bio-display");
             const editProfileBtn = document.getElementById("edit-profile-btn");
+            const discoverUsersBtn = document.getElementById("discover-users-btn");
+            const profileAuthActionBtn = document.getElementById("profile-auth-action-btn");
             const statSongsCount = document.getElementById("stat-songs-count");
             const statPlaylistsCount = document.getElementById("stat-playlists-count");
             const statPlayTime = document.getElementById("stat-play-time");
             const profilePlaylistsList = document.getElementById("profile-playlists-list");
 
-            const settingsYourNameLabel = document.getElementById("settings-your-name-label");
+            const discoverUsersModal = document.getElementById("discover-users-modal");
+            const discoverSearchInput = document.getElementById("discover-search-input");
+            const discoverSearchSubmitBtn = document.getElementById("discover-search-submit-btn");
+            const discoverStatusText = document.getElementById("discover-status-text");
+            const discoverResultsList = document.getElementById("discover-results-list");
+            const closeDiscoverModalBtn = document.getElementById("close-discover-modal-btn");
+
+            const otherUserModal = document.getElementById("other-user-modal");
+            const otherUserAvatar = document.getElementById("other-user-avatar");
+            const otherUserName = document.getElementById("other-user-name");
+            const otherUserHandle = document.getElementById("other-user-handle");
+            const otherUserBio = document.getElementById("other-user-bio");
+            const otherUserFollowBtn = document.getElementById("other-user-follow-btn");
+            const otherUserPlaylists = document.getElementById("other-user-playlists");
+            const otherUserSongs = document.getElementById("other-user-songs");
+            const closeOtherUserBtn = document.getElementById("close-other-user-btn");
+
+            const settingsAccountTitle = document.getElementById("settings-account-title");
             const settingsProfileSummary = document.getElementById("settings-profile-summary");
+            const settingsAuthBtn = document.getElementById("settings-auth-btn");
             const openProfileViewBtn = document.getElementById("open-profile-view-btn");
-            const changeNameBtn = document.getElementById("change-name-btn");
             const showWelcomeToggle = document.getElementById("show-welcome-toggle");
             const showWelcomeStatus = document.getElementById("show-welcome-status");
 
@@ -3650,19 +4306,51 @@
             const openingAnimStatus = document.getElementById("opening-animation-status");
 
             let localProfile = {
+                uid: "",
+                username: "",
                 name: "",
                 bio: "",
                 avatarType: "emoji",
                 avatarData: "🎧",
+                publicPlaylistsEnabled: false,
+                guestDismissedAuth: false,
                 setupCompleted: false,
                 showWelcome: true
             };
+            let currentFirebaseUser = null;
             let totalPlaySeconds = 0;
             let draftSetupAvatar = { type: "emoji", data: "🎧" };
             let draftEditAvatar = { type: "emoji", data: "🎧" };
             let openingAnimationEnabled = true;
             let splashExitTimer = null;
             let splashHideTimer = null;
+            let initialBootHandled = false;
+            const followedUserIds = new Set();
+
+            function showAuthError(msg) {
+                if (!authErrorBanner) return;
+                if (!msg) {
+                    authErrorBanner.hidden = true;
+                    authErrorBanner.textContent = "";
+                } else {
+                    authErrorBanner.textContent = msg;
+                    authErrorBanner.hidden = false;
+                }
+            }
+
+            function switchAuthTab(mode) {
+                showAuthError("");
+                const isSignup = mode === "signup";
+                tabSignupBtn?.classList.toggle("active", isSignup);
+                tabSignupBtn?.setAttribute("aria-selected", String(isSignup));
+                tabLoginBtn?.classList.toggle("active", !isSignup);
+                tabLoginBtn?.setAttribute("aria-selected", String(!isSignup));
+                if (signupForm) signupForm.hidden = !isSignup;
+                if (loginForm) loginForm.hidden = isSignup;
+            }
+
+            tabSignupBtn?.addEventListener("click", () => switchAuthTab("signup"));
+            tabLoginBtn?.addEventListener("click", () => switchAuthTab("login"));
 
             function renderAvatarIntoContainer(container, avatarType, avatarData, altText = "Profile avatar") {
                 if (!container) return;
@@ -3712,22 +4400,55 @@
             }
 
             function syncProfileUI() {
+                const isLoggedIn = Boolean(currentFirebaseUser && localProfile.uid);
                 const displayName = localProfile.name || "Guest";
                 renderAvatarIntoContainer(headerProfileContent, localProfile.avatarType, localProfile.avatarData, displayName);
                 renderAvatarIntoContainer(profileHeroCircle, localProfile.avatarType, localProfile.avatarData, displayName);
 
                 if (profileDisplayName) profileDisplayName.textContent = displayName;
+                if (profileUsernameBadge) {
+                    if (isLoggedIn && localProfile.username) {
+                        const visTag = localProfile.publicPlaylistsEnabled ? "Public Playlists" : "Private Playlists";
+                        profileUsernameBadge.textContent = `@${localProfile.username} • ${visTag}`;
+                    } else {
+                        profileUsernameBadge.textContent = "Guest Mode (Local Only)";
+                    }
+                }
                 if (profileBioDisplay) {
                     profileBioDisplay.textContent = localProfile.bio || "No bio set yet.";
                 }
-                if (settingsYourNameLabel) {
-                    settingsYourNameLabel.textContent = `Your Name: ${displayName}`;
+
+                // Update Login / Logout buttons in My Profile & Settings
+                if (profileAuthActionBtn) {
+                    if (isLoggedIn) {
+                        profileAuthActionBtn.className = "btn-danger";
+                        profileAuthActionBtn.innerHTML = `<i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>`;
+                    } else {
+                        profileAuthActionBtn.className = "settings-action-btn";
+                        profileAuthActionBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i><span>Sign Up / Login</span>`;
+                    }
+                }
+
+                if (settingsAccountTitle) {
+                    settingsAccountTitle.textContent = isLoggedIn && localProfile.username
+                        ? `Account: @${localProfile.username} (${displayName})`
+                        : `Account: Guest Mode (${displayName})`;
                 }
                 if (settingsProfileSummary) {
-                    settingsProfileSummary.textContent = localProfile.bio
-                        ? `${displayName} • "${localProfile.bio}"`
-                        : `${displayName} • Local profile saved`;
+                    settingsProfileSummary.textContent = isLoggedIn
+                        ? `Signed in • Playlists are ${localProfile.publicPlaylistsEnabled ? "Public" : "Private"}.`
+                        : "Sign up or login with Firebase to sync your profile & discover users.";
                 }
+                if (settingsAuthBtn) {
+                    if (isLoggedIn) {
+                        settingsAuthBtn.className = "btn-danger";
+                        settingsAuthBtn.innerHTML = `<i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>`;
+                    } else {
+                        settingsAuthBtn.className = "settings-action-btn";
+                        settingsAuthBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i><span>Sign Up / Login</span>`;
+                    }
+                }
+
                 if (showWelcomeToggle) {
                     showWelcomeToggle.checked = Boolean(localProfile.showWelcome);
                 }
@@ -3754,13 +4475,45 @@
                 syncProfileStatsAndPlaylists();
             }
 
-            function readImageFileAsDataUrl(file, callback) {
+            async function syncCloudIfSignedIn() {
+                if (!currentFirebaseUser || !localProfile.uid) return;
+                try {
+                    await FirebaseAccountService.syncCurrentUserToFirestore(
+                        localProfile,
+                        musicPlaylists,
+                        allMusicTracks
+                    );
+                } catch {}
+            }
+
+            function compressImageFileToDataUrl(file, callback) {
                 if (!file) return;
                 const reader = new FileReader();
                 reader.onload = () => {
-                    if (typeof reader.result === "string") {
-                        callback(reader.result);
-                    }
+                    if (typeof reader.result !== "string") return;
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxSide = 220;
+                        let w = img.width || maxSide;
+                        let h = img.height || maxSide;
+                        if (w > maxSide || h > maxSide) {
+                            if (w >= h) {
+                                h = Math.round((h * maxSide) / w);
+                                w = maxSide;
+                            } else {
+                                w = Math.round((w * maxSide) / h);
+                                h = maxSide;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        callback(canvas.toDataURL("image/jpeg", 0.78));
+                    };
+                    img.onerror = () => callback(reader.result);
+                    img.src = reader.result;
                 };
                 reader.readAsDataURL(file);
             }
@@ -3792,7 +4545,7 @@
             setupUploadPhotoBtn?.addEventListener("click", () => setupPhotoFileInput?.click());
             setupPhotoFileInput?.addEventListener("change", (e) => {
                 const file = e.target.files && e.target.files[0];
-                readImageFileAsDataUrl(file, (dataUrl) => {
+                compressImageFileToDataUrl(file, (dataUrl) => {
                     draftSetupAvatar = { type: "image", data: dataUrl };
                     renderAvatarIntoContainer(setupAvatarPreview, "image", dataUrl, "Uploaded avatar");
                     highlightSelectedEmoji(setupEmojiStrip, draftSetupAvatar);
@@ -3809,7 +4562,7 @@
             editUploadPhotoBtn?.addEventListener("click", () => editPhotoFileInput?.click());
             editPhotoFileInput?.addEventListener("change", (e) => {
                 const file = e.target.files && e.target.files[0];
-                readImageFileAsDataUrl(file, (dataUrl) => {
+                compressImageFileToDataUrl(file, (dataUrl) => {
                     draftEditAvatar = { type: "image", data: dataUrl };
                     renderAvatarIntoContainer(editAvatarPreview, "image", dataUrl, "Uploaded avatar");
                     highlightSelectedEmoji(editEmojiStrip, draftEditAvatar);
@@ -3843,40 +4596,152 @@
                 }, 1400);
             }
 
-            function showFirstTimeSetupScreen() {
+            function openAuthScreen(defaultTab = "signup") {
                 hideSplashImmediately();
+                switchAuthTab(defaultTab);
+                // MIGRATION: Pre-fill Display Name & Avatar from existing Local Profile (e.g. "Vuyi")
+                if (signupDisplaynameInput && localProfile.name) {
+                    signupDisplaynameInput.value = localProfile.name;
+                }
+                if (signupUsernameInput && !signupUsernameInput.value && localProfile.name) {
+                    signupUsernameInput.value = LocalProfileStore.sanitizeUsername(localProfile.name);
+                }
                 draftSetupAvatar = {
                     type: localProfile.avatarType || "emoji",
                     data: localProfile.avatarData || "🎧"
                 };
-                if (welcomeNameInput) welcomeNameInput.value = localProfile.name || "";
-                if (welcomeBioInput) welcomeBioInput.value = localProfile.bio || "";
                 renderAvatarIntoContainer(setupAvatarPreview, draftSetupAvatar.type, draftSetupAvatar.data, "Setup avatar");
                 highlightSelectedEmoji(setupEmojiStrip, draftSetupAvatar);
                 if (welcomeScreenEl) {
                     welcomeScreenEl.hidden = false;
-                    setTimeout(() => welcomeNameInput?.focus(), 30);
                 }
             }
 
-            async function finishFirstTimeSetup({ skip = false }) {
-                const chosenName = skip ? "" : LocalProfileStore.sanitizeText(welcomeNameInput?.value || "", 40);
-                const chosenBio = skip ? "" : LocalProfileStore.sanitizeText(welcomeBioInput?.value || "", 140);
+            signupForm?.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                showAuthError("");
+                const username = LocalProfileStore.sanitizeUsername(signupUsernameInput?.value || "");
+                const displayName = LocalProfileStore.sanitizeText(signupDisplaynameInput?.value || "", 40);
+                const email = (signupEmailInput?.value || "").trim();
+                const password = signupPasswordInput?.value || "";
+
+                if (!username || username.length < 3) {
+                    showAuthError("Please enter a username (at least 3 letters or numbers).");
+                    return;
+                }
+                if (!displayName) {
+                    showAuthError("Please enter a Display Name.");
+                    return;
+                }
+                if (!email) {
+                    showAuthError("Please enter your email address.");
+                    return;
+                }
+                if (password.length < 6) {
+                    showAuthError("Password must be at least 6 characters.");
+                    return;
+                }
+
+                if (signupSubmitBtn) signupSubmitBtn.disabled = true;
+                try {
+                    const createdProfile = await FirebaseAccountService.signUpWithUniqueUsername({
+                        email,
+                        password,
+                        username,
+                        displayName,
+                        bio: localProfile.bio || "",
+                        avatarType: draftSetupAvatar.type,
+                        avatarData: draftSetupAvatar.data,
+                        publicPlaylistsEnabled: localProfile.publicPlaylistsEnabled,
+                        playlists: musicPlaylists,
+                        tracks: allMusicTracks
+                    });
+
+                    localProfile = await LocalProfileStore.saveProfile({
+                        ...localProfile,
+                        ...createdProfile,
+                        guestDismissedAuth: true,
+                        setupCompleted: true
+                    });
+                    syncProfileUI();
+                    if (welcomeScreenEl) welcomeScreenEl.hidden = true;
+                    runOpeningSplashIfEnabled();
+                } catch (err) {
+                    showAuthError(FirebaseAccountService.mapFirebaseError(err));
+                } finally {
+                    if (signupSubmitBtn) signupSubmitBtn.disabled = false;
+                }
+            });
+
+            loginForm?.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                showAuthError("");
+                const email = (loginEmailInput?.value || "").trim();
+                const password = loginPasswordInput?.value || "";
+
+                if (!email || !password) {
+                    showAuthError("Please enter both your email and password.");
+                    return;
+                }
+
+                if (loginSubmitBtn) loginSubmitBtn.disabled = true;
+                try {
+                    const user = await FirebaseAccountService.loginWithEmail(email, password);
+                    const cloudDoc = await FirebaseAccountService.fetchUserProfile(user.uid);
+                    localProfile = await LocalProfileStore.saveProfile({
+                        ...localProfile,
+                        uid: user.uid,
+                        username: cloudDoc?.username || localProfile.username || "",
+                        name: cloudDoc?.displayName || user.displayName || localProfile.name || "Listener",
+                        bio: cloudDoc?.bio !== undefined ? cloudDoc.bio : localProfile.bio,
+                        avatarType: cloudDoc?.avatarType || (String(cloudDoc?.profilePicUrl || "").startsWith("data:image/") ? "image" : "emoji"),
+                        avatarData: cloudDoc?.profilePicUrl || localProfile.avatarData || "🎧",
+                        publicPlaylistsEnabled: Boolean(cloudDoc?.publicPlaylistsEnabled),
+                        guestDismissedAuth: true,
+                        setupCompleted: true
+                    });
+                    syncProfileUI();
+                    if (welcomeScreenEl) welcomeScreenEl.hidden = true;
+                    runOpeningSplashIfEnabled();
+                } catch (err) {
+                    showAuthError(FirebaseAccountService.mapFirebaseError(err));
+                } finally {
+                    if (loginSubmitBtn) loginSubmitBtn.disabled = false;
+                }
+            });
+
+            welcomeSkipBtn?.addEventListener("click", async () => {
+                showAuthError("");
                 localProfile = await LocalProfileStore.saveProfile({
                     ...localProfile,
-                    name: chosenName,
-                    bio: chosenBio,
-                    avatarType: skip ? "emoji" : draftSetupAvatar.type,
-                    avatarData: skip ? "🎧" : draftSetupAvatar.data,
+                    guestDismissedAuth: true,
                     setupCompleted: true
                 });
                 syncProfileUI();
                 if (welcomeScreenEl) welcomeScreenEl.hidden = true;
                 runOpeningSplashIfEnabled();
+            });
+
+            async function handleAuthButtonClick() {
+                if (currentFirebaseUser && localProfile.uid) {
+                    try {
+                        await signOut(firebaseAuth);
+                    } catch {}
+                    currentFirebaseUser = null;
+                    localProfile = await LocalProfileStore.saveProfile({
+                        ...localProfile,
+                        uid: "",
+                        username: "",
+                        guestDismissedAuth: true
+                    });
+                    syncProfileUI();
+                } else {
+                    openAuthScreen("signup");
+                }
             }
 
-            welcomeContinueBtn?.addEventListener("click", () => finishFirstTimeSetup({ skip: false }));
-            welcomeSkipBtn?.addEventListener("click", () => finishFirstTimeSetup({ skip: true }));
+            profileAuthActionBtn?.addEventListener("click", handleAuthButtonClick);
+            settingsAuthBtn?.addEventListener("click", handleAuthButtonClick);
 
             function openEditProfileModal() {
                 draftEditAvatar = {
@@ -3885,6 +4750,9 @@
                 };
                 if (editProfileNameInput) editProfileNameInput.value = localProfile.name || "";
                 if (editProfileBioInput) editProfileBioInput.value = localProfile.bio || "";
+                if (editPublicPlaylistsToggle) {
+                    editPublicPlaylistsToggle.checked = Boolean(localProfile.publicPlaylistsEnabled);
+                }
                 renderAvatarIntoContainer(editAvatarPreview, draftEditAvatar.type, draftEditAvatar.data, "Edit avatar");
                 highlightSelectedEmoji(editEmojiStrip, draftEditAvatar);
                 if (editProfileModal) {
@@ -3904,16 +4772,144 @@
                     bio: LocalProfileStore.sanitizeText(editProfileBioInput?.value || "", 140),
                     avatarType: draftEditAvatar.type,
                     avatarData: draftEditAvatar.data,
+                    publicPlaylistsEnabled: Boolean(editPublicPlaylistsToggle?.checked),
                     setupCompleted: true
                 });
                 syncProfileUI();
                 if (editProfileModal) editProfileModal.hidden = true;
+                await syncCloudIfSignedIn();
             });
 
             editProfileBtn?.addEventListener("click", openEditProfileModal);
-            changeNameBtn?.addEventListener("click", openEditProfileModal);
             openProfileViewBtn?.addEventListener("click", () => switchView("profile"));
             headerProfileBtn?.addEventListener("click", () => switchView("profile"));
+
+            // --- Search Users / Discover Modal Logic ---
+            function openOtherUserProfile(userObj) {
+                if (!otherUserModal || !userObj) return;
+                renderAvatarIntoContainer(otherUserAvatar, userObj.avatarType, userObj.profilePicUrl, userObj.displayName);
+                if (otherUserName) otherUserName.textContent = userObj.displayName;
+                if (otherUserHandle) otherUserHandle.textContent = `@${userObj.username}`;
+                if (otherUserBio) otherUserBio.textContent = userObj.bio || "No bio set yet.";
+
+                if (otherUserFollowBtn) {
+                    const isFollowing = followedUserIds.has(userObj.uid);
+                    otherUserFollowBtn.innerHTML = isFollowing
+                        ? `<i class="fa-solid fa-check"></i><span>Following</span>`
+                        : `<i class="fa-solid fa-user-plus"></i><span>Follow</span>`;
+                    otherUserFollowBtn.onclick = () => {
+                        if (followedUserIds.has(userObj.uid)) {
+                            followedUserIds.delete(userObj.uid);
+                            otherUserFollowBtn.innerHTML = `<i class="fa-solid fa-user-plus"></i><span>Follow</span>`;
+                        } else {
+                            followedUserIds.add(userObj.uid);
+                            otherUserFollowBtn.innerHTML = `<i class="fa-solid fa-check"></i><span>Following</span>`;
+                        }
+                    };
+                }
+
+                if (otherUserPlaylists) {
+                    otherUserPlaylists.innerHTML = "";
+                    if (!userObj.publicPlaylistsEnabled || !userObj.publicPlaylists.length) {
+                        const emptySpan = document.createElement("span");
+                        emptySpan.className = "profile-playlist-chip";
+                        emptySpan.textContent = "This user has no public playlists";
+                        otherUserPlaylists.appendChild(emptySpan);
+                    } else {
+                        userObj.publicPlaylists.forEach((pl) => {
+                            const chip = document.createElement("span");
+                            chip.className = "profile-playlist-chip";
+                            chip.textContent = `${pl.name} (${pl.songCount || 0} songs)`;
+                            otherUserPlaylists.appendChild(chip);
+                        });
+                    }
+                }
+
+                if (otherUserSongs) {
+                    otherUserSongs.innerHTML = "";
+                    if (!userObj.publicPlaylistsEnabled || !userObj.publicFavoriteSongs.length) {
+                        const li = document.createElement("li");
+                        li.textContent = "No public songs shared.";
+                        otherUserSongs.appendChild(li);
+                    } else {
+                        userObj.publicFavoriteSongs.forEach((song) => {
+                            const li = document.createElement("li");
+                            li.textContent = `♪ ${song.title}`;
+                            otherUserSongs.appendChild(li);
+                        });
+                    }
+                }
+
+                otherUserModal.hidden = false;
+            }
+
+            async function runUserSearch() {
+                if (!discoverResultsList || !discoverStatusText) return;
+                discoverStatusText.textContent = "Searching users...";
+                discoverResultsList.innerHTML = "";
+                try {
+                    const matches = await FirebaseAccountService.searchUsers(
+                        discoverSearchInput?.value || "",
+                        localProfile.uid
+                    );
+                    if (!matches.length) {
+                        discoverStatusText.textContent = "No matching users found.";
+                        return;
+                    }
+                    discoverStatusText.textContent = `Found ${matches.length} user${matches.length === 1 ? "" : "s"} (tap to view profile):`;
+                    matches.forEach((u) => {
+                        const row = document.createElement("button");
+                        row.type = "button";
+                        row.className = "discover-user-row";
+
+                        const av = document.createElement("div");
+                        av.className = "discover-avatar";
+                        renderAvatarIntoContainer(av, u.avatarType, u.profilePicUrl, u.displayName);
+
+                        const meta = document.createElement("div");
+                        meta.className = "discover-user-meta";
+
+                        const dName = document.createElement("span");
+                        dName.className = "discover-display-name";
+                        dName.textContent = u.displayName;
+
+                        const handle = document.createElement("span");
+                        handle.className = "discover-handle";
+                        handle.textContent = `@${u.username}${u.bio ? " • " + u.bio : ""}`;
+
+                        meta.appendChild(dName);
+                        meta.appendChild(handle);
+                        row.appendChild(av);
+                        row.appendChild(meta);
+                        row.addEventListener("click", () => openOtherUserProfile(u));
+                        discoverResultsList.appendChild(row);
+                    });
+                } catch (err) {
+                    discoverStatusText.textContent = FirebaseAccountService.mapFirebaseError(err);
+                }
+            }
+
+            discoverUsersBtn?.addEventListener("click", () => {
+                if (discoverUsersModal) {
+                    discoverUsersModal.hidden = false;
+                    runUserSearch();
+                    setTimeout(() => discoverSearchInput?.focus(), 20);
+                }
+            });
+
+            discoverSearchSubmitBtn?.addEventListener("click", runUserSearch);
+            discoverSearchInput?.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    runUserSearch();
+                }
+            });
+            closeDiscoverModalBtn?.addEventListener("click", () => {
+                if (discoverUsersModal) discoverUsersModal.hidden = true;
+            });
+            closeOtherUserBtn?.addEventListener("click", () => {
+                if (otherUserModal) otherUserModal.hidden = true;
+            });
 
             showWelcomeToggle?.addEventListener("change", async () => {
                 localProfile = await LocalProfileStore.saveProfile({
@@ -4799,6 +5795,7 @@
                         syncActiveMusicPlaylistView();
                         currentTrackId = null;
                         loadEmptyMusicState();
+                        await syncCloudIfSignedIn();
                     }
                 });
             });
@@ -4814,6 +5811,7 @@
                         currentPl.name = newName;
                         await MediaDB.setSetting("musicPlaylists", musicPlaylists);
                         renderMusicPlaylistSelector();
+                        await syncCloudIfSignedIn();
                     }
                 });
             });
@@ -4971,6 +5969,7 @@
                 }));
                 await MediaDB.replaceAll(MediaDB.STORES.SONGS, records);
                 syncActiveMusicPlaylistView();
+                await syncCloudIfSignedIn();
             }
 
             function hydrateSongRecord(rec) {
@@ -5217,7 +6216,7 @@
                 currentTrackId = newTrack.id;
                 webUrlInput.value = "";
                 await persistSongsToIndexedDB();
-                showWebStatus("Saved link from the web to IndexedDB!");
+                showWebStatus("Saved link from the web!");
                 loadMusicTrackById(newTrack.id, null, !parsed.isEmbed);
             }
 
@@ -5406,6 +6405,7 @@
                     if (isCurrent && isSongLoading) {
                         const spin = document.createElement("span");
                         spin.className = "loading-spinner sm";
+                        spin.setAttribute("aria-hidden", "true");
                         const loadTag = document.createElement("span");
                         loadTag.className = "track-loading-tag";
                         loadTag.textContent = "Loading";
@@ -5415,387 +6415,391 @@
 
                     const favBtn = document.createElement("button");
                     favBtn.type = "button";
-                    favBtn.className = "fav-star-btn fa-heart " + (track.favorite ? "fa-solid is-fav" : "fa-regular");
-                    favBtn.title = track.favorite ? "Remove from Favourites" : "Add to Favourites";
+                    favBtn.className = "fav-star-btn " + (track.favorite ? "fa-solid fa-heart is-fav" : "fa-regular fa-heart");
+                    favBtn.title = track.favorite ? "Remove from favourites" : "Add to favourites";
                     favBtn.addEventListener("click", async (e) => {
                         e.stopPropagation();
                         track.favorite = !track.favorite;
                         await persistSongsToIndexedDB();
+                        populateAlarmSongOptions();
                         renderMusicPlaylist();
                     });
 
                     const delBtn = document.createElement("button");
                     delBtn.type = "button";
-                    delBtn.className = "delete-item-btn fa-solid fa-trash";
-                    delBtn.title = "Remove song from playlist";
+                    delBtn.className = "delete-item-btn fa-solid fa-trash-can";
+                    delBtn.title = "Remove from playlist";
                     delBtn.addEventListener("click", (e) => {
                         e.stopPropagation();
-                        promptPlaylistRemoval("Remove this song from playlist?", () => removeSongFromPlaylist(track.id));
+                        promptPlaylistRemoval(`Remove "${track.title}" from playlist?`, async () => {
+                            await removeSongFromPlaylist(track.id);
+                        });
                     });
 
                     li.appendChild(favBtn);
                     li.appendChild(delBtn);
 
                     li.addEventListener("click", () => {
-                        if (track.id === currentTrackId) {
-                            if (!track.isWebLink) toggleMusicPlay();
-                            return;
+                        if (track.id !== currentTrackId) {
+                            userPaused = false;
+                            loadMusicTrackById(track.id, "next", true);
+                        } else if (audioDeck.paused && !track.isWebLink) {
+                            userPaused = false;
+                            ensureAudioEngine();
+                            forceKeepPlayingDeck(audioDeck, 3);
+                            setMusicPlayingState(true);
                         }
-                        loadMusicTrackById(track.id, "next", true);
                     });
-
                     musicPlaylistList.appendChild(li);
                 });
             }
 
-            function releaseTrackAdvanceLock() {
-                setTimeout(() => {
-                    isAdvancingTrack = false;
-                }, 220);
-            }
-
             function loadEmptyMusicState() {
-                setSongLoadingState(false);
                 isAdvancingTrack = false;
-                userPaused = false;
+                setSongLoadingState(false);
+                webEmbedWrapper.hidden = true;
+                webIframe.src = "";
                 audioDeck.pause();
                 audioDeck.removeAttribute("src");
-                webIframe.src = "";
-                webEmbedWrapper.hidden = true;
-                trackInfo.hidden = false;
-                musicProgressBar.hidden = false;
-                titleDisplay.textContent = "No Song Selected";
+                audioDeck.load();
                 coverDisplay.src = DEFAULT_COVER;
+                titleDisplay.textContent = "No Song Selected";
                 musicProgressBar.value = 0;
-                setMusicPlayingState(false);
                 renderLyricsForTrack(null);
+                setMusicPlayingState(false);
                 renderMusicPlaylist();
             }
 
-            function loadMusicTrackById(trackId, direction = null, autoPlay = false) {
-                const track = musicPlaylist.find((t) => t.id === trackId) || musicPlaylist[0];
-                if (!track) {
-                    currentTrackId = null;
+            function loadMusicTrackById(trackId, direction = null, autoPlay = true) {
+                if (!musicPlaylist.length) {
                     loadEmptyMusicState();
                     return;
                 }
+                const track = musicPlaylist.find((t) => t.id === trackId) || musicPlaylist[0];
                 currentTrackId = track.id;
-                track.lyricsKey = LyricsVault.buildSongLyricsKey(track);
-                track.lyrics = LyricsVault.getLyricsForTrack(track);
+                updateMediaSessionMetadata(track);
 
-                if (autoPlay) {
-                    userPaused = false;
-                }
-
-                const updateContent = () => {
-                    updateMediaSessionMetadata(track);
-                    if (track.isWebLink) {
-                        setSongLoadingState(false);
-                        isAdvancingTrack = false;
-                        audioDeck.pause();
-                        audioDeck.removeAttribute("src");
-                        setMusicPlayingState(false);
-                        trackInfo.hidden = true;
-                        musicProgressBar.hidden = true;
-                        webEmbedWrapper.hidden = false;
-                        webIframe.src = track.embedUrl;
-                    } else {
-                        webIframe.src = "";
-                        webEmbedWrapper.hidden = true;
-                        trackInfo.hidden = false;
-                        musicProgressBar.hidden = false;
-                        titleDisplay.textContent = track.title;
-                        coverDisplay.src = track.cover || DEFAULT_COVER;
-                        musicProgressBar.value = 0;
-                        setSongLoadingState(true);
-
-                        audioDeck.src = track.file;
-                        audioDeck.currentTime = 0;
-                        audioDeck.load();
-                        if (autoPlay && !userPaused) {
-                            setMusicPlayingState(true);
-                            forceKeepPlayingDeck(audioDeck, 4);
-                        }
-                        releaseTrackAdvanceLock();
-                    }
+                const applyContent = () => {
+                    coverDisplay.src = track.cover || DEFAULT_COVER;
+                    titleDisplay.textContent = track.title;
+                    musicProgressBar.value = 0;
                     renderLyricsForTrack(track);
                     renderMusicPlaylist();
+
+                    if (track.isWebLink && track.embedUrl) {
+                        isAdvancingTrack = false;
+                        setSongLoadingState(false);
+                        audioDeck.pause();
+                        audioDeck.removeAttribute("src");
+                        audioDeck.load();
+                        webEmbedWrapper.hidden = false;
+                        webIframe.src = track.embedUrl;
+                        setMusicPlayingState(false);
+                        return;
+                    }
+
+                    webEmbedWrapper.hidden = true;
+                    webIframe.src = "";
+                    ensureAudioEngine();
+
+                    if (autoPlay && !userPaused) {
+                        setSongLoadingState(true);
+                    } else {
+                        setSongLoadingState(false);
+                    }
+
+                    audioDeck.src = track.file;
+                    audioDeck.load();
+
+                    if (autoPlay && !userPaused) {
+                        setMusicPlayingState(true);
+                        forceKeepPlayingDeck(audioDeck, 4);
+                        setTimeout(() => {
+                            isAdvancingTrack = false;
+                        }, 80);
+                    } else {
+                        setMusicPlayingState(false);
+                        isAdvancingTrack = false;
+                    }
                 };
 
-                if (!direction || track.isWebLink || isBackgroundSession()) {
-                    updateContent();
+                if (!direction || isBackgroundSession()) {
+                    applyContent();
                     return;
                 }
 
                 const outClass = direction === "next" ? "slide-out-left" : "slide-out-right";
                 const inClass = direction === "next" ? "slide-out-right" : "slide-out-left";
-                trackInfo.classList.add(outClass);
 
+                trackInfo.classList.add(outClass);
                 setTimeout(() => {
-                    updateContent();
                     trackInfo.classList.add("no-transition");
                     trackInfo.classList.remove(outClass);
                     trackInfo.classList.add(inClass);
+                    applyContent();
                     void trackInfo.offsetWidth;
                     trackInfo.classList.remove("no-transition");
                     trackInfo.classList.remove(inClass);
-                }, 180);
+                }, 200);
             }
 
-            function pickNextTrackFromPool(pool, currentIdx, isAutoAdvance) {
-                if (pool.length === 0) return null;
-                if (isAutoAdvance && musicRepeatMode === 2) {
-                    return pool[currentIdx >= 0 ? currentIdx : 0];
-                }
-                if (pool.length === 1) {
-                    if (!isAutoAdvance || musicRepeatMode === 1) return pool[0];
-                    return null;
-                }
-                if (musicShuffle) {
-                    const candidates = pool.filter((_, idx) => idx !== currentIdx);
-                    const pickPool = candidates.length > 0 ? candidates : pool;
-                    return pickPool[Math.floor(Math.random() * pickPool.length)];
-                }
-                if (currentIdx >= 0 && currentIdx + 1 >= pool.length && isAutoAdvance && musicRepeatMode === 0) {
-                    return null;
-                }
-                const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % pool.length : 0;
-                return pool[nextIdx];
-            }
-
-            function toggleMusicPlay() {
-                const track = getCurrentTrack();
-                if (!track || track.isWebLink || !audioDeck.src) return;
-                ensureAudioEngine();
-                if (audioDeck.paused) {
-                    userPaused = false;
-                    if (audioDeck.readyState < 3) setSongLoadingState(true);
-                    forceKeepPlayingDeck(audioDeck, 3);
-                } else {
-                    userPaused = true;
-                    setSongLoadingState(false);
-                    audioDeck.pause();
-                    setMusicPlayingState(false);
-                }
-            }
-
-            function nextMusicTrack(isAutoAdvance = false) {
-                if (isAdvancingTrack) return;
-                const list = getVisibleTracks();
-                const pool = list.length > 0 ? list : musicPlaylist;
-                if (pool.length === 0) return;
-
-                isAdvancingTrack = true;
-                userPaused = false;
-                ensureAudioEngine();
-
-                const idx = pool.findIndex((t) => t.id === currentTrackId);
-                const next = pickNextTrackFromPool(pool, idx, isAutoAdvance);
-
-                if (!next) {
-                    userPaused = true;
-                    setSongLoadingState(false);
-                    setMusicPlayingState(false);
-                    releaseTrackAdvanceLock();
-                    return;
-                }
-
-                if (next.id === currentTrackId && (pool.length === 1 || musicRepeatMode === 2)) {
-                    audioDeck.currentTime = 0;
-                    setMusicPlayingState(true);
-                    forceKeepPlayingDeck(audioDeck, 4);
-                    releaseTrackAdvanceLock();
-                    return;
-                }
-
-                loadMusicTrackById(next.id, isBackgroundSession() ? null : "next", true);
-            }
-
-            function prevMusicTrack() {
-                if (isAdvancingTrack) return;
-                const list = getVisibleTracks();
-                const pool = list.length > 0 ? list : musicPlaylist;
-                if (pool.length === 0) return;
-
-                isAdvancingTrack = true;
-                userPaused = false;
-                ensureAudioEngine();
-
-                const idx = pool.findIndex((t) => t.id === currentTrackId);
-                if (pool.length === 1) {
-                    audioDeck.currentTime = 0;
-                    setMusicPlayingState(true);
-                    forceKeepPlayingDeck(audioDeck, 4);
-                    releaseTrackAdvanceLock();
-                    return;
-                }
-
-                let prev;
-                if (musicShuffle) {
-                    const candidates = pool.filter((_, i) => i !== idx);
-                    const pickPool = candidates.length > 0 ? candidates : pool;
-                    prev = pickPool[Math.floor(Math.random() * pickPool.length)];
-                } else {
-                    const prevIdx = idx >= 0 ? (idx - 1 + pool.length) % pool.length : 0;
-                    prev = pool[prevIdx];
-                }
-                loadMusicTrackById(prev.id, isBackgroundSession() ? null : "prev", true);
-            }
-
-            audioDeck.addEventListener("loadstart", () => setSongLoadingState(true));
-            audioDeck.addEventListener("waiting", () => setSongLoadingState(true));
-            audioDeck.addEventListener("seeking", () => setSongLoadingState(true));
-            audioDeck.addEventListener("canplay", () => {
-                setSongLoadingState(false);
-                if (!userPaused && audioDeck.paused) {
-                    forceKeepPlayingDeck(audioDeck, 2);
+            audioDeck.addEventListener("loadstart", () => {
+                if (audioDeck.src && !audioDeck.paused && !userPaused) {
+                    setSongLoadingState(true);
                 }
             });
+
+            audioDeck.addEventListener("waiting", () => {
+                if (audioDeck.src && !userPaused) {
+                    setSongLoadingState(true);
+                }
+            });
+
             audioDeck.addEventListener("playing", () => {
                 setSongLoadingState(false);
                 setMusicPlayingState(true);
                 updateMediaSessionPosition(audioDeck);
             });
-            audioDeck.addEventListener("pause", () => {
-                if (!userPaused && !audioDeck.ended && audioDeck.src) {
-                    setTimeout(() => {
-                        if (!userPaused && audioDeck.paused && !audioDeck.ended && audioDeck.src) {
-                            forceKeepPlayingDeck(audioDeck, 2);
-                        }
-                    }, 120);
-                }
-            });
-            audioDeck.addEventListener("error", () => {
+
+            audioDeck.addEventListener("canplay", () => {
                 setSongLoadingState(false);
-                if (!userPaused) {
-                    setTimeout(() => nextMusicTrack(true), 250);
-                }
-            });
-            audioDeck.addEventListener("loadedmetadata", () => updateMediaSessionPosition(audioDeck));
-            audioDeck.addEventListener("timeupdate", () => {
-                if (!isNaN(audioDeck.duration) && audioDeck.duration > 0 && !isBackgroundSession()) {
-                    musicProgressBar.value = (audioDeck.currentTime / audioDeck.duration) * 100;
-                }
-                syncLyricsToTime(audioDeck.currentTime);
-            });
-            audioDeck.addEventListener("ended", () => {
-                if (!isAdvancingTrack && !userPaused) {
-                    nextMusicTrack(true);
+                if (!userPaused && audioDeck.paused && !audioDeck.ended && audioDeck.src) {
+                    forceKeepPlayingDeck(audioDeck, 3);
                 }
             });
 
+            audioDeck.addEventListener("pause", () => {
+                if (userPaused || audioDeck.ended) {
+                    setSongLoadingState(false);
+                    setMusicPlayingState(false);
+                } else {
+                    setMusicPlayingState(true);
+                    setTimeout(() => {
+                        if (!userPaused && audioDeck.paused && !audioDeck.ended && audioDeck.src) {
+                            forceKeepPlayingDeck(audioDeck, 3);
+                        }
+                    }, 90);
+                }
+            });
+
+            audioDeck.addEventListener("error", () => {
+                isAdvancingTrack = false;
+                setSongLoadingState(false);
+                setMusicPlayingState(false);
+            });
+
+            musicPlayBtn.addEventListener("click", () => {
+                const track = getCurrentTrack();
+                if (!track) {
+                    musicFileInput.click();
+                    return;
+                }
+                if (track.isWebLink) return;
+                ensureAudioEngine();
+                if (audioDeck.paused) {
+                    userPaused = false;
+                    setMusicPlayingState(true);
+                    forceKeepPlayingDeck(audioDeck, 3);
+                } else {
+                    userPaused = true;
+                    audioDeck.pause();
+                    setMusicPlayingState(false);
+                }
+            });
+
+            function pickNextMusicIndex(currentIdx) {
+                if (musicShuffle && musicPlaylist.length > 1) {
+                    let nextIdx = currentIdx;
+                    while (nextIdx === currentIdx) {
+                        nextIdx = Math.floor(Math.random() * musicPlaylist.length);
+                    }
+                    return nextIdx;
+                }
+                return (currentIdx + 1) % musicPlaylist.length;
+            }
+
+            function nextMusicTrack(fromAutoEnd = false) {
+                if (!musicPlaylist.length) return;
+                if (isAdvancingTrack) return;
+
+                const idx = Math.max(0, musicPlaylist.findIndex((t) => t.id === currentTrackId));
+
+                if (fromAutoEnd && musicRepeatMode === 2) {
+                    userPaused = false;
+                    loadMusicTrackById(musicPlaylist[idx].id, null, true);
+                    return;
+                }
+
+                if (fromAutoEnd && musicRepeatMode === 0 && !musicShuffle && idx === musicPlaylist.length - 1) {
+                    isAdvancingTrack = false;
+                    setMusicPlayingState(false);
+                    return;
+                }
+
+                isAdvancingTrack = true;
+                userPaused = false;
+                const nextIdx = pickNextMusicIndex(idx);
+                loadMusicTrackById(musicPlaylist[nextIdx].id, "next", true);
+            }
+
+            function prevMusicTrack() {
+                if (!musicPlaylist.length) return;
+                userPaused = false;
+                const idx = Math.max(0, musicPlaylist.findIndex((t) => t.id === currentTrackId));
+                const prevIdx = (idx - 1 + musicPlaylist.length) % musicPlaylist.length;
+                loadMusicTrackById(musicPlaylist[prevIdx].id, "prev", true);
+            }
+
+            musicNextBtn.addEventListener("click", () => {
+                isAdvancingTrack = false;
+                nextMusicTrack(false);
+            });
+            musicPrevBtn.addEventListener("click", prevMusicTrack);
+
+            audioDeck.addEventListener("timeupdate", () => {
+                const dur = audioDeck.duration;
+                if (isNaN(dur) || dur <= 0) return;
+
+                if (!isBackgroundSession()) {
+                    musicProgressBar.value = (audioDeck.currentTime / dur) * 100;
+                    syncLyricsToTime(audioDeck.currentTime);
+                }
+                updateMediaSessionPosition(audioDeck);
+            });
+
+            audioDeck.addEventListener("ended", () => {
+                nextMusicTrack(true);
+            });
+
             musicProgressBar.addEventListener("input", () => {
-                if (!isNaN(audioDeck.duration) && audioDeck.duration > 0) {
+                if (!isNaN(audioDeck.duration)) {
                     audioDeck.currentTime = (musicProgressBar.value / 100) * audioDeck.duration;
                     updateMediaSessionPosition(audioDeck);
                 }
             });
 
-            editLyricsBtn.addEventListener("click", () => {
-                const track = getCurrentTrack();
-                if (!track) return;
-                lyricsTextarea.value = LyricsVault.getLyricsForTrack(track);
-                lyricsEditor.hidden = false;
-                lyricsTextarea.focus();
-            });
-
-            clearLyricsBtn.addEventListener("click", async () => {
-                const track = getCurrentTrack();
-                if (!track) return;
-                await LyricsVault.saveLyricsForTrack(track, "");
-                lyricsTextarea.value = "";
-                await persistSongsToIndexedDB();
-                renderLyricsForTrack(track);
-            });
-
-            saveLyricsBtn.addEventListener("click", async () => {
-                const track = getCurrentTrack();
-                if (!track) return;
-                await LyricsVault.saveLyricsForTrack(track, lyricsTextarea.value);
-                await persistSongsToIndexedDB();
-                renderLyricsForTrack(track);
-                syncLyricsToTime(audioDeck.currentTime);
-            });
-
-            cancelLyricsBtn.addEventListener("click", () => {
-                const track = getCurrentTrack();
-                const saved = track ? LyricsVault.getLyricsForTrack(track) : "";
-                lyricsTextarea.value = saved;
-                if (saved && saved.trim()) {
-                    lyricsEditor.hidden = true;
-                }
-            });
-
             musicUploadBtn.addEventListener("click", () => musicFileInput.click());
-            musicFileInput.addEventListener("change", async (event) => {
-                const files = Array.from(event.target.files || []);
-                if (files.length === 0) return;
-                let firstNewId = null;
+            musicFileInput.addEventListener("change", async (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                const wasEmpty = musicPlaylist.length === 0;
+                let firstAddedId = null;
+
                 files.forEach((file) => {
                     const track = hydrateSongRecord({
                         id: `song-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
                         playlistId: activeMusicPlaylistId,
                         title: file.name.replace(/\.[^/.]+$/, ""),
                         fileBlob: file,
+                        coverBlob: null,
                         cover: DEFAULT_COVER,
                         lyrics: "",
                         favorite: false,
                         isWebLink: false
                     });
-                    if (!firstNewId) firstNewId = track.id;
+                    if (!firstAddedId) firstAddedId = track.id;
                     allMusicTracks.push(track);
                 });
+
                 await persistSongsToIndexedDB();
                 populateAlarmSongOptions();
-                if (firstNewId) loadMusicTrackById(firstNewId, "next", true);
+                if (wasEmpty && firstAddedId) {
+                    userPaused = false;
+                    loadMusicTrackById(firstAddedId, null, true);
+                } else {
+                    renderMusicPlaylist();
+                }
                 musicFileInput.value = "";
             });
 
-            coverUploadBtn.addEventListener("click", () => {
-                const track = getCurrentTrack();
-                if (!track || track.isWebLink) return;
-                coverInput.click();
-            });
-
-            coverInput.addEventListener("change", async (event) => {
-                const file = event.target.files && event.target.files[0];
-                const track = getCurrentTrack();
-                if (!file || !track || track.isWebLink) return;
-                if (track.cover && track.cover.startsWith("blob:")) {
-                    URL.revokeObjectURL(track.cover);
-                }
-                track.coverBlob = file;
-                track.cover = URL.createObjectURL(file);
-                coverDisplay.src = track.cover;
-                updateMediaSessionMetadata(track);
+            coverUploadBtn.addEventListener("click", () => coverInput.click());
+            coverInput.addEventListener("change", async (e) => {
+                const file = e.target.files[0];
+                const current = getCurrentTrack();
+                if (!file || !current) return;
+                if (current.cover && current.cover.startsWith("blob:")) URL.revokeObjectURL(current.cover);
+                current.coverBlob = file;
+                current.cover = URL.createObjectURL(file);
+                coverDisplay.src = current.cover;
+                updateMediaSessionMetadata(current);
                 await persistSongsToIndexedDB();
                 renderMusicPlaylist();
                 coverInput.value = "";
             });
 
-            musicPlayBtn.addEventListener("click", toggleMusicPlay);
-            musicNextBtn.addEventListener("click", () => nextMusicTrack(false));
-            musicPrevBtn.addEventListener("click", prevMusicTrack);
+            editLyricsBtn.addEventListener("click", () => {
+                const current = getCurrentTrack();
+                if (!current) return;
+                lyricsTextarea.value = LyricsVault.getLyricsForTrack(current);
+                lyricsEditor.hidden = false;
+                lyricsTextarea.focus();
+            });
 
-            // --- Video Player State (IndexedDB + Custom Playlists + Shuffle/Repeat + Anti-Freeze + Gestures) ---
+            saveLyricsBtn.addEventListener("click", async () => {
+                const current = getCurrentTrack();
+                if (!current) return;
+                const savedText = await LyricsVault.saveLyricsForTrack(current, lyricsTextarea.value);
+                await persistSongsToIndexedDB();
+                renderLyricsForTrack(current);
+                if (!savedText.trim()) {
+                    lyricsEditor.hidden = false;
+                }
+            });
+
+            clearLyricsBtn.addEventListener("click", async () => {
+                const current = getCurrentTrack();
+                if (!current) return;
+                await LyricsVault.saveLyricsForTrack(current, "");
+                await persistSongsToIndexedDB();
+                renderLyricsForTrack(current);
+                lyricsEditor.hidden = false;
+            });
+
+            cancelLyricsBtn.addEventListener("click", () => {
+                const current = getCurrentTrack();
+                if (current && LyricsVault.getLyricsForTrack(current).trim()) {
+                    lyricsEditor.hidden = true;
+                }
+            });
+
+            // --- Video Player State, Custom Playlists, Gestures & Web Audio Surround/Normalizer ---
             let videoPlaylists = [{ id: "default-video", name: "My Videos" }];
             let activeVideoPlaylistId = "default-video";
             let allVideoTracks = [];
             let videoPlaylist = [];
-            let currentVideoIndex = 0;
-            let isSeeking = false;
-            let stallTimer = null;
+            let currentVideoId = null;
 
-            let videoAudioCtx = null;
-            let videoSourceNode = null;
-            let videoSurroundGain = null;
-            let videoNormaliserNode = null;
-            let surroundEnabled = false;
-            let normaliseEnabled = true;
+            const videoTitle = document.getElementById("video-title");
+            const videoPlaceholder = document.getElementById("video-placeholder");
+            const videoWrapper = document.getElementById("video-wrapper");
+            const videoGestureLayer = document.getElementById("video-gesture-layer");
+            const gestureHud = document.getElementById("gesture-hud");
+            const gestureHudIcon = document.getElementById("gesture-hud-icon");
+            const gestureHudValue = document.getElementById("gesture-hud-value");
+            const gestureHudSub = document.getElementById("gesture-hud-sub");
+
+            const videoPlayBtn = document.getElementById("video-play-btn");
+            const videoPrevBtn = document.getElementById("video-prev-btn");
+            const videoNextBtn = document.getElementById("video-next-btn");
+            const overlayPipBtn = document.getElementById("overlay-pip-btn");
+            const muteBtn = document.getElementById("mute-btn");
+            const fullscreenBtn = document.getElementById("fullscreen-btn");
+            const videoUploadBtn = document.getElementById("video-upload-btn");
+            const videoFileInput = document.getElementById("video-file-input");
+            const videoProgressBar = document.getElementById("video-progress-bar");
+            const currentTimeText = document.getElementById("current-time");
+            const totalDurationText = document.getElementById("total-duration");
+            const videoPlaylistList = document.getElementById("video-playlist-list");
 
             const videoPlaylistSelect = document.getElementById("video-playlist-select");
             const videoNewPlaylistBtn = document.getElementById("video-new-playlist-btn");
             const videoRenamePlaylistBtn = document.getElementById("video-rename-playlist-btn");
+
+            const fsPrevBtn = document.getElementById("fs-prev-btn");
+            const fsPlayBtn = document.getElementById("fs-play-btn");
+            const fsNextBtn = document.getElementById("fs-next-btn");
+            const fsMuteBtn = document.getElementById("fs-mute-btn");
+            const fsExitBtn = document.getElementById("fs-exit-btn");
 
             function syncActiveVideoPlaylistView() {
                 videoPlaylist = allVideoTracks.filter((v) => (v.playlistId || "default-video") === activeVideoPlaylistId);
@@ -5817,8 +6821,12 @@
                 activeVideoPlaylistId = videoPlaylistSelect.value || "default-video";
                 await MediaDB.setSetting("activeVideoPlaylistId", activeVideoPlaylistId);
                 syncActiveVideoPlaylistView();
-                currentVideoIndex = 0;
-                loadVideoTrack(0, false);
+                if (videoPlaylist.length > 0) {
+                    loadVideoTrackById(videoPlaylist[0].id, false);
+                } else {
+                    currentVideoId = null;
+                    loadEmptyVideoState();
+                }
             });
 
             videoNewPlaylistBtn?.addEventListener("click", () => {
@@ -5834,8 +6842,8 @@
                         await MediaDB.setSetting("activeVideoPlaylistId", activeVideoPlaylistId);
                         renderVideoPlaylistSelector();
                         syncActiveVideoPlaylistView();
-                        currentVideoIndex = 0;
-                        loadVideoTrack(0, false);
+                        currentVideoId = null;
+                        loadEmptyVideoState();
                     }
                 });
             });
@@ -5855,380 +6863,358 @@
                 });
             });
 
-            const hwAccelBadge = document.getElementById("hw-accel-badge");
-            (async function checkHardwareAcceleration() {
-                if (!hwAccelBadge) return;
-                try {
-                    if (navigator.mediaCapabilities && typeof navigator.mediaCapabilities.decodingInfo === "function") {
-                        const info = await navigator.mediaCapabilities.decodingInfo({
-                            type: "file",
-                            video: {
-                                contentType: 'video/mp4; codecs="avc1.42E01E"',
-                                width: 1920,
-                                height: 1080,
-                                bitrate: 4000000,
-                                framerate: 30
-                            }
-                        });
-                        hwAccelBadge.innerHTML = info.powerEfficient
-                            ? `<i class="fa-solid fa-microchip"></i> HW Accel: Enabled`
-                            : `<i class="fa-solid fa-microchip"></i> HW Accel: Ready`;
+            // --- Advanced Touch & Mouse Video Gestures ---
+            let videoBrightness = 1.0;
+            let videoZoomScale = 1.0;
+            let gestureHudTimer = null;
+
+            function applyVideoVisualTransform() {
+                videoEl.style.filter = `brightness(${videoBrightness.toFixed(2)})`;
+                videoEl.style.transform = `scale(${videoZoomScale.toFixed(2)})`;
+            }
+
+            function showGestureHud(iconClass, valueText, subText = "") {
+                if (!gestureHud) return;
+                gestureHudIcon.className = iconClass;
+                gestureHudValue.textContent = valueText;
+                gestureHudSub.textContent = subText;
+                gestureHud.classList.add("visible");
+                clearTimeout(gestureHudTimer);
+                gestureHudTimer = setTimeout(() => {
+                    gestureHud.classList.remove("visible");
+                }, 850);
+            }
+
+            function formatSignedSeconds(delta) {
+                const rounded = Math.round(delta);
+                return `${rounded >= 0 ? "+" : ""}${rounded}s`;
+            }
+
+            (function initVideoGestures() {
+                if (!videoGestureLayer || !videoWrapper) return;
+
+                const activePointers = new Map();
+                let gestureMode = "none";
+                let startX = 0;
+                let startY = 0;
+                let startBrightness = 1.0;
+                let startVolume = 1.0;
+                let startVideoTime = 0;
+                let pendingSeekTime = 0;
+                let initialPinchDist = 0;
+                let startZoomScale = 1.0;
+                let lastTapTime = 0;
+                let lastTapX = 0;
+                let singleTapTimer = null;
+
+                function getPinchDistance() {
+                    const pts = Array.from(activePointers.values());
+                    if (pts.length < 2) return 0;
+                    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                }
+
+                videoGestureLayer.addEventListener("pointerdown", (e) => {
+                    if (e.pointerType === "mouse" && e.button !== 0) return;
+                    try { videoGestureLayer.setPointerCapture(e.pointerId); } catch {}
+                    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+                    if (activePointers.size === 2) {
+                        clearTimeout(singleTapTimer);
+                        gestureMode = "pinch";
+                        initialPinchDist = getPinchDistance();
+                        startZoomScale = videoZoomScale;
+                        videoWrapper.classList.add("gesturing");
                         return;
                     }
-                } catch {}
-                hwAccelBadge.innerHTML = `<i class="fa-solid fa-microchip"></i> HW Accel: Active`;
+
+                    if (activePointers.size === 1) {
+                        gestureMode = "pending";
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        startBrightness = videoBrightness;
+                        startVolume = videoEl.muted ? 0 : videoEl.volume;
+                        startVideoTime = videoEl.currentTime || 0;
+                        pendingSeekTime = startVideoTime;
+                    }
+                });
+
+                videoGestureLayer.addEventListener("pointermove", (e) => {
+                    if (!activePointers.has(e.pointerId)) return;
+                    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+                    if (gestureMode === "pinch" && activePointers.size >= 2) {
+                        const dist = getPinchDistance();
+                        if (initialPinchDist > 10) {
+                            const nextScale = Math.min(3.0, Math.max(1.0, startZoomScale * (dist / initialPinchDist)));
+                            videoZoomScale = nextScale;
+                            applyVideoVisualTransform();
+                            showGestureHud(
+                                "fa-solid fa-magnifying-glass-plus",
+                                `${Math.round(videoZoomScale * 100)}%`,
+                                "Pinch Zoom"
+                            );
+                        }
+                        return;
+                    }
+
+                    if (activePointers.size !== 1) return;
+
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    const rect = videoWrapper.getBoundingClientRect();
+
+                    if (gestureMode === "pending") {
+                        if (Math.hypot(dx, dy) < 12) return;
+                        videoWrapper.classList.add("gesturing");
+                        if (Math.abs(dx) > Math.abs(dy)) {
+                            gestureMode = "seek";
+                        } else {
+                            const relX = (startX - rect.left) / Math.max(1, rect.width);
+                            gestureMode = relX < 0.5 ? "brightness" : "volume";
+                        }
+                    }
+
+                    if (gestureMode === "brightness") {
+                        const deltaPct = (-dy / Math.max(120, rect.height * 0.72));
+                        videoBrightness = Math.min(2.0, Math.max(0.25, startBrightness + deltaPct));
+                        applyVideoVisualTransform();
+                        const displayPct = Math.round(((videoBrightness - 0.25) / 1.75) * 100);
+                        showGestureHud("fa-solid fa-sun", `${displayPct}%`, "Brightness");
+                    } else if (gestureMode === "volume") {
+                        const deltaVol = (-dy / Math.max(120, rect.height * 0.72));
+                        const nextVol = Math.min(1.0, Math.max(0.0, startVolume + deltaVol));
+                        videoEl.muted = nextVol === 0;
+                        videoEl.volume = nextVol;
+                        syncVideoIcons();
+                        const volPct = Math.round(nextVol * 100);
+                        const volIcon = volPct === 0
+                            ? "fa-solid fa-volume-xmark"
+                            : volPct < 50
+                                ? "fa-solid fa-volume-low"
+                                : "fa-solid fa-volume-high";
+                        showGestureHud(volIcon, `${volPct}%`, "Volume");
+                    } else if (gestureMode === "seek") {
+                        if (!videoEl.src || isNaN(videoEl.duration) || videoEl.duration <= 0) return;
+                        const maxWindow = Math.min(90, videoEl.duration);
+                        const deltaSec = (dx / Math.max(140, rect.width)) * maxWindow;
+                        pendingSeekTime = Math.min(videoEl.duration, Math.max(0, startVideoTime + deltaSec));
+                        videoEl.currentTime = pendingSeekTime;
+                        showGestureHud(
+                            deltaSec >= 0 ? "fa-solid fa-forward" : "fa-solid fa-backward",
+                            formatTime(pendingSeekTime),
+                            formatSignedSeconds(pendingSeekTime - startVideoTime)
+                        );
+                    }
+                });
+
+                function handlePointerEnd(e) {
+                    const hadPointer = activePointers.has(e.pointerId);
+                    activePointers.delete(e.pointerId);
+                    try { videoGestureLayer.releasePointerCapture(e.pointerId); } catch {}
+
+                    if (activePointers.size === 0) {
+                        videoWrapper.classList.remove("gesturing");
+                    }
+
+                    if (hadPointer && gestureMode === "pending" && activePointers.size === 0) {
+                        const now = Date.now();
+                        const rect = videoWrapper.getBoundingClientRect();
+                        const isDoubleTap = (now - lastTapTime) < 280 && Math.abs(e.clientX - lastTapX) < 60;
+
+                        if (isDoubleTap) {
+                            clearTimeout(singleTapTimer);
+                            lastTapTime = 0;
+                            if (videoEl.src && !isNaN(videoEl.duration) && videoEl.duration > 0) {
+                                const isLeftHalf = (e.clientX - rect.left) < rect.width * 0.5;
+                                const jump = isLeftHalf ? -10 : 10;
+                                videoEl.currentTime = Math.min(videoEl.duration, Math.max(0, videoEl.currentTime + jump));
+                                showGestureHud(
+                                    isLeftHalf ? "fa-solid fa-rotate-left" : "fa-solid fa-rotate-right",
+                                    isLeftHalf ? "-10s" : "+10s",
+                                    formatTime(videoEl.currentTime)
+                                );
+                            }
+                        } else {
+                            lastTapTime = now;
+                            lastTapX = e.clientX;
+                            singleTapTimer = setTimeout(() => {
+                                toggleVideoPlayback();
+                                if (videoEl.src) {
+                                    showGestureHud(
+                                        videoEl.paused ? "fa-solid fa-pause" : "fa-solid fa-play",
+                                        videoEl.paused ? "Paused" : "Playing"
+                                    );
+                                }
+                                showFullscreenControlsTemporarily();
+                            }, 230);
+                        }
+                    }
+
+                    if (activePointers.size === 0) {
+                        gestureMode = "none";
+                    }
+                }
+
+                videoGestureLayer.addEventListener("pointerup", handlePointerEnd);
+                videoGestureLayer.addEventListener("pointercancel", handlePointerEnd);
             })();
+
+            const hwAccelBadge = document.getElementById("hw-accel-badge");
+            (function detectHardwareAcceleration() {
+                if (!hwAccelBadge) return;
+                try {
+                    const canvas = document.createElement("canvas");
+                    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+                    const isHw = Boolean(gl);
+                    hwAccelBadge.innerHTML = isHw
+                        ? `<i class="fa-solid fa-microchip"></i> HW Accel: Active`
+                        : `<i class="fa-solid fa-microchip"></i> HW Accel: Standard`;
+                } catch {
+                    hwAccelBadge.innerHTML = `<i class="fa-solid fa-microchip"></i> HW Accel: Standard`;
+                }
+            })();
+
+            let videoAudioCtx = null;
+            let videoDryGain = null;
+            let videoWetGain = null;
+            let videoNormaliser = null;
+            let surroundEnabled = false;
+            let normaliseEnabled = true;
+
+            const surroundToggleBtn = document.getElementById("surround-toggle-btn");
+            const normaliseToggleBtn = document.getElementById("normalise-toggle-btn");
 
             function ensureVideoAudioDSP() {
                 if (videoAudioCtx) {
                     if (videoAudioCtx.state === "suspended") videoAudioCtx.resume().catch(() => {});
                     return;
                 }
-                try {
-                    const Ctx = window.AudioContext || window.webkitAudioContext;
-                    videoAudioCtx = new Ctx();
-                    videoSourceNode = videoAudioCtx.createMediaElementSource(videoEl);
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                videoAudioCtx = new Ctx();
+                const src = videoAudioCtx.createMediaElementSource(videoEl);
 
-                    videoNormaliserNode = videoAudioCtx.createDynamicsCompressor();
-                    videoNormaliserNode.threshold.value = -18;
-                    videoNormaliserNode.knee.value = 18;
-                    videoNormaliserNode.ratio.value = 6;
-                    videoNormaliserNode.attack.value = 0.005;
-                    videoNormaliserNode.release.value = 0.25;
+                const splitter = videoAudioCtx.createChannelSplitter(2);
+                const merger = videoAudioCtx.createChannelMerger(2);
 
-                    videoSurroundGain = videoAudioCtx.createGain();
-                    videoSurroundGain.gain.value = surroundEnabled ? 1.18 : 1.0;
+                videoDryGain = videoAudioCtx.createGain();
+                videoWetGain = videoAudioCtx.createGain();
+                const delayL = videoAudioCtx.createDelay(0.1);
+                const delayR = videoAudioCtx.createDelay(0.1);
+                delayL.delayTime.value = 0.015;
+                delayR.delayTime.value = 0.022;
 
-                    if (normaliseEnabled) {
-                        videoSourceNode.connect(videoNormaliserNode);
-                        videoNormaliserNode.connect(videoSurroundGain);
-                    } else {
-                        videoSourceNode.connect(videoSurroundGain);
-                    }
-                    videoSurroundGain.connect(videoAudioCtx.destination);
-                } catch {}
+                splitter.connect(videoDryGain, 0);
+                videoDryGain.connect(merger, 0, 0);
+                splitter.connect(videoDryGain, 1);
+                videoDryGain.connect(merger, 0, 1);
+
+                splitter.connect(delayL, 0);
+                delayL.connect(videoWetGain);
+                videoWetGain.connect(merger, 0, 1);
+
+                splitter.connect(delayR, 1);
+                delayR.connect(videoWetGain);
+                videoWetGain.connect(merger, 0, 0);
+
+                videoNormaliser = videoAudioCtx.createDynamicsCompressor();
+                videoNormaliser.threshold.value = -24;
+                videoNormaliser.knee.value = 18;
+                videoNormaliser.ratio.value = 6;
+                videoNormaliser.attack.value = 0.005;
+                videoNormaliser.release.value = 0.2;
+
+                src.connect(splitter);
+                merger.connect(videoNormaliser);
+                videoNormaliser.connect(videoAudioCtx.destination);
+                updateVideoAudioDSPParams();
             }
 
-            const surroundToggleBtn = document.getElementById("surround-toggle-btn");
-            const normaliseToggleBtn = document.getElementById("normalise-toggle-btn");
+            function updateVideoAudioDSPParams() {
+                if (!videoAudioCtx) return;
+                const now = videoAudioCtx.currentTime;
+                videoDryGain.gain.setTargetAtTime(surroundEnabled ? 0.85 : 1.0, now, 0.03);
+                videoWetGain.gain.setTargetAtTime(surroundEnabled ? 0.42 : 0.0, now, 0.03);
+                videoNormaliser.ratio.setTargetAtTime(normaliseEnabled ? 6.0 : 1.0, now, 0.03);
+                videoNormaliser.threshold.setTargetAtTime(normaliseEnabled ? -24 : 0, now, 0.03);
+            }
 
-            surroundToggleBtn?.addEventListener("click", async () => {
+            surroundToggleBtn?.addEventListener("click", () => {
                 ensureVideoAudioDSP();
                 surroundEnabled = !surroundEnabled;
                 surroundToggleBtn.classList.toggle("active", surroundEnabled);
-                if (videoSurroundGain && videoAudioCtx) {
-                    videoSurroundGain.gain.setTargetAtTime(surroundEnabled ? 1.18 : 1.0, videoAudioCtx.currentTime, 0.03);
-                }
-                await MediaDB.setSetting("videoSurround", surroundEnabled);
+                updateVideoAudioDSPParams();
             });
 
-            normaliseToggleBtn?.addEventListener("click", async () => {
+            normaliseToggleBtn?.addEventListener("click", () => {
                 ensureVideoAudioDSP();
                 normaliseEnabled = !normaliseEnabled;
                 normaliseToggleBtn.classList.toggle("active", normaliseEnabled);
-                if (videoSourceNode && videoNormaliserNode && videoSurroundGain) {
-                    try {
-                        videoSourceNode.disconnect();
-                        videoNormaliserNode.disconnect();
-                        if (normaliseEnabled) {
-                            videoSourceNode.connect(videoNormaliserNode);
-                            videoNormaliserNode.connect(videoSurroundGain);
-                        } else {
-                            videoSourceNode.connect(videoSurroundGain);
-                        }
-                    } catch {}
-                }
-                await MediaDB.setSetting("videoNormalise", normaliseEnabled);
+                updateVideoAudioDSPParams();
             });
 
-            const video = videoEl;
-            const videoWrapper = document.getElementById("video-wrapper");
-            const gestureLayer = document.getElementById("video-gesture-layer");
-            const videoPlaceholder = document.getElementById("video-placeholder");
-            const videoTitle = document.getElementById("video-title");
-            const videoPlayBtn = document.getElementById("video-play-btn");
-            const videoPrevBtn = document.getElementById("video-prev-btn");
-            const videoNextBtn = document.getElementById("video-next-btn");
-            const overlayPipBtn = document.getElementById("overlay-pip-btn");
-            const muteBtn = document.getElementById("mute-btn");
-            const fullscreenBtn = document.getElementById("fullscreen-btn");
-            const videoUploadBtn = document.getElementById("video-upload-btn");
-            const videoFileInput = document.getElementById("video-file-input");
-            const videoProgressBar = document.getElementById("video-progress-bar");
-            const currentTimeEl = document.getElementById("current-time");
-            const totalDurationEl = document.getElementById("total-duration");
-            const videoPlaylistList = document.getElementById("video-playlist-list");
-
-            const fsControlsOverlay = document.getElementById("fs-controls-overlay");
-            const fsPlayBtn = document.getElementById("fs-play-btn");
-            const fsPrevBtn = document.getElementById("fs-prev-btn");
-            const fsNextBtn = document.getElementById("fs-next-btn");
-            const fsMuteBtn = document.getElementById("fs-mute-btn");
-            const fsExitBtn = document.getElementById("fs-exit-btn");
-
+            // --- Thumbnail Preview on Video Progress Bar ---
             const thumbPopover = document.getElementById("thumb-preview-popover");
             const thumbCanvas = document.getElementById("thumb-preview-canvas");
-            const thumbCtx = thumbCanvas?.getContext("2d");
             const thumbTimeLabel = document.getElementById("thumb-preview-time");
+            const thumbCtx = thumbCanvas.getContext("2d");
+            const ghostVideo = document.createElement("video");
+            ghostVideo.muted = true;
+            ghostVideo.playsInline = true;
+            ghostVideo.preload = "metadata";
+            let lastThumbSeek = -1;
 
-            const FS_HIDE_DELAY_MS = 3000;
-            let fsHideTimer = null;
-
-            const gestureHud = document.getElementById("gesture-hud");
-            const gestureHudIcon = document.getElementById("gesture-hud-icon");
-            const gestureHudValue = document.getElementById("gesture-hud-value");
-            const gestureHudSub = document.getElementById("gesture-hud-sub");
-
-            let hudFadeTimer = null;
-            let videoBrightnessPct = 100;
-            let videoZoomScale = 1.0;
-
-            function applyVideoVisualTransform() {
-                const clampedZoom = Math.max(1.0, Math.min(3.0, videoZoomScale));
-                videoZoomScale = clampedZoom;
-                video.style.transform = `scale(${clampedZoom.toFixed(2)})`;
-                video.style.filter = `brightness(${(videoBrightnessPct / 100).toFixed(2)})`;
-            }
-
-            function syncMuteIconsFromState() {
-                const isMuted = video.muted || video.volume === 0;
-                muteBtn.classList.toggle("fa-volume-xmark", isMuted);
-                muteBtn.classList.toggle("fa-volume-high", !isMuted);
-                fsMuteBtn?.classList.toggle("fa-volume-xmark", isMuted);
-                fsMuteBtn?.classList.toggle("fa-volume-high", !isMuted);
-            }
-
-            function showGestureHud(iconClass, mainText, subText = "", keepVisible = false) {
-                if (!gestureHud) return;
-                gestureHudIcon.className = `fa-solid ${iconClass}`;
-                gestureHudValue.textContent = mainText;
-                gestureHudSub.textContent = subText;
-                gestureHud.classList.add("visible");
-                if (hudFadeTimer) {
-                    clearTimeout(hudFadeTimer);
-                    hudFadeTimer = null;
-                }
-                if (!keepVisible) {
-                    hudFadeTimer = setTimeout(() => {
-                        gestureHud.classList.remove("visible");
-                    }, 1000);
-                }
-            }
-
-            function scheduleHudFadeAfterRelease() {
-                if (hudFadeTimer) clearTimeout(hudFadeTimer);
-                hudFadeTimer = setTimeout(() => {
-                    gestureHud?.classList.remove("visible");
-                }, 1000);
-            }
-
-            function formatSeekDelta(deltaSec) {
-                const rounded = Math.round(deltaSec);
-                return `${rounded >= 0 ? "+" : ""}${rounded}s`;
-            }
-
-            function applyRelativeSeek(deltaSeconds) {
-                if (!video.src || isNaN(video.duration) || video.duration <= 0) return;
-                const target = Math.max(0, Math.min(video.duration, video.currentTime + deltaSeconds));
-                video.currentTime = target;
-                videoProgressBar.value = (target / video.duration) * 100;
-                currentTimeEl.textContent = formatClock(target);
-            }
-
-            const activePointers = new Map();
-            let gestureMode = null;
-            let startX = 0;
-            let startY = 0;
-            let startBrightnessPct = 100;
-            let startVolumePct = 100;
-            let startVideoTime = 0;
-            let pendingSeekDelta = 0;
-            let initialPinchDist = 0;
-            let initialPinchZoom = 1;
-            let lastTapTime = 0;
-            let lastTapSide = null;
-            let singleTapTimer = null;
-            let suppressNextClick = false;
-
-            function getTouchDistance(p1, p2) {
-                return Math.hypot(p2.clientX - p1.clientX, p2.clientY - p1.clientY);
-            }
-
-            gestureLayer?.addEventListener("pointerdown", (e) => {
-                if (!video.src) return;
-
-                activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
-
-                if (activePointers.size >= 2) {
-                    const pts = Array.from(activePointers.values());
-                    initialPinchDist = Math.max(10, getTouchDistance(pts[0], pts[1]));
-                    initialPinchZoom = videoZoomScale;
-                    gestureMode = "pinch";
-                    videoWrapper.classList.add("gesturing");
-                    showGestureHud("fa-magnifying-glass-plus", `${Math.round(videoZoomScale * 100)}%`, "Pinch zoom", true);
-                    return;
-                }
-
-                startX = e.clientX;
-                startY = e.clientY;
-                startBrightnessPct = videoBrightnessPct;
-                startVolumePct = Math.round((video.muted ? 0 : video.volume) * 100);
-                startVideoTime = isFinite(video.currentTime) ? video.currentTime : 0;
-                pendingSeekDelta = 0;
-                gestureMode = null;
+            ghostVideo.addEventListener("seeked", () => {
+                try {
+                    thumbCtx.drawImage(ghostVideo, 0, 0, thumbCanvas.width, thumbCanvas.height);
+                } catch {}
             });
 
-            gestureLayer?.addEventListener("pointermove", (e) => {
-                if (!activePointers.has(e.pointerId) || !video.src) return;
-                activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
-
-                const rect = videoWrapper.getBoundingClientRect();
-
-                if (activePointers.size >= 2) {
-                    const pts = Array.from(activePointers.values());
-                    const dist = Math.max(10, getTouchDistance(pts[0], pts[1]));
-                    const nextZoom = Math.max(1.0, Math.min(3.0, initialPinchZoom * (dist / initialPinchDist)));
-                    videoZoomScale = nextZoom;
-                    applyVideoVisualTransform();
-                    showGestureHud(
-                        nextZoom >= initialPinchZoom ? "fa-magnifying-glass-plus" : "fa-magnifying-glass-minus",
-                        `${Math.round(videoZoomScale * 100)}%`,
-                        `${videoZoomScale.toFixed(1)}x zoom`,
-                        true
-                    );
-                    return;
-                }
-
-                if (gestureMode === "pinch") return;
-
-                const dx = e.clientX - startX;
-                const dy = e.clientY - startY;
-                const threshold = 14;
-
-                if (!gestureMode) {
-                    if (Math.abs(dx) < threshold && Math.abs(dy) < threshold) return;
-                    if (Math.abs(dx) > Math.abs(dy) * 1.2) {
-                        gestureMode = "seek";
-                    } else {
-                        const relX = (startX - rect.left) / Math.max(1, rect.width);
-                        gestureMode = relX < 0.5 ? "brightness" : "volume";
-                    }
-                    videoWrapper.classList.add("gesturing");
-                }
-
-                if (gestureMode === "brightness") {
-                    const deltaPct = (-dy / Math.max(80, rect.height * 0.75)) * 100;
-                    videoBrightnessPct = Math.max(15, Math.min(100, Math.round(startBrightnessPct + deltaPct)));
-                    applyVideoVisualTransform();
-                    showGestureHud("fa-sun", `${videoBrightnessPct}%`, "Brightness", true);
-                } else if (gestureMode === "volume") {
-                    const deltaPct = (-dy / Math.max(80, rect.height * 0.75)) * 100;
-                    const nextVol = Math.max(0, Math.min(100, Math.round(startVolumePct + deltaPct)));
-                    video.muted = nextVol === 0;
-                    video.volume = nextVol / 100;
-                    syncMuteIconsFromState();
-                    const volIcon = nextVol === 0 ? "fa-volume-xmark" : nextVol < 50 ? "fa-volume-low" : "fa-volume-high";
-                    showGestureHud(volIcon, `${nextVol}%`, "Volume", true);
-                } else if (gestureMode === "seek") {
-                    const rawDelta = (dx / Math.max(120, rect.width * 0.7)) * 60;
-                    pendingSeekDelta = Math.round(rawDelta / 5) * 5;
-                    const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
-                    const previewTime = Math.max(0, Math.min(dur, startVideoTime + pendingSeekDelta));
-                    const seekIcon = pendingSeekDelta >= 0 ? "fa-forward" : "fa-backward";
-                    showGestureHud(seekIcon, formatSeekDelta(pendingSeekDelta), formatClock(previewTime), true);
-                }
-            });
-
-            function finishPointerGesture(e) {
-                if (!activePointers.has(e.pointerId)) return;
-                activePointers.delete(e.pointerId);
-
-                const wasGesturing = Boolean(gestureMode);
-                if (activePointers.size === 0) {
-                    videoWrapper.classList.remove("gesturing");
-                }
-
-                if (gestureMode === "seek" && isFinite(video.duration) && video.duration > 0) {
-                    const target = Math.max(0, Math.min(video.duration, startVideoTime + pendingSeekDelta));
-                    video.currentTime = target;
-                    videoProgressBar.value = (target / video.duration) * 100;
-                    currentTimeEl.textContent = formatClock(target);
-                    const seekIcon = pendingSeekDelta >= 0 ? "fa-forward" : "fa-backward";
-                    showGestureHud(seekIcon, formatSeekDelta(pendingSeekDelta), formatClock(target), false);
-                } else if (wasGesturing) {
-                    scheduleHudFadeAfterRelease();
-                } else if (video.src) {
-                    const rect = videoWrapper.getBoundingClientRect();
-                    const isLeftHalf = (e.clientX - rect.left) < rect.width / 2;
-                    const side = isLeftHalf ? "left" : "right";
-                    const now = Date.now();
-
-                    suppressNextClick = true;
-                    setTimeout(() => { suppressNextClick = false; }, 320);
-
-                    if (now - lastTapTime < 300 && lastTapSide === side) {
-                        if (singleTapTimer) {
-                            clearTimeout(singleTapTimer);
-                            singleTapTimer = null;
-                        }
-                        lastTapTime = 0;
-                        lastTapSide = null;
-                        if (side === "left") {
-                            applyRelativeSeek(-10);
-                            showGestureHud("fa-rotate-left", "-10s", "", false);
-                        } else {
-                            applyRelativeSeek(10);
-                            showGestureHud("fa-rotate-right", "+10s", "", false);
-                        }
-                    } else {
-                        lastTapTime = now;
-                        lastTapSide = side;
-                        singleTapTimer = setTimeout(() => {
-                            singleTapTimer = null;
-                            if (isAnyFullscreen()) {
-                                const currentlyHidden = videoCard.classList.contains("fs-controls-hidden");
-                                setFullscreenControlsVisible(currentlyHidden);
-                            } else {
-                                toggleVideoPlay();
-                            }
-                        }, 300);
-                    }
-                }
-
-                if (activePointers.size === 0) {
-                    gestureMode = null;
-                }
-            }
-
-            gestureLayer?.addEventListener("pointerup", finishPointerGesture);
-            gestureLayer?.addEventListener("pointercancel", finishPointerGesture);
-
-            function renderThumbnailAt(pct, clientX) {
-                if (!video.src || isNaN(video.duration) || video.duration <= 0 || !thumbPopover || !thumbTimeLabel) return;
-                const targetTime = Math.max(0, Math.min(video.duration, (pct / 100) * video.duration));
-                thumbTimeLabel.textContent = formatClock(targetTime);
-
-                const rowRect = videoProgressBar.parentElement.getBoundingClientRect();
-                const clampedX = Math.max(76, Math.min(rowRect.width - 76, clientX - rowRect.left));
-                thumbPopover.style.left = `${clampedX}px`;
-                thumbPopover.hidden = false;
-
-                if (thumbCtx && video.readyState >= 2) {
-                    try {
-                        thumbCtx.drawImage(video, 0, 0, thumbCanvas.width, thumbCanvas.height);
-                    } catch {}
-                }
-            }
-
-            videoProgressBar.addEventListener("pointermove", (e) => {
+            function updateThumbnailPreview(clientX) {
+                if (!videoEl.src || isNaN(videoEl.duration) || videoEl.duration <= 0) return;
                 const rect = videoProgressBar.getBoundingClientRect();
-                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                renderThumbnailAt(ratio * 100, e.clientX);
-            });
+                const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+                const targetTime = ratio * videoEl.duration;
 
-            videoProgressBar.addEventListener("pointerleave", () => {
-                if (!isSeeking && thumbPopover) thumbPopover.hidden = true;
-            });
+                thumbPopover.hidden = false;
+                thumbTimeLabel.textContent = formatTime(targetTime);
+                const rowRect = videoProgressBar.parentElement.getBoundingClientRect();
+                const clampedLeft = Math.min(rowRect.width - 78, Math.max(78, clientX - rowRect.left));
+                thumbPopover.style.left = `${clampedLeft}px`;
+
+                if (ghostVideo.src !== videoEl.currentSrc) {
+                    ghostVideo.src = videoEl.currentSrc;
+                }
+                if (Math.abs(targetTime - lastThumbSeek) > 0.35 && ghostVideo.readyState >= 1) {
+                    lastThumbSeek = targetTime;
+                    try { ghostVideo.currentTime = targetTime; } catch {}
+                }
+            }
+
+            videoProgressBar.addEventListener("pointermove", (e) => updateThumbnailPreview(e.clientX));
+            videoProgressBar.addEventListener("pointerdown", (e) => updateThumbnailPreview(e.clientX));
+            videoProgressBar.addEventListener("pointerleave", () => { thumbPopover.hidden = true; });
+            videoProgressBar.addEventListener("pointerup", () => { thumbPopover.hidden = true; });
+
+            function formatTime(sec) {
+                if (isNaN(sec) || sec < 0) return "00:00";
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+            }
+
+            function syncVideoIcons() {
+                const paused = videoEl.paused;
+                const muted = videoEl.muted;
+                videoPlayBtn.classList.toggle("fa-pause", !paused);
+                videoPlayBtn.classList.toggle("fa-play", paused);
+                fsPlayBtn.classList.toggle("fa-pause", !paused);
+                fsPlayBtn.classList.toggle("fa-play", paused);
+
+                muteBtn.classList.toggle("fa-volume-xmark", muted);
+                muteBtn.classList.toggle("fa-volume-high", !muted);
+                fsMuteBtn.classList.toggle("fa-volume-xmark", muted);
+                fsMuteBtn.classList.toggle("fa-volume-high", !muted);
+            }
 
             async function persistVideosToIndexedDB() {
                 const records = allVideoTracks.map((v) => ({
@@ -6242,66 +7228,29 @@
             }
 
             function hydrateVideoRecord(rec) {
-                return {
-                    id: rec.id,
-                    playlistId: rec.playlistId || "default-video",
-                    title: rec.title,
-                    fileBlob: rec.fileBlob || null,
-                    file: rec.fileBlob instanceof Blob ? URL.createObjectURL(rec.fileBlob) : ""
-                };
+                const item = { ...rec, playlistId: rec.playlistId || "default-video" };
+                item.url = item.fileBlob instanceof Blob ? URL.createObjectURL(item.fileBlob) : "";
+                return item;
             }
 
-            function formatClock(seconds) {
-                if (!isFinite(seconds) || seconds < 0) return "00:00";
-                const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
-                const secs = String(Math.floor(seconds % 60)).padStart(2, "0");
-                return `${mins}:${secs}`;
-            }
+            async function removeVideoFromPlaylist(videoId) {
+                const idx = allVideoTracks.findIndex((v) => v.id === videoId);
+                if (idx === -1) return;
+                const removed = allVideoTracks[idx];
+                if (removed.url && removed.url.startsWith("blob:")) URL.revokeObjectURL(removed.url);
 
-            function clearStallTimer() {
-                if (stallTimer) {
-                    clearTimeout(stallTimer);
-                    stallTimer = null;
-                }
-            }
-
-            function setVideoPlayingState(playing) {
-                videoPlayBtn.classList.toggle("fa-pause", playing);
-                videoPlayBtn.classList.toggle("fa-play", !playing);
-                fsPlayBtn?.classList.toggle("fa-pause", playing);
-                fsPlayBtn?.classList.toggle("fa-play", !playing);
-                document.body.classList.toggle("video-playing", playing);
-            }
-
-            function playVideoSafe() {
-                if (!video.src) return;
-                ensureVideoAudioDSP();
-                video.play()
-                    .then(() => setVideoPlayingState(true))
-                    .catch(() => setVideoPlayingState(false));
-            }
-
-            async function removeVideoFromPlaylist(index) {
-                if (index < 0 || index >= videoPlaylist.length) return;
-                const targetTrack = videoPlaylist[index];
-                const globalIdx = allVideoTracks.findIndex((v) => v.id === targetTrack.id);
-                if (globalIdx === -1) return;
-
-                const removed = allVideoTracks[globalIdx];
-                if (removed?.file && removed.file.startsWith("blob:")) URL.revokeObjectURL(removed.file);
-
-                const wasCurrent = index === currentVideoIndex;
-                allVideoTracks.splice(globalIdx, 1);
+                const activeIdx = videoPlaylist.findIndex((v) => v.id === videoId);
+                const wasCurrent = currentVideoId === videoId;
+                allVideoTracks.splice(idx, 1);
                 await persistVideosToIndexedDB();
 
                 if (videoPlaylist.length === 0) {
-                    currentVideoIndex = 0;
-                    loadVideoTrack(0, false);
+                    currentVideoId = null;
+                    loadEmptyVideoState();
                 } else if (wasCurrent) {
-                    currentVideoIndex = Math.min(index, videoPlaylist.length - 1);
-                    loadVideoTrack(currentVideoIndex, !video.paused);
+                    const nextVid = videoPlaylist[Math.max(0, Math.min(activeIdx, videoPlaylist.length - 1))];
+                    loadVideoTrackById(nextVid.id, !videoEl.paused);
                 } else {
-                    if (index < currentVideoIndex) currentVideoIndex -= 1;
                     renderVideoPlaylist();
                 }
             }
@@ -6312,476 +7261,429 @@
                     videoPlaylistList.innerHTML = `<li class="playlist-item"><span class="track-label">No videos in this playlist. Tap the folder icon to add videos.</span></li>`;
                     return;
                 }
-                videoPlaylist.forEach((item, idx) => {
+                videoPlaylist.forEach((vid) => {
                     const li = document.createElement("li");
-                    li.className = "playlist-item" + (idx === currentVideoIndex ? " active" : "");
+                    li.className = "playlist-item" + (vid.id === currentVideoId ? " active" : "");
+
                     const icon = document.createElement("i");
                     icon.className = "fa-solid fa-film";
+
                     const label = document.createElement("span");
                     label.className = "track-label";
-                    label.textContent = item.title;
+                    label.textContent = vid.title;
 
                     const delBtn = document.createElement("button");
                     delBtn.type = "button";
-                    delBtn.className = "delete-item-btn fa-solid fa-trash";
+                    delBtn.className = "delete-item-btn fa-solid fa-trash-can";
                     delBtn.title = "Remove video from playlist";
                     delBtn.addEventListener("click", (e) => {
                         e.stopPropagation();
-                        promptPlaylistRemoval("Remove this video from playlist?", () => removeVideoFromPlaylist(idx));
+                        promptPlaylistRemoval(`Remove "${vid.title}" from playlist?`, async () => {
+                            await removeVideoFromPlaylist(vid.id);
+                        });
                     });
 
                     li.appendChild(icon);
                     li.appendChild(label);
                     li.appendChild(delBtn);
-                    li.addEventListener("click", () => {
-                        currentVideoIndex = idx;
-                        loadVideoTrack(idx, true);
-                    });
+
+                    li.addEventListener("click", () => loadVideoTrackById(vid.id, true));
                     videoPlaylistList.appendChild(li);
                 });
             }
 
-            function loadVideoTrack(index, autoPlay = false) {
-                clearStallTimer();
-                if (videoPlaylist.length === 0) {
-                    video.pause();
-                    video.removeAttribute("src");
-                    videoTitle.textContent = "No Video Selected";
-                    videoPlaceholder.classList.remove("hidden");
-                    videoProgressBar.value = 0;
-                    currentTimeEl.textContent = "00:00";
-                    totalDurationEl.textContent = "00:00";
-                    setVideoPlayingState(false);
-                    renderVideoPlaylist();
-                    return;
-                }
-                currentVideoIndex = ((index % videoPlaylist.length) + videoPlaylist.length) % videoPlaylist.length;
-                const item = videoPlaylist[currentVideoIndex];
-                video.src = item.file;
-                video.load();
-                videoTitle.textContent = item.title;
-                videoPlaceholder.classList.add("hidden");
+            function loadEmptyVideoState() {
+                videoEl.pause();
+                videoEl.removeAttribute("src");
+                videoEl.load();
+                videoZoomScale = 1.0;
+                videoBrightness = 1.0;
+                applyVideoVisualTransform();
+                videoPlaceholder.classList.remove("hidden");
+                videoTitle.textContent = "No Video Selected";
                 videoProgressBar.value = 0;
-                currentTimeEl.textContent = "00:00";
-                totalDurationEl.textContent = "00:00";
+                currentTimeText.textContent = "00:00";
+                totalDurationText.textContent = "00:00";
+                syncVideoIcons();
                 renderVideoPlaylist();
+            }
+
+            function loadVideoTrackById(videoId, autoPlay = true) {
+                if (!videoPlaylist.length) {
+                    loadEmptyVideoState();
+                    return;
+                }
+                const track = videoPlaylist.find((v) => v.id === videoId) || videoPlaylist[0];
+                currentVideoId = track.id;
+                ensureVideoAudioDSP();
+                videoEl.src = track.url;
+                videoZoomScale = 1.0;
+                applyVideoVisualTransform();
+                videoPlaceholder.classList.add("hidden");
+                videoTitle.textContent = track.title;
+                videoProgressBar.value = 0;
+                currentTimeText.textContent = "00:00";
+                totalDurationText.textContent = "00:00";
+
                 if (autoPlay) {
-                    playVideoSafe();
+                    videoEl.play().catch(() => {});
+                }
+                syncVideoIcons();
+                renderVideoPlaylist();
+            }
+
+            function toggleVideoPlayback() {
+                if (!videoPlaylist.length) {
+                    videoFileInput.click();
+                    return;
+                }
+                ensureVideoAudioDSP();
+                if (videoEl.paused) {
+                    videoEl.play().catch(() => {});
                 } else {
-                    setVideoPlayingState(false);
+                    videoEl.pause();
                 }
             }
 
-            function toggleVideoPlay() {
-                if (!video.src) return;
-                if (video.paused) playVideoSafe();
-                else {
-                    clearStallTimer();
-                    video.pause();
-                    setVideoPlayingState(false);
-                }
-            }
-
-            function nextVideoTrack(isAutoAdvance = false) {
-                if (videoPlaylist.length === 0) return;
-                if (isAutoAdvance && videoRepeatMode === 2) {
-                    video.currentTime = 0;
-                    playVideoSafe();
-                    return;
-                }
-                if (videoPlaylist.length === 1) {
-                    if (!isAutoAdvance || videoRepeatMode === 1) {
-                        video.currentTime = 0;
-                        playVideoSafe();
-                    } else {
-                        setVideoPlayingState(false);
+            function pickNextVideoIndex(currentIdx) {
+                if (videoShuffle && videoPlaylist.length > 1) {
+                    let nextIdx = currentIdx;
+                    while (nextIdx === currentIdx) {
+                        nextIdx = Math.floor(Math.random() * videoPlaylist.length);
                     }
+                    return nextIdx;
+                }
+                return (currentIdx + 1) % videoPlaylist.length;
+            }
+
+            function nextVideoTrack(fromAutoEnd = false) {
+                if (!videoPlaylist.length) return;
+                const idx = Math.max(0, videoPlaylist.findIndex((v) => v.id === currentVideoId));
+
+                if (fromAutoEnd && videoRepeatMode === 2) {
+                    loadVideoTrackById(videoPlaylist[idx].id, true);
                     return;
                 }
-                if (videoShuffle) {
-                    const candidates = videoPlaylist.map((_, i) => i).filter((i) => i !== currentVideoIndex);
-                    const nextIdx = candidates[Math.floor(Math.random() * candidates.length)];
-                    loadVideoTrack(nextIdx, true);
+
+                if (fromAutoEnd && videoRepeatMode === 0 && !videoShuffle && idx === videoPlaylist.length - 1) {
+                    syncVideoIcons();
                     return;
                 }
-                if (isAutoAdvance && videoRepeatMode === 0 && currentVideoIndex + 1 >= videoPlaylist.length) {
-                    setVideoPlayingState(false);
-                    return;
-                }
-                loadVideoTrack(currentVideoIndex + 1, true);
+
+                const nextIdx = pickNextVideoIndex(idx);
+                loadVideoTrackById(videoPlaylist[nextIdx].id, true);
             }
 
             function prevVideoTrack() {
-                if (videoPlaylist.length === 0) return;
-                if (videoShuffle && videoPlaylist.length > 1) {
-                    const candidates = videoPlaylist.map((_, i) => i).filter((i) => i !== currentVideoIndex);
-                    const prevIdx = candidates[Math.floor(Math.random() * candidates.length)];
-                    loadVideoTrack(prevIdx, true);
-                    return;
-                }
-                loadVideoTrack(currentVideoIndex - 1, true);
+                if (!videoPlaylist.length) return;
+                const idx = Math.max(0, videoPlaylist.findIndex((v) => v.id === currentVideoId));
+                const prevIdx = (idx - 1 + videoPlaylist.length) % videoPlaylist.length;
+                loadVideoTrackById(videoPlaylist[prevIdx].id, true);
             }
 
-            function toggleMute() {
-                video.muted = !video.muted;
-                syncMuteIconsFromState();
+            function toggleVideoMute() {
+                videoEl.muted = !videoEl.muted;
+                syncVideoIcons();
             }
 
-            function isAnyFullscreen() {
+            let fsHideTimer = null;
+            function isVideoFullscreen() {
                 return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
             }
 
-            function clearFullscreenHideTimer() {
-                if (fsHideTimer) {
-                    clearTimeout(fsHideTimer);
-                    fsHideTimer = null;
-                }
-            }
-
-            function setFullscreenControlsVisible(visible) {
-                clearFullscreenHideTimer();
-                if (!isAnyFullscreen()) {
-                    videoCard.classList.remove("fs-controls-hidden");
-                    return;
-                }
-                if (visible) {
-                    videoCard.classList.remove("fs-controls-hidden");
-                    fsHideTimer = setTimeout(() => {
-                        if (isAnyFullscreen()) {
-                            videoCard.classList.add("fs-controls-hidden");
-                        }
-                    }, FS_HIDE_DELAY_MS);
-                } else {
-                    videoCard.classList.add("fs-controls-hidden");
-                }
-            }
-
-            function syncFullscreenIcon() {
-                const active = isAnyFullscreen();
-                fullscreenBtn.classList.toggle("fa-compress", active);
-                fullscreenBtn.classList.toggle("fa-expand", !active);
-                if (active) {
-                    setFullscreenControlsVisible(true);
-                } else {
-                    clearFullscreenHideTimer();
-                    videoCard.classList.remove("fs-controls-hidden");
-                }
+            function showFullscreenControlsTemporarily() {
+                if (!isVideoFullscreen()) return;
+                videoCard.classList.remove("fs-controls-hidden");
+                clearTimeout(fsHideTimer);
+                fsHideTimer = setTimeout(() => {
+                    if (isVideoFullscreen() && !videoEl.paused) {
+                        videoCard.classList.add("fs-controls-hidden");
+                    }
+                }, 2600);
             }
 
             async function toggleFullscreen() {
-                if (!isAnyFullscreen()) {
-                    try {
+                try {
+                    if (!isVideoFullscreen()) {
                         if (videoCard.requestFullscreen) {
                             await videoCard.requestFullscreen();
                         } else if (videoCard.webkitRequestFullscreen) {
                             videoCard.webkitRequestFullscreen();
-                        } else if (video.webkitEnterFullscreen) {
-                            video.webkitEnterFullscreen();
+                        } else if (videoEl.webkitEnterFullscreen) {
+                            videoEl.webkitEnterFullscreen();
                         }
-                    } catch {}
-                } else {
-                    try {
-                        if (document.exitFullscreen) {
-                            await document.exitFullscreen();
-                        } else if (document.webkitExitFullscreen) {
-                            document.webkitExitFullscreen();
-                        }
-                    } catch {}
-                }
-            }
-
-            function scheduleStallRecovery() {
-                clearStallTimer();
-                if (video.paused || video.ended || !video.src) return;
-                stallTimer = setTimeout(() => {
-                    if (!video.paused && !video.ended && video.src) {
-                        const resumeAt = video.currentTime;
-                        video.load();
-                        video.currentTime = resumeAt;
-                        playVideoSafe();
+                    } else if (document.exitFullscreen) {
+                        await document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
                     }
-                }, 2500);
+                } catch {}
             }
 
-            video.addEventListener("loadedmetadata", () => {
-                totalDurationEl.textContent = formatClock(video.duration);
-            });
-            video.addEventListener("timeupdate", () => {
-                if (!isSeeking && !isNaN(video.duration) && video.duration > 0) {
-                    videoProgressBar.value = (video.currentTime / video.duration) * 100;
-                    currentTimeEl.textContent = formatClock(video.currentTime);
+            document.addEventListener("fullscreenchange", () => {
+                if (isVideoFullscreen()) {
+                    showFullscreenControlsTemporarily();
+                } else {
+                    clearTimeout(fsHideTimer);
+                    videoCard.classList.remove("fs-controls-hidden");
                 }
             });
-            video.addEventListener("playing", () => {
-                clearStallTimer();
-                setVideoPlayingState(true);
+
+            videoCard.addEventListener("mousemove", showFullscreenControlsTemporarily);
+            videoCard.addEventListener("touchstart", showFullscreenControlsTemporarily, { passive: true });
+
+            videoPlayBtn.addEventListener("click", toggleVideoPlayback);
+            videoPrevBtn.addEventListener("click", prevVideoTrack);
+            videoNextBtn.addEventListener("click", () => nextVideoTrack(false));
+            overlayPipBtn.addEventListener("click", () => {
+                requestOverlayPermissionThenRun(triggerFloatingVideoBox);
             });
-            video.addEventListener("pause", () => {
-                clearStallTimer();
-                setVideoPlayingState(false);
+            muteBtn.addEventListener("click", toggleVideoMute);
+            fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+            fsPlayBtn.addEventListener("click", () => { toggleVideoPlayback(); showFullscreenControlsTemporarily(); });
+            fsPrevBtn.addEventListener("click", () => { prevVideoTrack(); showFullscreenControlsTemporarily(); });
+            fsNextBtn.addEventListener("click", () => { nextVideoTrack(false); showFullscreenControlsTemporarily(); });
+            fsMuteBtn.addEventListener("click", () => { toggleVideoMute(); showFullscreenControlsTemporarily(); });
+            fsExitBtn.addEventListener("click", toggleFullscreen);
+
+            videoEl.addEventListener("play", () => {
+                document.body.classList.add("video-playing");
+                syncVideoIcons();
             });
-            video.addEventListener("waiting", scheduleStallRecovery);
-            video.addEventListener("stalled", scheduleStallRecovery);
-            video.addEventListener("ended", () => {
-                clearStallTimer();
+            videoEl.addEventListener("pause", () => {
+                document.body.classList.remove("video-playing");
+                syncVideoIcons();
+                videoCard.classList.remove("fs-controls-hidden");
+            });
+            videoEl.addEventListener("ended", () => {
+                document.body.classList.remove("video-playing");
                 nextVideoTrack(true);
             });
-            video.addEventListener("error", () => {
-                clearStallTimer();
-                setTimeout(() => nextVideoTrack(true), 300);
+
+            videoEl.addEventListener("loadedmetadata", () => {
+                totalDurationText.textContent = formatTime(videoEl.duration);
+            });
+
+            videoEl.addEventListener("timeupdate", () => {
+                if (!isNaN(videoEl.duration) && videoEl.duration > 0) {
+                    videoProgressBar.value = (videoEl.currentTime / videoEl.duration) * 100;
+                    currentTimeText.textContent = formatTime(videoEl.currentTime);
+                }
             });
 
             videoProgressBar.addEventListener("input", () => {
-                isSeeking = true;
-                if (!isNaN(video.duration) && video.duration > 0) {
-                    const previewTime = (videoProgressBar.value / 100) * video.duration;
-                    currentTimeEl.textContent = formatClock(previewTime);
-                    renderThumbnailAt(
-                        videoProgressBar.value,
-                        videoProgressBar.getBoundingClientRect().left +
-                            (videoProgressBar.value / 100) * videoProgressBar.getBoundingClientRect().width
-                    );
+                if (!isNaN(videoEl.duration)) {
+                    videoEl.currentTime = (videoProgressBar.value / 100) * videoEl.duration;
                 }
             });
-
-            videoProgressBar.addEventListener("change", () => {
-                if (!isNaN(video.duration) && video.duration > 0) {
-                    video.currentTime = (videoProgressBar.value / 100) * video.duration;
-                }
-                isSeeking = false;
-                if (thumbPopover) thumbPopover.hidden = true;
-            });
-
-            videoPlayBtn.addEventListener("click", toggleVideoPlay);
-            videoNextBtn.addEventListener("click", () => nextVideoTrack(false));
-            videoPrevBtn.addEventListener("click", prevVideoTrack);
-            muteBtn.addEventListener("click", toggleMute);
-            fullscreenBtn.addEventListener("click", toggleFullscreen);
-
-            overlayPipBtn?.addEventListener("click", () => {
-                requestOverlayPermissionThenRun(triggerFloatingVideoBox);
-            });
-
-            fsPlayBtn?.addEventListener("click", (e) => {
-                e.stopPropagation();
-                toggleVideoPlay();
-                setFullscreenControlsVisible(true);
-            });
-            fsPrevBtn?.addEventListener("click", (e) => {
-                e.stopPropagation();
-                prevVideoTrack();
-                setFullscreenControlsVisible(true);
-            });
-            fsNextBtn?.addEventListener("click", (e) => {
-                e.stopPropagation();
-                nextVideoTrack(false);
-                setFullscreenControlsVisible(true);
-            });
-            fsMuteBtn?.addEventListener("click", (e) => {
-                e.stopPropagation();
-                toggleMute();
-                setFullscreenControlsVisible(true);
-            });
-            fsExitBtn?.addEventListener("click", async (e) => {
-                e.stopPropagation();
-                clearFullscreenHideTimer();
-                if (isAnyFullscreen()) {
-                    await toggleFullscreen();
-                }
-            });
-
-            fsControlsOverlay?.addEventListener("pointerdown", () => {
-                setFullscreenControlsVisible(true);
-            });
-            fsControlsOverlay?.addEventListener("pointermove", () => {
-                setFullscreenControlsVisible(true);
-            });
-
-            videoCard.addEventListener("pointermove", () => {
-                if (isAnyFullscreen()) {
-                    setFullscreenControlsVisible(true);
-                }
-            });
-
-            videoWrapper.addEventListener("click", () => {
-                if (suppressNextClick) {
-                    suppressNextClick = false;
-                    return;
-                }
-                if (isAnyFullscreen()) {
-                    const currentlyHidden = videoCard.classList.contains("fs-controls-hidden");
-                    setFullscreenControlsVisible(currentlyHidden);
-                } else {
-                    toggleVideoPlay();
-                }
-            });
-
-            document.addEventListener("fullscreenchange", syncFullscreenIcon);
-            document.addEventListener("webkitfullscreenchange", syncFullscreenIcon);
 
             videoUploadBtn.addEventListener("click", () => videoFileInput.click());
-            videoFileInput.addEventListener("change", async (event) => {
-                const files = Array.from(event.target.files || []);
-                if (files.length === 0) return;
-                const startIdx = videoPlaylist.length;
+            videoFileInput.addEventListener("change", async (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                const wasEmpty = videoPlaylist.length === 0;
+                let firstAddedId = null;
+
                 files.forEach((file) => {
-                    allVideoTracks.push(hydrateVideoRecord({
+                    const item = hydrateVideoRecord({
                         id: `vid-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
                         playlistId: activeVideoPlaylistId,
                         title: file.name.replace(/\.[^/.]+$/, ""),
                         fileBlob: file
-                    }));
+                    });
+                    if (!firstAddedId) firstAddedId = item.id;
+                    allVideoTracks.push(item);
                 });
+
                 await persistVideosToIndexedDB();
-                currentVideoIndex = startIdx;
-                loadVideoTrack(currentVideoIndex, true);
+                if (wasEmpty && firstAddedId) {
+                    loadVideoTrackById(firstAddedId, true);
+                } else {
+                    renderVideoPlaylist();
+                }
                 videoFileInput.value = "";
             });
 
-            // --- Hydrate All Data from Local Profile Store & IndexedDB on Startup ---
-            (async function hydrateFromStorage() {
-                await LyricsVault.loadAllIntoMemory();
+            // --- Initial IndexedDB Boot & Firebase Auth State Hydration ---
+            (async function hydrateSavedLibrary() {
+                try {
+                    const [
+                        savedSongs,
+                        savedVideos,
+                        savedMusicPlaylists,
+                        savedActiveMusicPlId,
+                        savedVideoPlaylists,
+                        savedActiveVideoPlId,
+                        savedVolPct,
+                        savedVolPerm,
+                        savedOverlayPerm,
+                        savedEqPreset,
+                        savedEqGains,
+                        savedMusicSurround,
+                        savedMusicShuffle,
+                        savedMusicRepeat,
+                        savedVideoShuffle,
+                        savedVideoRepeat,
+                        savedAlarm,
+                        savedDarkMode,
+                        savedOpeningAnim,
+                        lastSeenAppVersion
+                    ] = await Promise.all([
+                        MediaDB.getAll(MediaDB.STORES.SONGS),
+                        MediaDB.getAll(MediaDB.STORES.VIDEOS),
+                        MediaDB.getSetting("musicPlaylists", [{ id: "default-music", name: "My Music" }]),
+                        MediaDB.getSetting("activeMusicPlaylistId", "default-music"),
+                        MediaDB.getSetting("videoPlaylists", [{ id: "default-video", name: "My Videos" }]),
+                        MediaDB.getSetting("activeVideoPlaylistId", "default-video"),
+                        MediaDB.getSetting("volumePct", 80),
+                        MediaDB.getSetting("highVolumeGranted", false),
+                        MediaDB.getSetting("overlayPermission", "prompt"),
+                        MediaDB.getSetting("eqPresetState", "flat"),
+                        MediaDB.getSetting("eqGainsState", [0, 0, 0, 0, 0]),
+                        MediaDB.getSetting("musicSurroundEnabled", false),
+                        MediaDB.getSetting("musicShuffle", false),
+                        MediaDB.getSetting("musicRepeatMode", 0),
+                        MediaDB.getSetting("videoShuffle", false),
+                        MediaDB.getSetting("videoRepeatMode", 0),
+                        MediaDB.getSetting("alarmConfig", { enabled: false, time: "07:00", songId: "", rampSec: 30, firedToday: "" }),
+                        MediaDB.getSetting("darkModeEnabled", false),
+                        MediaDB.getSetting("openingAnimationEnabled", true),
+                        MediaDB.getSetting("lastSeenAppVersion", null)
+                    ]);
 
-                const profileBundle = await LocalProfileStore.loadAll();
-                localProfile = profileBundle.profile;
-                totalPlaySeconds = profileBundle.playSeconds;
+                    const loadedProfileState = await LocalProfileStore.loadAll();
+                    localProfile = loadedProfileState.profile;
+                    totalPlaySeconds = loadedProfileState.playSeconds;
 
-                const savedDark = await MediaDB.getSetting("darkModeEnabled", false);
-                applyDarkMode(Boolean(savedDark), false);
+                    openingAnimationEnabled = Boolean(savedOpeningAnim);
+                    syncOpeningAnimationUI();
+                    applyDarkMode(Boolean(savedDarkMode), false);
+                    syncProfileUI();
 
-                const savedAnim = await MediaDB.getSetting("openingAnimationEnabled", true);
-                openingAnimationEnabled = savedAnim !== false;
-                syncOpeningAnimationUI();
+                    await LyricsVault.loadAllIntoMemory();
 
-                const savedMusicSurround = await MediaDB.getSetting("musicSurroundEnabled", false);
-                musicSurroundEnabled = Boolean(savedMusicSurround);
-                syncMusicSurroundUI();
+                    musicPlaylists = Array.isArray(savedMusicPlaylists) && savedMusicPlaylists.length
+                        ? savedMusicPlaylists
+                        : [{ id: "default-music", name: "My Music" }];
+                    activeMusicPlaylistId = musicPlaylists.some((p) => p.id === savedActiveMusicPlId)
+                        ? savedActiveMusicPlId
+                        : musicPlaylists[0].id;
+                    renderMusicPlaylistSelector();
 
-                const savedMPlaylists = await MediaDB.getSetting("musicPlaylists", null);
-                if (Array.isArray(savedMPlaylists) && savedMPlaylists.length > 0) {
-                    musicPlaylists = savedMPlaylists;
-                }
-                const savedActiveMPl = await MediaDB.getSetting("activeMusicPlaylistId", null);
-                if (savedActiveMPl && musicPlaylists.some((p) => p.id === savedActiveMPl)) {
-                    activeMusicPlaylistId = savedActiveMPl;
-                } else {
-                    activeMusicPlaylistId = musicPlaylists[0]?.id || "default-music";
-                }
-                renderMusicPlaylistSelector();
+                    videoPlaylists = Array.isArray(savedVideoPlaylists) && savedVideoPlaylists.length
+                        ? savedVideoPlaylists
+                        : [{ id: "default-video", name: "My Videos" }];
+                    activeVideoPlaylistId = videoPlaylists.some((p) => p.id === savedActiveVideoPlId)
+                        ? savedActiveVideoPlId
+                        : videoPlaylists[0].id;
+                    renderVideoPlaylistSelector();
 
-                const savedVPlaylists = await MediaDB.getSetting("videoPlaylists", null);
-                if (Array.isArray(savedVPlaylists) && savedVPlaylists.length > 0) {
-                    videoPlaylists = savedVPlaylists;
-                }
-                const savedActiveVPl = await MediaDB.getSetting("activeVideoPlaylistId", null);
-                if (savedActiveVPl && videoPlaylists.some((p) => p.id === savedActiveVPl)) {
-                    activeVideoPlaylistId = savedActiveVPl;
-                } else {
-                    activeVideoPlaylistId = videoPlaylists[0]?.id || "default-video";
-                }
-                renderVideoPlaylistSelector();
+                    highVolumeGranted = Boolean(savedVolPerm);
+                    overlayPermission = savedOverlayPerm || "prompt";
+                    applyVolumeGain(typeof savedVolPct === "number" ? savedVolPct : 80);
 
-                const savedVolPerm = await MediaDB.getSetting("highVolumeGranted", false);
-                highVolumeGranted = Boolean(savedVolPerm);
+                    eqPresetState = savedEqPreset || "flat";
+                    eqGainsState = Array.isArray(savedEqGains) && savedEqGains.length === 5 ? savedEqGains : [0, 0, 0, 0, 0];
+                    applyEQStateToUIAndFilters();
 
-                const savedVol = await MediaDB.getSetting("volumePct", 80);
-                applyVolumeGain(typeof savedVol === "number" ? savedVol : 80);
+                    musicSurroundEnabled = Boolean(savedMusicSurround);
+                    syncMusicSurroundUI();
 
-                const savedEqPreset = await MediaDB.getSetting("eqPresetState", "flat");
-                const savedEqGains = await MediaDB.getSetting("eqGainsState", [0, 0, 0, 0, 0]);
-                eqPresetState = savedEqPreset || "flat";
-                if (Array.isArray(savedEqGains) && savedEqGains.length === 5) {
-                    eqGainsState = savedEqGains.map((n) => Number(n) || 0);
-                }
-                applyEQStateToUIAndFilters();
+                    musicShuffle = Boolean(savedMusicShuffle);
+                    musicRepeatMode = Number(savedMusicRepeat) || 0;
+                    videoShuffle = Boolean(savedVideoShuffle);
+                    videoRepeatMode = Number(savedVideoRepeat) || 0;
+                    syncShuffleAndRepeatUI();
 
-                musicShuffle = Boolean(await MediaDB.getSetting("musicShuffle", false));
-                musicRepeatMode = Number(await MediaDB.getSetting("musicRepeatMode", 0)) || 0;
-                videoShuffle = Boolean(await MediaDB.getSetting("videoShuffle", false));
-                videoRepeatMode = Number(await MediaDB.getSetting("videoRepeatMode", 0)) || 0;
-                syncShuffleAndRepeatUI();
-
-                const savedAlarm = await MediaDB.getSetting("alarmConfig", null);
-                if (savedAlarm && typeof savedAlarm === "object") {
-                    alarmConfig = { ...alarmConfig, ...savedAlarm };
-                    if (alarmTimeInput) alarmTimeInput.value = alarmConfig.time || "07:00";
-                    if (alarmRampInput) alarmRampInput.value = alarmConfig.rampSec || 30;
-                    if (alarmStatusLabel) {
-                        alarmStatusLabel.textContent = alarmConfig.enabled ? `Armed for ${alarmConfig.time}` : "Off";
+                    if (savedAlarm && typeof savedAlarm === "object") {
+                        alarmConfig = { ...alarmConfig, ...savedAlarm };
+                        alarmTimeInput.value = alarmConfig.time || "07:00";
+                        alarmRampInput.value = alarmConfig.rampSec || 30;
+                        if (alarmStatusLabel) {
+                            alarmStatusLabel.textContent = alarmConfig.enabled ? `Armed for ${alarmConfig.time}` : "Off";
+                        }
                     }
-                }
 
-                const savedOverlayPerm = await MediaDB.getSetting("overlayPermission", "prompt");
-                overlayPermission = savedOverlayPerm || "prompt";
+                    allMusicTracks = savedSongs.map(hydrateSongRecord);
+                    syncActiveMusicPlaylistView();
+                    populateAlarmSongOptions();
 
-                const savedSurround = await MediaDB.getSetting("videoSurround", false);
-                surroundEnabled = Boolean(savedSurround);
-                surroundToggleBtn?.classList.toggle("active", surroundEnabled);
+                    if (musicPlaylist.length > 0) {
+                        loadMusicTrackById(musicPlaylist[0].id, null, false);
+                    } else {
+                        loadEmptyMusicState();
+                    }
 
-                const savedNormalise = await MediaDB.getSetting("videoNormalise", true);
-                normaliseEnabled = savedNormalise !== false;
-                normaliseToggleBtn?.classList.toggle("active", normaliseEnabled);
+                    allVideoTracks = savedVideos.map(hydrateVideoRecord);
+                    syncActiveVideoPlaylistView();
+                    if (videoPlaylist.length > 0) {
+                        loadVideoTrackById(videoPlaylist[0].id, false);
+                    } else {
+                        loadEmptyVideoState();
+                    }
 
-                const songRecords = await MediaDB.getAll(MediaDB.STORES.SONGS);
-                if (songRecords.length > 0) {
-                    allMusicTracks = songRecords.map((rec) => {
-                        const hydrated = hydrateSongRecord(rec);
-                        if (!rec.playlistId && musicPlaylists.length > 0) {
-                            hydrated.playlistId = activeMusicPlaylistId;
+                    // Listen for Firebase Auth state (auto-migrates existing Option A Local Profile name on Sign Up)
+                    onAuthStateChanged(firebaseAuth, async (user) => {
+                        currentFirebaseUser = user || null;
+                        if (user) {
+                            try {
+                                const cloudDoc = await FirebaseAccountService.fetchUserProfile(user.uid);
+                                localProfile = await LocalProfileStore.saveProfile({
+                                    ...localProfile,
+                                    uid: user.uid,
+                                    username: cloudDoc?.username || localProfile.username || "",
+                                    name: cloudDoc?.displayName || user.displayName || localProfile.name || "Listener",
+                                    bio: cloudDoc?.bio !== undefined ? cloudDoc.bio : localProfile.bio,
+                                    avatarType: cloudDoc?.avatarType || (String(cloudDoc?.profilePicUrl || "").startsWith("data:image/") ? "image" : "emoji"),
+                                    avatarData: cloudDoc?.profilePicUrl || localProfile.avatarData || "🎧",
+                                    publicPlaylistsEnabled: cloudDoc?.publicPlaylistsEnabled !== undefined
+                                        ? Boolean(cloudDoc.publicPlaylistsEnabled)
+                                        : localProfile.publicPlaylistsEnabled,
+                                    guestDismissedAuth: true,
+                                    setupCompleted: true
+                                });
+                                await syncCloudIfSignedIn();
+                            } catch {}
+                            syncProfileUI();
+                            if (welcomeScreenEl) welcomeScreenEl.hidden = true;
+                            if (!initialBootHandled) {
+                                initialBootHandled = true;
+                                runOpeningSplashIfEnabled();
+                            }
+                        } else {
+                            if (localProfile.uid) {
+                                localProfile = await LocalProfileStore.saveProfile({
+                                    ...localProfile,
+                                    uid: "",
+                                    username: ""
+                                });
+                            }
+                            syncProfileUI();
+                            if (!initialBootHandled) {
+                                initialBootHandled = true;
+                                if (!localProfile.guestDismissedAuth) {
+                                    openAuthScreen("signup");
+                                } else {
+                                    if (welcomeScreenEl) welcomeScreenEl.hidden = true;
+                                    runOpeningSplashIfEnabled();
+                                }
+                            }
                         }
-                        return hydrated;
                     });
-                } else {
-                    allMusicTracks = [];
-                }
-                syncActiveMusicPlaylistView();
-                populateAlarmSongOptions();
 
-                if (musicPlaylist.length > 0) {
-                    currentTrackId = musicPlaylist[0].id;
-                    loadMusicTrackById(currentTrackId, null, false);
-                } else {
-                    currentTrackId = null;
+                    if (lastSeenAppVersion !== CURRENT_APP_VERSION) {
+                        openUpdateNotesModal(lastSeenAppVersion);
+                    }
+                } catch {
+                    if (!localProfile.guestDismissedAuth) {
+                        openAuthScreen("signup");
+                    } else {
+                        if (welcomeScreenEl) welcomeScreenEl.hidden = true;
+                        runOpeningSplashIfEnabled();
+                    }
                     loadEmptyMusicState();
-                }
-
-                const videoRecords = await MediaDB.getAll(MediaDB.STORES.VIDEOS);
-                if (videoRecords.length > 0) {
-                    allVideoTracks = videoRecords.map((rec) => {
-                        const hydrated = hydrateVideoRecord(rec);
-                        if (!rec.playlistId && videoPlaylists.length > 0) {
-                            hydrated.playlistId = activeVideoPlaylistId;
-                        }
-                        return hydrated;
-                    });
-                } else {
-                    allVideoTracks = [];
-                }
-                syncActiveVideoPlaylistView();
-
-                if (videoPlaylist.length > 0) {
-                    currentVideoIndex = 0;
-                    loadVideoTrack(0, false);
-                } else {
-                    loadVideoTrack(0, false);
-                }
-
-                syncProfileUI();
-
-                // Show first-time setup only when no name is saved and setup hasn't been completed yet
-                const needsFirstTimeSetup = !localProfile.setupCompleted && !localProfile.name;
-                if (needsFirstTimeSetup) {
-                    showFirstTimeSetupScreen();
-                } else {
-                    if (welcomeScreenEl) welcomeScreenEl.hidden = true;
-                    runOpeningSplashIfEnabled();
-                }
-
-                const lastSeenVersion = await MediaDB.getSetting("lastSeenAppVersion", null);
-                if (!lastSeenVersion) {
-                    await MediaDB.setSetting("lastSeenAppVersion", CURRENT_APP_VERSION);
-                } else if (lastSeenVersion !== CURRENT_APP_VERSION) {
-                    openUpdateNotesModal(lastSeenVersion);
+                    loadEmptyVideoState();
                 }
             })();
         });
