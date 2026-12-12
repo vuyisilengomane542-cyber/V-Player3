@@ -31,6 +31,17 @@
             box-sizing: border-box;
         }
 
+        /* Author display rules (flex, inline-flex...) otherwise defeat the hidden attribute */
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Signed out: show only the sign-in notice, not the empty chat list / thread placeholder */
+        .dm-card.dm-signed-out .dm-chat-list,
+        .dm-card.dm-signed-out .dm-thread-panel {
+            display: none !important;
+        }
+
         html {
             scroll-behavior: smooth;
             overflow-x: hidden;
@@ -4535,45 +4546,6 @@
         </section>
     </div>
 
-    <!-- Desktop Left Sidebar -->
-    <aside class="desktop-sidebar" aria-label="Desktop Sidebar Navigation">
-        <div>
-            <button type="button" class="sidebar-brand" data-view="music">
-                <i class="fa-solid fa-compact-disc"></i>
-                <span>V-PLAYER</span>
-                <span class="version-tag">v12.2</span>
-            </button>
-
-            <div class="sidebar-nav-list">
-                <button type="button" class="sidebar-nav-btn active" data-view="music">
-                    <i class="fa-solid fa-music"></i>
-                    <span>Music</span>
-                </button>
-                <button type="button" class="sidebar-nav-btn" data-view="video">
-                    <i class="fa-solid fa-film"></i>
-                    <span>Video</span>
-                </button>
-                <button type="button" class="sidebar-nav-btn" data-view="messages">
-                    <i class="fa-solid fa-message"></i>
-                    <span>Messages</span>
-                </button>
-                <button type="button" class="sidebar-nav-btn" data-view="profile">
-                    <i class="fa-solid fa-user"></i>
-                    <span>My Profile</span>
-                </button>
-                <button type="button" class="sidebar-nav-btn" data-view="settings">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Settings</span>
-                </button>
-            </div>
-        </div>
-
-        <div class="sidebar-footer-note">
-            <span>V-Player Desktop</span>
-            <span>v12.2</span>
-        </div>
-    </aside>
-
     <!-- Mobile Bottom Navigation Bar -->
     <nav class="bottom-nav" aria-label="Bottom Navigation">
         <div class="bottom-nav-inner">
@@ -5633,20 +5605,29 @@
                     throw new Error("No internet - please check connection");
                 }
                 const qText = String(searchTerm || "").trim().toLowerCase().replace(/^@+/, "");
-                const usersQuery = query(collection(firestoreDb, "users"), limit(50));
-                const snap = await getDocs(usersQuery);
-                const results = [];
-                snap.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    if (!data) return;
-                    if (currentUid && (data.uid === currentUid || docSnap.id === currentUid)) return;
-                    const uname = String(data.usernameLower || data.username || "").toLowerCase();
-                    const dname = String(data.displayNameLower || data.displayName || "").toLowerCase();
-                    if (!qText || uname.includes(qText) || dname.includes(qText)) {
-                        results.push(normalizeUserDocData(data, docSnap.id));
-                    }
+                const usersCol = collection(firestoreDb, "users");
+                // Prefix queries reach every user; the 50-user sample keeps the old "contains" matching.
+                const queries = [query(usersCol, limit(50))];
+                if (qText) {
+                    queries.push(query(usersCol, where("usernameLower", ">=", qText), where("usernameLower", "<=", qText + "\uf8ff"), limit(25)));
+                    queries.push(query(usersCol, where("displayNameLower", ">=", qText), where("displayNameLower", "<=", qText + "\uf8ff"), limit(25)));
+                }
+                const snaps = await Promise.all(queries.map((q) => getDocs(q).catch(() => null)));
+                const found = new Map();
+                snaps.forEach((snap) => {
+                    if (!snap) return;
+                    snap.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        if (!data || found.has(docSnap.id)) return;
+                        if (currentUid && (data.uid === currentUid || docSnap.id === currentUid)) return;
+                        const uname = String(data.usernameLower || data.username || "").toLowerCase();
+                        const dname = String(data.displayNameLower || data.displayName || "").toLowerCase();
+                        if (!qText || uname.includes(qText) || dname.includes(qText)) {
+                            found.set(docSnap.id, normalizeUserDocData(data, docSnap.id));
+                        }
+                    });
                 });
-                return results;
+                return [...found.values()];
             }
 
             // --- Follow System ---
@@ -5865,7 +5846,7 @@
                 } catch {}
             }
 
-            async function deleteMessageForEveryone(conversationId, messageId) {
+            async function deleteMessageForEveryone(conversationId, messageId, isLatest = false) {
                 if (!conversationId || !messageId) return;
                 const msgRef = doc(firestoreDb, "conversations", conversationId, "messages", messageId);
                 try {
@@ -5874,10 +5855,12 @@
                         text: "",
                         reactions: {}
                     });
-                    await setDoc(doc(firestoreDb, "conversations", conversationId), {
-                        lastMessage: "🚫 This message was deleted",
-                        updatedAt: serverTimestamp()
-                    }, { merge: true });
+                    if (isLatest) {
+                        await setDoc(doc(firestoreDb, "conversations", conversationId), {
+                            lastMessage: "🚫 This message was deleted",
+                            updatedAt: serverTimestamp()
+                        }, { merge: true });
+                    }
                 } catch {}
             }
 
@@ -6074,6 +6057,8 @@
             let activePeerPresence = { isOnline: false, lastSeen: null };
             let activePeerIsTyping = false;
             let activeReplyTarget = null;
+            let activeConversationLastMessageId = null;
+            let signupInFlight = false;
             let selectedContextMessage = null;
             let typingIdleTimer = null;
             let isCurrentlySendingTyping = false;
@@ -6547,6 +6532,8 @@
             }
 
             function runOpeningSplashIfEnabled() {
+                if (splashExitTimer) clearTimeout(splashExitTimer);
+                if (splashHideTimer) clearTimeout(splashHideTimer);
                 syncProfileUI();
                 if (!splashScreenEl) return;
                 if (!openingAnimationEnabled) {
@@ -6609,6 +6596,7 @@
                 }
 
                 if (signupSubmitBtn) signupSubmitBtn.disabled = true;
+                signupInFlight = true;
                 try {
                     const createdProfile = await FirebaseAccountService.signUpWithUniqueUsername({
                         email,
@@ -6631,11 +6619,15 @@
                     });
                     syncProfileUI();
                     await refreshMyFollowCounts();
+                    subscribeToConversationsList();
+                    renderDmListOrThread();
+                    initialBootHandled = true;
                     if (welcomeScreenEl) welcomeScreenEl.hidden = true;
                     runOpeningSplashIfEnabled();
                 } catch (err) {
                     showAuthFeedback(FirebaseAccountService.mapFirebaseError(err), true);
                 } finally {
+                    signupInFlight = false;
                     if (signupSubmitBtn) signupSubmitBtn.disabled = false;
                 }
             });
@@ -7121,7 +7113,8 @@
                 if (activeConversationId && selectedContextMessage && selectedContextMessage.senderId === localProfile.uid) {
                     await FirebaseAccountService.deleteMessageForEveryone(
                         activeConversationId,
-                        selectedContextMessage.id
+                        selectedContextMessage.id,
+                        selectedContextMessage.id === activeConversationLastMessageId
                     );
                 }
                 closeMessageActionSheet();
@@ -7140,6 +7133,8 @@
 
             function renderDmListOrThread() {
                 syncChatFullscreenMode();
+                const dmCardEl = dmListPanel ? dmListPanel.parentElement : null;
+                if (dmCardEl) dmCardEl.classList.toggle("dm-signed-out", !(currentFirebaseUser && localProfile.uid));
                 if (!currentFirebaseUser || !localProfile.uid) {
                     if (dmSignedOutNotice) dmSignedOutNotice.hidden = false;
                     if (dmListPanel) {
@@ -7244,7 +7239,7 @@
 
                         const nameEl = document.createElement("span");
                         nameEl.className = "dm-chat-name";
-                        nameEl.textContent = peerMeta.displayName || `@${peerMeta.username}` || "Listener";
+                        nameEl.textContent = peerMeta.displayName || (peerMeta.username ? `@${peerMeta.username}` : "Listener");
 
                         const prevEl = document.createElement("span");
                         if (peerTyping) {
@@ -7337,7 +7332,7 @@
                 activePeerIsTyping = false;
 
                 renderAvatarIntoContainer(dmPeerAvatar, peerUser.avatarType, peerUser.profilePicUrl, peerUser.displayName);
-                if (dmPeerName) dmPeerName.textContent = peerUser.displayName || `@${peerUser.username}` || "Listener";
+                if (dmPeerName) dmPeerName.textContent = peerUser.displayName || (peerUser.username ? `@${peerUser.username}` : "Listener");
                 renderPeerSubstatus();
 
                 const cid = await FirebaseAccountService.ensureConversationDoc(localProfile, peerUser);
@@ -7381,7 +7376,7 @@
 
                 const msgsQuery = query(
                     collection(firestoreDb, "conversations", cid, "messages"),
-                    orderBy("createdAt", "asc"),
+                    orderBy("createdAt", "desc"),
                     limit(120)
                 );
 
@@ -7392,6 +7387,8 @@
                     snap.forEach((docSnap) => {
                         rawDocs.push({ id: docSnap.id, ...docSnap.data() });
                     });
+                    rawDocs.reverse();
+                    activeConversationLastMessageId = rawDocs.length ? rawDocs[rawDocs.length - 1].id : null;
 
                     // Mark incoming messages as 'read' when thread is open
                     const isThreadCurrentlyOpen =
@@ -7606,6 +7603,7 @@
 
             window.addEventListener("beforeunload", () => {
                 const uid = currentFirebaseUser?.uid || localProfile.uid;
+                stopMyTypingNow();
                 if (uid) {
                     FirebaseAccountService.updateUserPresence(uid, false);
                 }
@@ -7717,6 +7715,7 @@
                     maybeTriggerOverlayOnLeave();
                 } else if (miniVideoBox) {
                     miniVideoBox.hidden = true;
+                    document.getElementById("mini-video-preview")?.pause();
                 }
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }
@@ -7951,6 +7950,7 @@
 
                 masterGainNode = audioCtx.createGain();
                 masterGainNode.gain.value = currentVolumePct / 100;
+                audioDeckA.volume = 1;
 
                 analyserNode = audioCtx.createAnalyser();
                 analyserNode.fftSize = 128;
@@ -8026,7 +8026,9 @@
                     else musicVolIcon.className = "fa-solid fa-volume-up";
                 }
                 const gainVal = clamped / 100;
-                audioDeckA.volume = Math.min(1, gainVal);
+                // Once routed through Web Audio, the gain node owns the level.
+                // Setting element.volume too would apply the volume twice (squared).
+                audioDeckA.volume = masterGainNode ? 1 : Math.min(1, gainVal);
                 if (masterGainNode && audioCtx) {
                     masterGainNode.gain.setTargetAtTime(gainVal, audioCtx.currentTime, 0.02);
                 }
@@ -8375,8 +8377,9 @@
                 const hh = String(now.getHours()).padStart(2, "0");
                 const mm = String(now.getMinutes()).padStart(2, "0");
                 const currentHM = `${hh}:${mm}`;
-                if (currentHM === alarmConfig.time && alarmConfig.lastTriggeredMinute !== currentHM) {
-                    alarmConfig.lastTriggeredMinute = currentHM;
+                const triggerKey = `${now.toDateString()} ${currentHM}`;
+                if (currentHM === alarmConfig.time && alarmConfig.lastTriggeredMinute !== triggerKey) {
+                    alarmConfig.lastTriggeredMinute = triggerKey;
                     triggerAlarmNow();
                 }
             }, 1000);
@@ -8420,6 +8423,8 @@
                 if (!isMobileDevice()) return;
                 applyCarMode(!carModeEnabled, !carModeEnabled ? "Portrait Car Mode active" : "Portrait Car Mode off");
             });
+
+            applyCarMode(false); // reveals the Car Mode button on mobile, hides it on desktop
 
             if (isMobileDevice() && window.DeviceMotionEvent) {
                 window.addEventListener("devicemotion", (event) => {
@@ -8658,7 +8663,16 @@
                     el.classList.toggle("active", idx === activeIdx);
                 });
                 if (activeIdx >= 0 && els[activeIdx]) {
-                    els[activeIdx].scrollIntoView({ block: "nearest", behavior: "smooth" });
+                    // Scroll only the lyrics box (scrollIntoView would also scroll the page).
+                    const boxRect = lyricsDisplay.getBoundingClientRect();
+                    const lineRect = els[activeIdx].getBoundingClientRect();
+                    if (lineRect.top < boxRect.top || lineRect.bottom > boxRect.bottom) {
+                        lyricsDisplay.scrollTo({
+                            top: lyricsDisplay.scrollTop + (lineRect.top - boxRect.top)
+                                - lyricsDisplay.clientHeight / 2 + lineRect.height / 2,
+                            behavior: "smooth"
+                        });
+                    }
                 }
             }
 
@@ -8766,16 +8780,38 @@
                 }
             }
 
-            function getNextMusicIndex(step = 1) {
-                if (!allMusicTracks.length) return -1;
-                if (isMusicShuffle && allMusicTracks.length > 1) {
+            // Global indexes of the tracks in the playlist that is currently playing, in display order.
+            function getMusicPlaybackOrder() {
+                const cur = allMusicTracks[currentMusicIndex];
+                const plId = cur ? (cur.playlistId || "default-music") : activeMusicPlaylistId;
+                const entries = allMusicTracks
+                    .map((track, globalIndex) => ({ track, globalIndex }))
+                    .filter(({ track }) => (track.playlistId || "default-music") === plId);
+                if (sortByTitleAsc && plId === activeMusicPlaylistId) {
+                    entries.sort((a, b) =>
+                        a.track.title.localeCompare(b.track.title, undefined, { sensitivity: "base" })
+                    );
+                }
+                return entries.map((e) => e.globalIndex);
+            }
+
+            function getNextMusicIndex(step = 1, noWrap = false) {
+                const order = getMusicPlaybackOrder();
+                if (!order.length) return -1;
+                if (isMusicShuffle && order.length > 1) {
                     let nextIdx = currentMusicIndex;
                     while (nextIdx === currentMusicIndex) {
-                        nextIdx = Math.floor(Math.random() * allMusicTracks.length);
+                        nextIdx = order[Math.floor(Math.random() * order.length)];
                     }
                     return nextIdx;
                 }
-                return (currentMusicIndex + step + allMusicTracks.length) % allMusicTracks.length;
+                const pos = order.indexOf(currentMusicIndex);
+                if (pos === -1) return order[0];
+                const nextPos = pos + step;
+                if (nextPos < 0 || nextPos >= order.length) {
+                    return noWrap ? -1 : order[(nextPos + order.length) % order.length];
+                }
+                return order[nextPos];
             }
 
             function renderMusicPlaylist() {
@@ -9039,8 +9075,8 @@
                     try { await audioDeckA.play(); } catch {}
                     return;
                 }
-                const nextIdx = getNextMusicIndex(1);
-                if (nextIdx !== -1 && (musicRepeatMode === 1 || isMusicShuffle || nextIdx > currentMusicIndex)) {
+                const nextIdx = getNextMusicIndex(1, musicRepeatMode !== 1 && !isMusicShuffle);
+                if (nextIdx !== -1) {
                     await selectMusicTrackByGlobalIndex(nextIdx, true, "left");
                 } else {
                     updateMusicPlayButton(false);
@@ -9276,6 +9312,7 @@
             let isPinching = false;
             let singleTapTimer = null;
             let lastTapTime = 0;
+            let lastTouchEndAt = 0;
 
             if (videoGestureLayer) {
                 videoGestureLayer.addEventListener("touchstart", (e) => {
@@ -9323,6 +9360,7 @@
                     }
 
                     if (e.changedTouches.length === 1 && !isPinching) {
+                        lastTouchEndAt = Date.now();
                         const touch = e.changedTouches[0];
                         const rect = videoGestureLayer.getBoundingClientRect();
                         const relX = (touch.clientX - rect.left) / Math.max(1, rect.width);
@@ -9352,6 +9390,7 @@
                 });
 
                 videoGestureLayer.addEventListener("dblclick", (e) => {
+                    if (Date.now() - lastTouchEndAt < 700) return; // already handled by the touch logic
                     const rect = videoGestureLayer.getBoundingClientRect();
                     const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
                     if (relX < 0.35) seekVideoBySeconds(-10);
@@ -9503,6 +9542,8 @@
                     seekThumbVideo.src = track.videoUrl;
                 }
 
+                seekThumbBusy = false;
+                pendingSeekTime = null;
                 videoPlayer.load();
                 seekThumbVideo.load();
                 renderVideoPlaylist();
@@ -9520,16 +9561,28 @@
                 }
             }
 
-            function getNextVideoIndex(step = 1) {
-                if (!allVideoTracks.length) return -1;
-                if (isVideoShuffle && allVideoTracks.length > 1) {
+            function getNextVideoIndex(step = 1, noWrap = false) {
+                const cur = allVideoTracks[currentVideoIndex];
+                const plId = cur ? (cur.playlistId || "default-video") : activeVideoPlaylistId;
+                const order = [];
+                allVideoTracks.forEach((t, i) => {
+                    if ((t.playlistId || "default-video") === plId) order.push(i);
+                });
+                if (!order.length) return -1;
+                if (isVideoShuffle && order.length > 1) {
                     let nextIdx = currentVideoIndex;
                     while (nextIdx === currentVideoIndex) {
-                        nextIdx = Math.floor(Math.random() * allVideoTracks.length);
+                        nextIdx = order[Math.floor(Math.random() * order.length)];
                     }
                     return nextIdx;
                 }
-                return (currentVideoIndex + step + allVideoTracks.length) % allVideoTracks.length;
+                const pos = order.indexOf(currentVideoIndex);
+                if (pos === -1) return order[0];
+                const nextPos = pos + step;
+                if (nextPos < 0 || nextPos >= order.length) {
+                    return noWrap ? -1 : order[(nextPos + order.length) % order.length];
+                }
+                return order[nextPos];
             }
 
             function renderVideoPlaylist() {
@@ -9622,7 +9675,8 @@
                 const previewSec = ratio * videoPlayer.duration;
                 const clampedLeft = Math.max(74, Math.min(rect.width - 74, clientX - rect.left));
 
-                thumbPreviewPopover.style.left = `${clampedLeft}px`;
+                const rowRect = (thumbPreviewPopover.offsetParent || thumbPreviewPopover.parentElement).getBoundingClientRect();
+                thumbPreviewPopover.style.left = `${clampedLeft + (rect.left - rowRect.left)}px`;
                 thumbPreviewPopover.hidden = false;
                 thumbPreviewTime.textContent = formatTime(previewSec);
                 captureSeekThumbnail(previewSec);
@@ -9774,8 +9828,8 @@
                     try { await videoPlayer.play(); } catch {}
                     return;
                 }
-                const nextIdx = getNextVideoIndex(1);
-                if (nextIdx !== -1 && (videoRepeatMode === 1 || isVideoShuffle || nextIdx > currentVideoIndex)) {
+                const nextIdx = getNextVideoIndex(1, videoRepeatMode !== 1 && !isVideoShuffle);
+                if (nextIdx !== -1) {
                     await selectVideoTrackByGlobalIndex(nextIdx, true);
                 } else {
                     syncVideoPlayUI(false);
@@ -9880,7 +9934,7 @@
                 if (type === "music") {
                     if (index < 0 || index >= allMusicTracks.length) return;
                     const removingCurrent = index === currentMusicIndex;
-                    allMusicTracks.splice(index, 1);
+                    const [removedTrack] = allMusicTracks.splice(index, 1);
 
                     if (removingCurrent) {
                         audioDeckA.pause();
@@ -9892,8 +9946,15 @@
                         if (songCover) songCover.src = DEFAULT_COVER;
                         if (musicProgressBar) musicProgressBar.value = 0;
 
-                        if (allMusicTracks.length > 0) {
-                            const nextIdx = Math.min(index, allMusicTracks.length - 1);
+                        const removedPl = removedTrack?.playlistId || "default-music";
+                        let nextIdx = -1;
+                        for (let i = index; i < allMusicTracks.length && nextIdx === -1; i++) {
+                            if ((allMusicTracks[i].playlistId || "default-music") === removedPl) nextIdx = i;
+                        }
+                        for (let i = index - 1; i >= 0 && nextIdx === -1; i--) {
+                            if ((allMusicTracks[i].playlistId || "default-music") === removedPl) nextIdx = i;
+                        }
+                        if (nextIdx !== -1) {
                             await selectMusicTrackByGlobalIndex(nextIdx, false, "left");
                         } else {
                             currentMusicIndex = -1;
@@ -9908,7 +9969,7 @@
                 } else if (type === "video") {
                     if (index < 0 || index >= allVideoTracks.length) return;
                     const removingCurrent = index === currentVideoIndex;
-                    allVideoTracks.splice(index, 1);
+                    const [removedVideo] = allVideoTracks.splice(index, 1);
 
                     if (removingCurrent) {
                         videoPlayer.pause();
@@ -9921,9 +9982,16 @@
                         if (currentTimeEl) currentTimeEl.textContent = "00:00";
                         if (totalDurationEl) totalDurationEl.textContent = "00:00";
 
-                        if (allVideoTracks.length > 0) {
-                            const nextIdx = Math.min(index, allVideoTracks.length - 1);
-                            await selectVideoTrackByGlobalIndex(nextIdx, false);
+                        const removedVPl = removedVideo?.playlistId || "default-video";
+                        let nextVIdx = -1;
+                        for (let i = index; i < allVideoTracks.length && nextVIdx === -1; i++) {
+                            if ((allVideoTracks[i].playlistId || "default-video") === removedVPl) nextVIdx = i;
+                        }
+                        for (let i = index - 1; i >= 0 && nextVIdx === -1; i--) {
+                            if ((allVideoTracks[i].playlistId || "default-video") === removedVPl) nextVIdx = i;
+                        }
+                        if (nextVIdx !== -1) {
+                            await selectVideoTrackByGlobalIndex(nextVIdx, false);
                         } else {
                             currentVideoIndex = -1;
                         }
@@ -10018,12 +10086,14 @@
                         });
                     }
 
+                    allMusicTracks.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+
                     const savedVideos = await MediaDB.getAll(MediaDB.STORES.VIDEOS);
                     if (savedVideos.length) {
                         allVideoTracks = savedVideos.map((v) => ({
                             ...v,
                             playlistId: v.playlistId || "default-video"
-                        }));
+                        })).sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
                     }
                 } catch {}
 
@@ -10048,17 +10118,24 @@
                 renderDmListOrThread();
 
                 if (allMusicTracks.length > 0) {
-                    await selectMusicTrackByGlobalIndex(0, false, "left");
+                    const firstMusicIdx = allMusicTracks.findIndex(
+                        (t) => (t.playlistId || "default-music") === activeMusicPlaylistId
+                    );
+                    await selectMusicTrackByGlobalIndex(firstMusicIdx !== -1 ? firstMusicIdx : 0, false, "left");
                 } else {
                     renderLyricsForCurrentTrack();
                 }
 
                 if (allVideoTracks.length > 0) {
-                    await selectVideoTrackByGlobalIndex(0, false);
+                    const firstVideoIdx = allVideoTracks.findIndex(
+                        (t) => (t.playlistId || "default-video") === activeVideoPlaylistId
+                    );
+                    await selectVideoTrackByGlobalIndex(firstVideoIdx !== -1 ? firstVideoIdx : 0, false);
                 }
 
                 onAuthStateChanged(firebaseAuth, async (user) => {
                     currentFirebaseUser = user || null;
+                    if (user && signupInFlight) return; // sign-up handler finishes the setup itself
                     if (user) {
                         let cloudDoc = null;
                         try {
@@ -10112,10 +10189,28 @@
                     }
                 });
 
+                // Show "What's New" once after an update (the dismiss handler already stores lastSeenVersion).
+                try {
+                    const lastSeenVersion = await MediaDB.getSetting("lastSeenVersion", null);
+                    if (lastSeenVersion !== CURRENT_APP_VERSION) {
+                        if (lastSeenVersion || localProfile.setupCompleted) {
+                            setTimeout(() => {
+                                if (welcomeScreenEl && !welcomeScreenEl.hidden) return;
+                                openWhatsNewModal(true);
+                            }, 2300);
+                        } else {
+                            await MediaDB.setSetting("lastSeenVersion", CURRENT_APP_VERSION);
+                        }
+                    }
+                } catch {}
+
                 setTimeout(() => {
-                    completeInitialBoot(Boolean(firebaseAuth.currentUser));
+                    // Auth can take longer than 1.6s to restore; a previously signed-in user must not get the login screen.
+                    completeInitialBoot(Boolean(firebaseAuth.currentUser) || Boolean(localProfile.uid));
                 }, 1600);
-            })();
+            })().catch(() => {
+                completeInitialBoot(false);
+            });
         });
     </script>
 </body>
