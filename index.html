@@ -754,7 +754,7 @@
             width: 100%;
             max-width: 720px;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(6, 1fr);
             gap: 4px;
         }
 
@@ -1869,6 +1869,211 @@
             cursor: not-allowed;
         }
 
+        /* ===== Calls tab (recent calls + dial) ===== */
+        @media (max-width: 380px) {
+            .bottom-nav-btn {
+                font-size: 0.62rem;
+                padding: 6px 1px;
+            }
+
+            .bottom-nav-btn i {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Solid colours, no backdrop blur: smooth on Galaxy A03 Core class phones */
+        .calls-card {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            border: 3px solid var(--cream);
+            border-radius: 1.75rem;
+            padding: 16px;
+            background: rgba(43, 16, 85, 0.96);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .calls-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(245, 222, 179, 0.35);
+        }
+
+        .calls-header h2 {
+            color: var(--cream);
+            font-size: 1.15rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calls-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calls-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--cream);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calls-filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .calls-filter-btn {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--cream);
+            background: transparent;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .calls-filter-btn.active {
+            background: var(--cream);
+            color: #2b1055;
+        }
+
+        .calls-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .call-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(245, 222, 179, 0.45);
+            color: #ffffff;
+        }
+
+        .call-row-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .call-row-name {
+            font-weight: 800;
+            font-size: 0.94rem;
+            color: var(--cream);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .call-row-sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.82);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .call-row-sub i {
+            font-size: 0.72rem;
+            margin-right: 5px;
+            transform: rotate(45deg);
+        }
+
+        /* Missed calls are red */
+        .call-row.missed {
+            border-color: rgba(255, 92, 92, 0.75);
+            background: rgba(120, 10, 30, 0.28);
+        }
+
+        .call-row.missed .call-row-name,
+        .call-row.missed .call-row-sub {
+            color: #ff6b6b;
+        }
+
+        .call-row-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .call-row-btn {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: var(--cream);
+            color: #2b1055;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .call-row-btn:hover {
+            background: #ff9ad5;
+        }
+
+        .calls-empty {
+            text-align: center;
+            padding: 22px 8px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .calls-dial-search {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1.5px solid var(--cream);
+            background: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .calls-dial-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 46dvh;
+            overflow-y: auto;
+        }
+
+        body.dark-mode-active .calls-card {
+            background: #000000;
+            border-color: #3a3a3a;
+        }
+
+        body.dark-mode-active .call-row {
+            background: #0b0b0b;
+            border-color: #333333;
+        }
+
+        body.dark-mode-active .call-row.missed {
+            background: #1a0509;
+            border-color: #7f1d2b;
+        }
+
         /* ===== Voice & Video Calls ===== */
         .dm-call-btn {
             width: 36px;
@@ -1876,8 +2081,8 @@
             flex-shrink: 0;
             border: none;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.12);
-            color: var(--cream);
+            background: var(--cream);
+            color: #2b1055;
             font-size: 0.95rem;
             display: inline-flex;
             align-items: center;
@@ -1886,7 +2091,7 @@
         }
 
         .dm-call-btn:hover:not(:disabled) {
-            background: var(--cream);
+            background: #ff9ad5;
             color: #2b1055;
         }
 
@@ -1918,7 +2123,7 @@
             z-index: 170;
             display: flex;
             flex-direction: column;
-            background: #12071f;
+            background: linear-gradient(165deg, #220944 0%, #4b1275 55%, #7a1f86 100%);
             color: #ffffff;
             padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
         }
@@ -1932,7 +2137,7 @@
             min-height: 0;
             display: grid;
             overflow: hidden;
-            background: #0e0618;
+            background: transparent;
         }
 
         .call-stage > * {
@@ -2058,7 +2263,7 @@
             display: flex;
             justify-content: center;
             padding: 14px 10px 22px;
-            background: #12071f;
+            background: transparent;
         }
 
         .call-actions {
@@ -4658,6 +4863,10 @@
                     <i class="fa-solid fa-message"></i>
                     <span>Messages</span>
                 </button>
+                <button type="button" class="sidebar-nav-btn" data-view="calls">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Calls</span>
+                </button>
                 <button type="button" class="sidebar-nav-btn" data-view="profile">
                     <i class="fa-solid fa-user"></i>
                     <span>My Profile</span>
@@ -4697,6 +4906,7 @@
                     <button type="button" class="mode-tab active" data-view="music">Music</button>
                     <button type="button" class="mode-tab" data-view="video">Video</button>
                     <button type="button" class="mode-tab" data-view="messages">Messages</button>
+                    <button type="button" class="mode-tab" data-view="calls">Calls</button>
                     <button type="button" class="mode-tab" data-view="profile">My Profile</button>
                     <button type="button" class="mode-tab" data-view="settings">Settings</button>
                 </div>
@@ -4719,6 +4929,9 @@
                     </button>
                     <button type="button" class="drawer-btn" data-view="messages">
                         <i class="fa-solid fa-message"></i> Messages
+                    </button>
+                    <button type="button" class="drawer-btn" data-view="calls">
+                        <i class="fa-solid fa-phone"></i> Calls
                     </button>
                     <button type="button" class="drawer-btn" data-view="profile">
                         <i class="fa-solid fa-user"></i> My Profile
@@ -5116,15 +5329,15 @@
                             <span id="dm-peer-name" class="dm-wa-username">Username</span>
                             <span id="dm-peer-status" class="dm-wa-substatus"></span>
                         </div>
+                        <button type="button" id="dm-block-btn" class="btn-danger dm-wa-block-btn" title="Block or unblock">
+                            <i class="fa-solid fa-ban"></i>
+                            <span id="dm-block-label">Block</span>
+                        </button>
                         <button type="button" id="dm-voice-call-btn" class="dm-call-btn" aria-label="Voice call" title="Voice call">
                             <i class="fa-solid fa-phone"></i>
                         </button>
                         <button type="button" id="dm-video-call-btn" class="dm-call-btn" aria-label="Video call" title="Video call">
                             <i class="fa-solid fa-video"></i>
-                        </button>
-                        <button type="button" id="dm-block-btn" class="btn-danger dm-wa-block-btn" title="Block or unblock">
-                            <i class="fa-solid fa-ban"></i>
-                            <span id="dm-block-label">Block</span>
                         </button>
                     </div>
 
@@ -5164,6 +5377,42 @@
         </section>
 
         <!-- MY PROFILE SECTION -->
+        <section id="view-calls" class="view-panel">
+            <div class="calls-card">
+                <div class="calls-header">
+                    <h2><i class="fa-solid fa-phone"></i> Calls</h2>
+                    <div class="calls-header-actions">
+                        <button type="button" id="calls-refresh-btn" class="calls-icon-btn" aria-label="Refresh calls" title="Refresh">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                        <button type="button" id="calls-dial-btn" class="btn-allow">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Dial</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="calls-signed-out-notice" class="public-user-section" hidden>
+                    <p style="font-size:0.88rem; color:#fff;">
+                        Sign in with your V-Player account to make and receive voice and video calls.
+                    </p>
+                    <div>
+                        <button type="button" id="calls-login-btn" class="btn-allow">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>Sign Up / Login</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="calls-filters" class="calls-filters" role="group" aria-label="Filter calls">
+                    <button type="button" class="calls-filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="calls-filter-btn" data-filter="missed">Missed</button>
+                </div>
+
+                <div id="calls-list" class="calls-list" aria-live="polite"></div>
+            </div>
+        </section>
+
         <section id="view-profile" class="view-panel">
             <div class="profile-card">
                 <div id="profile-hero-circle" class="profile-hero-circle" aria-hidden="true">🎧</div>
@@ -5339,6 +5588,10 @@
             <button type="button" class="bottom-nav-btn" data-view="messages">
                 <i class="fa-solid fa-message"></i>
                 <span>Messages</span>
+            </button>
+            <button type="button" class="bottom-nav-btn" data-view="calls">
+                <i class="fa-solid fa-phone"></i>
+                <span>Calls</span>
             </button>
             <button type="button" class="bottom-nav-btn" data-view="profile">
                 <i class="fa-solid fa-user"></i>
@@ -5646,6 +5899,21 @@
         <button type="button" id="close-mini-video" class="mini-video-close" title="Close floating box">
             <i class="fa-solid fa-xmark"></i>
         </button>
+    </div>
+
+    <!-- Dial: pick someone to call -->
+    <div id="calls-dial-modal" class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="calls-dial-title" hidden>
+        <div class="permission-card">
+            <h3 id="calls-dial-title">
+                <i class="fa-solid fa-phone"></i>
+                <span>Start a call</span>
+            </h3>
+            <input type="text" id="calls-dial-search" class="calls-dial-search" placeholder="Search name or @username" autocomplete="off" aria-label="Search contacts">
+            <div id="calls-dial-list" class="calls-dial-list" role="list"></div>
+            <div class="permission-actions">
+                <button type="button" id="calls-dial-close" class="btn-deny">Close</button>
+            </div>
+        </div>
     </div>
 
     <!-- Call screen (voice + video). Media is WebRTC peer-to-peer; Firestore carries signaling only. -->
@@ -8687,6 +8955,9 @@
                     syncProfileUI();
                     refreshMyFollowCounts();
                 }
+                if (targetView === "calls") {
+                    refreshCallsView();
+                }
                 if (targetView !== "video") {
                     maybeTriggerOverlayOnLeave();
                 } else if (miniVideoBox) {
@@ -11414,11 +11685,12 @@
                 if (callSession === s) callSession = null;
                 closeCallScreen();
                 if (opts.message) showCallToast(opts.message);
+                refreshCallHistorySoon();
             }
 
             // --- Outgoing call ---
-            async function startOutgoingCall(kind) {
-                const peer = activeChatPeer;
+            async function startOutgoingCall(kind, peerOverride) {
+                const peer = peerOverride || activeChatPeer;
                 if (!peer || !currentFirebaseUser || !localProfile.uid) return;
                 if (callSession) { showCallToast("You're already in a call."); return; }
                 if (!callsSupported()) {
@@ -11714,6 +11986,353 @@
                     if (p && p.catch) p.catch(() => {});
                 }
             });
+
+            // ===== Calls tab: recent calls (missed in red), call-back buttons and Dial picker =====
+            // Read-only use of the existing "calls" collection; call signaling code above is unchanged.
+            const callsViewEl = document.getElementById("view-calls");
+            const callsListEl = document.getElementById("calls-list");
+            const callsSignedOutNotice = document.getElementById("calls-signed-out-notice");
+            const callsLoginBtn = document.getElementById("calls-login-btn");
+            const callsDialBtn = document.getElementById("calls-dial-btn");
+            const callsRefreshBtn = document.getElementById("calls-refresh-btn");
+            const callsFilterBtns = Array.from(document.querySelectorAll("#calls-filters .calls-filter-btn"));
+            const callsDialModal = document.getElementById("calls-dial-modal");
+            const callsDialSearch = document.getElementById("calls-dial-search");
+            const callsDialList = document.getElementById("calls-dial-list");
+            const callsDialClose = document.getElementById("calls-dial-close");
+
+            let callsFilter = "all";
+            let callsHistory = [];
+            let callsLoadedAt = 0;
+            let callsLoading = false;
+            let callsError = "";
+            const callsPeerCache = new Map();
+            let callsContacts = [];
+            let callsContactsKey = "";
+
+            function callsViewActive() {
+                return Boolean(callsViewEl && callsViewEl.classList.contains("active"));
+            }
+
+            function callMs(ts, fallback = 0) {
+                if (ts && typeof ts.toMillis === "function") return ts.toMillis();
+                const n = Number(ts);
+                return Number.isFinite(n) && n > 0 ? n : fallback;
+            }
+
+            function formatCallWhen(ms) {
+                const d = new Date(ms);
+                const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                const startOfToday = new Date();
+                startOfToday.setHours(0, 0, 0, 0);
+                const dayMs = 24 * 60 * 60 * 1000;
+                if (ms >= startOfToday.getTime()) return time;
+                if (ms >= startOfToday.getTime() - dayMs) return `Yesterday ${time}`;
+                return d.toLocaleDateString([], { day: "numeric", month: "short" });
+            }
+
+            function classifyCallDoc(d, me, createdMs) {
+                const outgoing = d.callerId === me;
+                const answered = Boolean(d.answer) || d.status === "accepted" || Boolean(d.acceptedAt);
+                let status = d.status;
+                if (status === "ringing" && Date.now() - createdMs > 60000) status = "missed"; // never resolved
+                const kindText = d.type === "video" ? "video call" : "voice call";
+                let label;
+                let missed = false;
+                if (answered) {
+                    label = outgoing ? "Outgoing" : "Incoming";
+                    const a = callMs(d.acceptedAt);
+                    const e = callMs(d.endedAt);
+                    if (a && e && e >= a) label += ` ${kindText} · ${formatCallTime(e - a)}`;
+                    else label += ` ${kindText}`;
+                } else if (outgoing) {
+                    const word = status === "declined" ? "Declined" : status === "busy" ? "Busy" : status === "missed" ? "No answer" : "Cancelled";
+                    label = `${word} ${kindText}`;
+                } else if (status === "declined") {
+                    label = `Declined ${kindText}`;
+                } else {
+                    label = `Missed ${kindText}`;
+                    missed = true;
+                }
+                return { outgoing, answered, missed, label };
+            }
+
+            async function getCallsPeerProfiles(ids) {
+                const now = Date.now();
+                const need = ids.filter((id) => {
+                    const c = callsPeerCache.get(id);
+                    return !c || now - c.at > 5 * 60 * 1000;
+                });
+                if (need.length) {
+                    try {
+                        const list = await FirebaseAccountService.fetchUsersByUids(need);
+                        list.forEach((u) => callsPeerCache.set(u.uid, { at: now, user: u }));
+                    } catch {}
+                }
+                return callsPeerCache;
+            }
+
+            async function loadCallHistory() {
+                if (callsLoading || !currentFirebaseUser || !localProfile.uid) return;
+                callsLoading = true;
+                callsError = "";
+                if (!callsHistory.length) renderCallHistory();
+                const me = localProfile.uid;
+                try {
+                    const run = async (field) => {
+                        const col = collection(firestoreDb, "calls");
+                        try {
+                            return await getDocs(query(col, where(field, "==", me), orderBy("createdAt", "desc"), limit(40)));
+                        } catch (err) {
+                            if (err && err.code === "failed-precondition") {
+                                // No composite index yet: read unordered and sort here instead.
+                                return getDocs(query(col, where(field, "==", me)));
+                            }
+                            throw err;
+                        }
+                    };
+                    const [asCaller, asCallee] = await Promise.all([run("callerId"), run("calleeId")]);
+                    const byId = new Map();
+                    [asCaller, asCallee].forEach((snap) => snap.forEach((docSnap) => {
+                        const d = docSnap.data({ serverTimestamps: "estimate" }) || {};
+                        const ms = callMs(d.createdAt, Date.now());
+                        byId.set(docSnap.id, { id: docSnap.id, d, ms });
+                    }));
+                    const rows = [...byId.values()]
+                        .filter(({ d, ms }) => !(d.status === "ringing" && Date.now() - ms < 60000)) // still ringing right now
+                        .sort((a, b) => b.ms - a.ms)
+                        .slice(0, 40);
+                    const peerIds = rows.map(({ d }) => (d.callerId === me ? d.calleeId : d.callerId));
+                    const profiles = await getCallsPeerProfiles([...new Set(peerIds.filter(Boolean))]);
+                    callsHistory = rows.map(({ id, d, ms }) => {
+                        const info = classifyCallDoc(d, me, ms);
+                        const peerId = info.outgoing ? d.calleeId : d.callerId;
+                        const prof = profiles.get(peerId)?.user;
+                        const fallbackName = (info.outgoing ? d.calleeName : d.callerName) || "Unknown";
+                        const named = prof && prof.displayName && prof.displayName !== "V-Player Listener";
+                        return {
+                            id, ms, kind: d.type === "video" ? "video" : "voice", ...info,
+                            peer: prof ? {
+                                ...prof,
+                                displayName: named ? prof.displayName : fallbackName
+                            } : {
+                                uid: peerId,
+                                displayName: fallbackName,
+                                username: "",
+                                avatarType: info.outgoing ? "emoji" : (d.callerAvatarType || "emoji"),
+                                profilePicUrl: info.outgoing ? "🎧" : (d.callerPfp || "🎧")
+                            }
+                        };
+                    });
+                    callsLoadedAt = Date.now();
+                } catch (err) {
+                    callsError = err && err.code === "permission-denied"
+                        ? "Couldn't load calls: check your Firestore rules for the calls collection."
+                        : "Couldn't load calls. Check your connection and tap refresh.";
+                } finally {
+                    callsLoading = false;
+                    renderCallHistory();
+                }
+            }
+
+            function buildCallRow(item) {
+                const row = document.createElement("div");
+                row.className = `call-row${item.missed ? " missed" : ""}`;
+                row.setAttribute("role", "listitem");
+
+                const av = document.createElement("div");
+                av.className = "discover-avatar";
+                renderAvatarIntoContainer(av, item.peer.avatarType, item.peer.profilePicUrl, item.peer.displayName);
+
+                const meta = document.createElement("div");
+                meta.className = "call-row-meta";
+                const name = document.createElement("div");
+                name.className = "call-row-name";
+                name.textContent = item.peer.displayName;
+                const sub = document.createElement("div");
+                sub.className = "call-row-sub";
+                const arrow = document.createElement("i");
+                arrow.className = `fa-solid ${item.outgoing ? "fa-arrow-up" : "fa-arrow-down"}`;
+                sub.appendChild(arrow);
+                sub.appendChild(document.createTextNode(`${item.label} · ${formatCallWhen(item.ms)}`));
+                meta.appendChild(name);
+                meta.appendChild(sub);
+
+                const actions = document.createElement("div");
+                actions.className = "call-row-actions";
+                [["voice", "fa-phone", "Voice call"], ["video", "fa-video", "Video call"]].forEach(([kind, icon, label]) => {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "call-row-btn";
+                    b.setAttribute("aria-label", `${label} ${item.peer.displayName}`);
+                    b.title = label;
+                    b.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+                    b.addEventListener("click", () => startOutgoingCall(kind, item.peer));
+                    actions.appendChild(b);
+                });
+
+                row.appendChild(av);
+                row.appendChild(meta);
+                row.appendChild(actions);
+                return row;
+            }
+
+            function renderCallHistory() {
+                if (!callsListEl) return;
+                callsListEl.innerHTML = "";
+                const items = callsFilter === "missed" ? callsHistory.filter((c) => c.missed) : callsHistory;
+                if (callsError) {
+                    const e = document.createElement("div");
+                    e.className = "calls-empty";
+                    e.textContent = callsError;
+                    callsListEl.appendChild(e);
+                    return;
+                }
+                if (callsLoading && !callsHistory.length) {
+                    const l = document.createElement("div");
+                    l.className = "calls-empty";
+                    l.textContent = "Loading calls...";
+                    callsListEl.appendChild(l);
+                    return;
+                }
+                if (!items.length) {
+                    const n = document.createElement("div");
+                    n.className = "calls-empty";
+                    n.textContent = callsFilter === "missed" ? "No missed calls." : "No calls yet. Tap Dial to start one.";
+                    callsListEl.appendChild(n);
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                items.forEach((item) => frag.appendChild(buildCallRow(item)));
+                callsListEl.appendChild(frag);
+            }
+
+            function refreshCallsView(force = false) {
+                const signedIn = Boolean(currentFirebaseUser && localProfile.uid);
+                if (callsSignedOutNotice) callsSignedOutNotice.hidden = signedIn;
+                if (callsDialBtn) callsDialBtn.disabled = !signedIn;
+                if (callsRefreshBtn) callsRefreshBtn.disabled = !signedIn;
+                if (!signedIn) {
+                    callsHistory = [];
+                    callsError = "";
+                    if (callsListEl) callsListEl.innerHTML = "";
+                    return;
+                }
+                if (!force && callsLoadedAt && Date.now() - callsLoadedAt < 15000) {
+                    renderCallHistory();
+                    return;
+                }
+                loadCallHistory();
+            }
+
+            function refreshCallHistorySoon() {
+                if (!callsViewActive()) {
+                    callsLoadedAt = 0; // reload next time the tab opens
+                    return;
+                }
+                setTimeout(() => { if (callsViewActive()) loadCallHistory(); }, 900);
+            }
+
+            // --- Dial picker: people I follow or who follow me ---
+            function renderDialList() {
+                if (!callsDialList) return;
+                const q = (callsDialSearch?.value || "").trim().toLowerCase().replace(/^@+/, "");
+                callsDialList.innerHTML = "";
+                const list = callsContacts.filter((u) => !q
+                    || (u.displayName || "").toLowerCase().includes(q)
+                    || (u.username || "").toLowerCase().includes(q));
+                if (!list.length) {
+                    const e = document.createElement("div");
+                    e.className = "calls-empty";
+                    e.textContent = callsContacts.length
+                        ? "No matches."
+                        : "Follow people from Messages > Discover Users to call them.";
+                    callsDialList.appendChild(e);
+                    return;
+                }
+                const frag = document.createDocumentFragment();
+                list.slice(0, 100).forEach((u) => {
+                    const row = document.createElement("div");
+                    row.className = "call-row";
+                    row.setAttribute("role", "listitem");
+                    const av = document.createElement("div");
+                    av.className = "discover-avatar";
+                    renderAvatarIntoContainer(av, u.avatarType, u.profilePicUrl, u.displayName);
+                    const meta = document.createElement("div");
+                    meta.className = "call-row-meta";
+                    const name = document.createElement("div");
+                    name.className = "call-row-name";
+                    name.textContent = u.displayName;
+                    const sub = document.createElement("div");
+                    sub.className = "call-row-sub";
+                    sub.textContent = u.username ? `@${u.username}` : "";
+                    meta.appendChild(name);
+                    meta.appendChild(sub);
+                    const actions = document.createElement("div");
+                    actions.className = "call-row-actions";
+                    [["voice", "fa-phone", "Voice call"], ["video", "fa-video", "Video call"]].forEach(([kind, icon, label]) => {
+                        const b = document.createElement("button");
+                        b.type = "button";
+                        b.className = "call-row-btn";
+                        b.setAttribute("aria-label", `${label} ${u.displayName}`);
+                        b.title = label;
+                        b.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+                        b.addEventListener("click", () => {
+                            if (callsDialModal) callsDialModal.hidden = true;
+                            startOutgoingCall(kind, u);
+                        });
+                        actions.appendChild(b);
+                    });
+                    row.appendChild(av);
+                    row.appendChild(meta);
+                    row.appendChild(actions);
+                    frag.appendChild(row);
+                });
+                callsDialList.appendChild(frag);
+            }
+
+            async function openDialPicker() {
+                if (!currentFirebaseUser || !localProfile.uid) {
+                    openAuthScreen("login");
+                    return;
+                }
+                if (callsDialSearch) callsDialSearch.value = "";
+                if (callsDialModal) callsDialModal.hidden = false;
+                if (!myFollowingIds.size && !myFollowerIds.size) {
+                    try { await refreshMyFollowCounts(); } catch {}
+                }
+                const ids = [...new Set([...myFollowingIds, ...myFollowerIds])].filter((id) => id && id !== localProfile.uid);
+                const key = ids.slice().sort().join(",");
+                if (key !== callsContactsKey) {
+                    if (callsDialList) {
+                        callsDialList.innerHTML = "";
+                        const l = document.createElement("div");
+                        l.className = "calls-empty";
+                        l.textContent = "Loading contacts...";
+                        callsDialList.appendChild(l);
+                    }
+                    try {
+                        callsContacts = (await FirebaseAccountService.fetchUsersByUids(ids.slice(0, 100)))
+                            .sort((a, b) => (a.displayName || "").localeCompare(b.displayName || ""));
+                        callsContactsKey = key;
+                    } catch {
+                        callsContacts = [];
+                    }
+                }
+                renderDialList();
+                setTimeout(() => callsDialSearch?.focus(), 30);
+            }
+
+            callsDialBtn?.addEventListener("click", openDialPicker);
+            callsDialClose?.addEventListener("click", () => { if (callsDialModal) callsDialModal.hidden = true; });
+            callsDialSearch?.addEventListener("input", renderDialList);
+            callsRefreshBtn?.addEventListener("click", () => refreshCallsView(true));
+            callsLoginBtn?.addEventListener("click", () => openAuthScreen("login"));
+            callsFilterBtns.forEach((b) => b.addEventListener("click", () => {
+                callsFilter = b.dataset.filter === "missed" ? "missed" : "all";
+                callsFilterBtns.forEach((x) => x.classList.toggle("active", x === b));
+                renderCallHistory();
+            }));
 
             // --- Text Statuses (Stories): Firestore only, no Firebase Storage ---
             const STATUS_TTL_MS = 24 * 60 * 60 * 1000;
